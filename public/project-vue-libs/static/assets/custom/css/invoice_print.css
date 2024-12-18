@@ -1,0 +1,363 @@
+.table .td_one{
+        width: 20%;
+        padding: 0px;
+        border: 0px;
+        height: auto;
+        font-weight: 600;
+    }
+    .table .td_one1{
+        width: 30%;
+        padding: 0px;
+        border: 0px;
+        height: auto;
+        font-weight: 600;
+    }
+    .table .td_two{
+        width: 3%;
+        padding: 0px;
+        border: 0px;
+        height: auto;
+    }
+    .table .td_three{
+        width: 76%;
+        padding: 0px;
+        border: 0px;
+        height: auto;
+        text-align: left;
+    }
+
+    .badge-primary {
+        border-color: transparent;
+        background-color: rgba(11, 1, 70, 0.2);
+        color: rgba(11, 1, 70, 1);
+        padding: .5rem .7rem !important;
+        border-radius: 30px;
+        font-size: 14px !important;
+    }
+
+    .newTitleBtn {
+        background-color: #2e58a6 !important;
+        border-width: 1px !important;
+        border-color: #2e58a6 !important;
+        color: #fff !important;
+        border-radius: 30px !important;
+        padding: 1px 12px !important;
+        height: 25px !important;
+    }
+    .newTitleBtn:hover {
+        background-color: #fff !important;
+        border-color: #2e58a6 !important;
+        color: #2e58a6 !important;
+    }
+
+
+    .invoice_header{
+        width: 500px;
+        margin: 0 auto;
+        text-align: center;
+    }
+    .invoice_header img{
+        width: 105px;
+    }
+    .invoice_header h3{
+        font-size: 15px;
+        font-weight: bold;
+        margin: 10px 0 5px;
+    }
+    .invoice_header p{
+        margin-bottom: 3px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .invoice_body h2{
+        text-transform: uppercase;
+        text-decoration: underline;
+        font-size: larger;
+    }
+    .payment_table{
+        margin-top: 30px;
+    }
+    .payment_table th{
+        background: #fff !important;
+        font-size: 12px !important;
+    }
+    .payment_table .total_text{
+        font-size: 11px;
+        font-weight: 600 !important;
+    }
+    .info_table .td_one, .info_table .td_one1{
+        font-size: 13px !important
+    }
+
+
+    @media print {
+        .color_table thead tr th {
+            background-color: #e4e4e4 !important;
+            -webkit-print-color-adjust: exact; 
+        }
+        .color_table tbody tr:nth-child(even) td {
+            background-color: #f5f5f5 !important;
+            -webkit-print-color-adjust: exact; 
+        }
+        .color_table tbody tr:last-child th {
+            background-color: #9e9993 !important;
+            -webkit-print-color-adjust: exact; 
+        }
+    }
+    .color_table{
+        margin-top: 30px;
+    }
+    .color_table thead tr th {
+        font-weight: 700;
+        font-size: 12px;
+        background: #e4e4e4;
+        padding: 6px 10px 5px;
+        vertical-align: middle;
+    }
+    .color_table tbody tr td {
+        font-size: 85%;
+        height: 30px;
+        padding: 5px 10px;
+        border-top: none;
+    }
+    .color_table tbody tr:nth-child(even) td {
+        background: #f5f5f5;
+    }
+    .color_table tbody tr:last-child th {
+        background: #9e9993;
+        text-align: right;
+        font-weight: 700;
+        font-size: 12px;
+        color: #fff;
+        letter-spacing: 0.5px;
+    }
+    .invoice_body .btn-group{
+        /*margin-top: 30px;*/
+        float: right;
+        margin-bottom: 15px;
+    }
+    .invoice_body .university_name{
+        font-weight: 700;
+        font-size: 14px;
+        color: #343434;
+        letter-spacing: 0.5px;
+        top: 2px;
+        position: relative;
+    }
+    .invoice_body .university_name .fa{
+        font-size: 13px;
+    }
+    .invoice_body .btn-group .btn{
+        padding: 2px 10px;
+        margin: 0 5px;
+        background: #e4e4e4;
+        color: #333333;
+        font-weight: 400;
+        font-size: 13px;
+        border-color: #9e9993;
+    }
+    .invoice_body .btn-group .btn:last-child{
+        margin: 0;
+    }
+    .invoice_body .btn-group .btn .fa{
+        font-size: 12px;
+    }
+
+
+    .comment_box .attachments a .attachment{
+      padding: 2px 7px;
+      margin-left: : 5px;
+    }
+    .comment_box .single_comment_user .attachments{
+      float: right;
+    }
+    .comment_box .card-header .comment_counter{
+      margin-bottom: 2px;
+      color: #2e1153;
+      font-size: 12px;
+      padding: 1px 8px 0;
+      border-radius: 50px;
+      background-color: #fefefe;
+      margin-left: 10px;
+      font-weight: 700;
+      top: -1px;
+      position: relative;
+      border: 1px solid #2e1153;
+    }
+    .comment_box .comment_form{
+      display: flex;
+      width: 100%;
+    }
+    .comment_box .comment_form .comment_form_left{
+      width: 84%;
+    }
+    .comment_box .comment_form .comment_form_left textarea{
+      background: #f2f3f5;
+      height: 35px !important;
+    }
+    .comment_box .comment_form .comment_form_middle{
+      width: 8%;
+      text-align: right;
+    }
+    .comment_box .comment_form .comment_form_right{
+      width: 8%;
+      text-align: right;
+    }
+    .comment_form_middle .file-upload {
+      display: inline-block;
+    }
+
+    .comment_form_middle .file-upload__label {
+      display: block;
+      padding: 7px 12px;
+      color: #b6b4ca;
+      background: #fff;
+      border-radius: .4em;
+      transition: background .3s;
+      border: 1px dashed #e3e8ec;
+      cursor: pointer;
+    }
+        
+    .comment_form_middle .file-upload__input {
+        position: absolute;
+        /*left: 0;*/
+        top: 0;
+        right: 0;
+        bottom: 0;
+        font-size: 1;
+        width:0;
+        height: 100%;
+        opacity: 0;
+    }
+    .comment_form_right .btn{
+        padding: 7px 15px;
+        background: #2e1153;
+        border: none;
+    }
+    .comment_box .single_comment_admin, .comment_box .single_comment_user{
+        background: #f2f3f5;
+        margin: 15px 0;
+        padding: 15px;
+        display: flex;
+        width: 100%;
+    }
+    .comment_box .single_comment_admin .comment_info_outer, .comment_box .single_comment_user .comment_info_outer {
+      width: 68%;
+    }
+    .comment_box .single_comment_admin .comment_info_outer .comment_info, .comment_box .single_comment_user .comment_info_outer .comment_info {
+        background: white;
+        position: relative;
+        -moz-border-radius: 10px;
+        -webkit-border-radius: 10px;
+        border-radius: 5px;
+        padding: 15px;
+    }
+    .comment_box .single_comment_admin .comment_info_outer .comment_info p, .comment_box .single_comment_user .comment_info_outer .comment_info p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+    .comment_box .single_comment_admin .comment_info_outer .comment_info:before, .comment_box .single_comment_user .comment_info_outer .comment_info:before {
+       content:"";
+       position: absolute;
+       top: 0;
+       width: 0;
+       height: 0;
+       border-top: 15px solid transparent;
+       border-bottom: 15px solid transparent;
+    }
+    .comment_box .single_comment_admin .comment_info_outer .comment_info:before {
+      left: 99%;
+       border-left: 35px solid #fff;
+    }
+    .comment_box .single_comment_user .comment_info_outer .comment_info:before {
+      right: 99%;
+       border-right: 35px solid #fff;
+    }
+    .comment_box .single_comment_admin .user_info_outer, .comment_box .single_comment_user .user_info_outer {
+      width: 32%;
+    }
+    .comment_box .single_comment_admin .user_info_outer .user_info, .comment_box .single_comment_user .user_info_outer .user_info {
+      background: #2e1153;
+      border-radius: 50px;
+      color: #fff;
+      align-self: center;
+      padding: 10px;
+      font-size: 13px;
+      align-items: center;
+      display: flex;
+    }
+    .comment_box .single_comment_admin .user_info_outer .user_info{
+      margin-left: 45px;
+    }
+    .comment_box .single_comment_user .user_info_outer .user_info{
+      margin-right: 45px;
+    }
+    .comment_box .single_comment_admin .user_info_outer .user_info img, .comment_box .single_comment_user .user_info_outer .user_info img{
+      width: 30px; 
+      border-radius: 40px;
+      height: 30px;
+      margin-right: 12px !important;
+    }
+    .comment_box .single_comment_admin .comment_info_outer .comment_info{
+      text-align: left;
+    }
+    .comment_box .single_comment_user .comment_info_outer .comment_info{
+      text-align: right;
+    }
+    .comment_box .single_comment_user .comment_info_outer .comment_info p{
+      right: 15px;
+    }
+    .comment_box .single_comment_admin .user_info_outer .text-muted {
+      margin-left: 55px;
+      text-align: center;
+    }
+    .comment_box .single_comment_user .user_info_outer .text-muted {
+      margin-right: 55px;
+      text-align: center;
+    }
+    .comment_box .card-header h3, .activity_log_box .card-header h3{
+    font-size: 13px; 
+    font-weight: bold; 
+    margin-bottom: 0; 
+    color: #2e1153;
+    } 
+    .comment_box .comment_form .btn {
+    border: 1px solid #2e1153 !important;
+    padding: 8px 16px;
+} 
+    .comment_box .comment_form .btn:hover{
+    background-color: #fff !important;
+    border: 1px solid #2e1153 !important;
+    color: #2e1153 !important;
+    padding: 8px 16px;
+  }
+    .activity_log_box .single_activity_log{
+    background: #f2f3f5;
+    color: #827770;
+    padding: 15px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 0.25rem;
+    margin-bottom: 15px;
+}
+.activity_log_box .single_activity_log:last-child{
+  margin-bottom: 0;
+}
+.activity_log_box .card-body .activity_logs{
+  max-height: 309px;
+    overflow-y: auto;
+    box-sizing: content-box;
+    padding-right: 15px;
+}
+.activity_log_box .card-body .activity_logs::-webkit-scrollbar {
+      width: 7px;
+    }
+    .activity_log_box .card-body .activity_logs::-webkit-scrollbar-track {
+      background: #fff;
+      border-radius: 5px;
+    }
+    .activity_log_box .card-body .activity_logs::-webkit-scrollbar-thumb {
+      /*background: #00a8ff;*/
+      background: linear-gradient(90deg, rgba(183,180,212,1) 0%, rgb(165 164 181) 0%, #fff 75%);
+      border-radius: 5px;
+    }

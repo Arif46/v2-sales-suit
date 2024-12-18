@@ -1,0 +1,67 @@
+<section class="box-typical proj-page">
+    <section class="proj-page-section proj-page-assigned">
+        <div class="row">
+            <div class="col-lg-12">
+                <fieldset class="form-group">
+                    <label class="form-label semibold">
+                        Event Start - End Date
+                        <span class="color-red">*</span>
+                    </label>
+                    <div class="input-group">
+                        <input type="date" class="form-control required" ng-change="dateChange()"
+                               ng-model="dateInfo.start"
+                               id="agreement_start" name="agreement_start" required="">
+                        <div class="input-group-addon">
+                            To
+                        </div>
+                        <input type="date" class="form-control required" ng-model="dateInfo.end"
+                               ng-change="dateChange()"
+                               id="agreement_end" name="agreement_end" required="">
+                    </div>
+
+                </fieldset>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="col-lg-12" ng-repeat="x in dateList">
+                <div class="alert alert-primary" role="alert">
+                    Date: {{x.event_start | date :'dd-MM-yyyy'}}
+                </div>
+                <fieldset class="form-group">
+                    <label class="form-label semibold">
+                        Event Start Time - Event End Time
+                        <span class="color-red">*</span>
+                    </label>
+                    <div class="input-group">
+                        <input type="time" ng-model="x.event_start_time" class="form-control required"
+                               id="agreement_start"
+                               name="agreement_start" required="">
+                        <div class="input-group-addon">
+                            To
+                        </div>
+                        <input type="time" ng-model="x.event_end_time" class="form-control required" id="agreement_end"
+                               name="agreement_end" required="">
+                    </div>
+
+                </fieldset>
+            </div>
+
+
+        </div>
+
+
+        <div class="row">
+            <div class="col-lg-12">
+
+                <button type="button" ng-click="saveSecondStep()" class="btn btn-inline btn-success pull-right">
+            <span class="btn-icon">
+                <i class="fa fa-save"></i>
+            </span>
+                    Save
+                </button>
+            </div>
+        </div>
+    </section>
+</section>

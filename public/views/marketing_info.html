@@ -1,0 +1,38 @@
+<!--step 7-->
+
+<!--marketing activities-->
+
+<div class="row">
+
+
+    <div class="col-lg-6">
+
+        <fieldset class="form-group">
+            <label for="office_id" class="form-label semibold">
+                Choose Marketing Activities
+                <span class="color-red">*</span>
+            </label>
+            <select id="office_id" name="market_categories_id" ng-model="event.market_categories_id" class="form-control" required="">
+                <option selected="" disabled="">Choose one..</option>
+                <option ng-repeat="x in marketcategory" value="{{x.id}}">{{x.name}}</option>
+            </select>
+        </fieldset>
+
+    </div>
+
+
+</div>
+
+
+
+<div class="row">
+    <div class="col-lg-12">
+
+        <button type="submit" class="btn btn-inline btn-success pull-right">
+            <span class="btn-icon">
+                <i class="fa fa-save"></i>
+            </span>
+            Save
+        </button>
+    </div>
+</div>

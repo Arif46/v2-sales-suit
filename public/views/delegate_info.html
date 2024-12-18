@@ -1,0 +1,918 @@
+<!--step 6-->
+
+<!--Delegates-->
+
+<div ng-app="">
+
+    <div class="row" >
+
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Please Upload a photo
+
+                </label>
+                <input type="file" class="form-control" name="delegate" id="delegate" ng-model="">
+            </fieldset>
+        </div>
+
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Name of delegate
+                    <span class="color-red">*</span>
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" ng-model="" placeholder="Event Delegate" required="">
+            </fieldset>
+        </div>
+
+
+
+
+    </div>
+
+    <div class="row" >
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Designation
+
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" >
+            </fieldset>
+        </div>
+
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Overseas Contact Number
+                    <span class="color-red">*</span>
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" ng-model="x.delegate" placeholder="Event Delegate" required="">
+            </fieldset>
+        </div>
+
+
+
+
+    </div>
+
+
+    <div class="row" >
+
+
+
+        <div class="col-lg-6 col-md-6" >
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    E-mail address
+
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" >
+            </fieldset>
+        </div>
+
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Local Contact Number (Temporary)
+
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" ng-model="x.delegate" placeholder="Event Delegate" required="">
+            </fieldset>
+        </div>
+
+
+
+
+    </div>
+
+
+
+    <div class="row" >
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+            <fieldset class="form-group">
+                <form>
+                    Accommodation:
+                    <input type="radio" ng-model="myVar" value="require">Require
+                    <input type="radio" ng-model="myVar" value="notrequire">Not Required
+
+
+                </form>
+            </fieldset>
+        </div>
+
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+
+        </div>
+
+
+
+
+    </div>
+
+
+    <div class="row" ng-switch="myVar" >
+
+
+
+        <div class="col-lg-6 col-md-6" ng-switch-when="require">
+
+
+
+                        <fieldset class="form-group">
+                            <label class="form-label semibold" for="city">
+                                Booking Status
+
+                            </label>
+
+
+
+
+                            <div class="col-md-3 col-sm-6">
+                                <div class="checkbox">
+                                    <input type="checkbox" id="check-1">
+                                    <label for="check-1">Need Reservation </label>
+                                </div>
+
+                                <div class="checkbox">
+                                    <input type="checkbox" id="check-2">
+                                    <label for="check-2">Order in place </label>
+                                </div>
+
+                                <div class="checkbox">
+                                    <input type="checkbox" id="check-3">
+                                    <label for="check-3">Confirmed </label>
+                                </div>
+
+
+
+
+                            </div>
+                        </fieldset>
+
+
+
+
+
+
+
+
+        </div>
+
+
+        <div class="col-lg-6 col-md-6" ng-switch-when="require">
+
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Address
+
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" ng-model="x.delegate" placeholder="Event Delegate" required="">
+            </fieldset>
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Invoiced amount
+
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" ng-model="x.delegate" placeholder="Event Delegate" required="">
+            </fieldset>
+
+            <label class="form-label semibold" for="city">
+               Invoice to institute required
+
+
+            </label>
+
+            <div class="checkbox-toggle">
+                <input type="checkbox" id="check-toggle-1">
+                <label for="check-toggle-1">Yes/No</label>
+            </div>
+
+
+
+        </div>
+
+
+        <div class="col-lg-6 col-md-6" ng-switch-when="require">
+
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Address
+
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" ng-model="x.delegate" placeholder="Event Delegate" required="">
+            </fieldset>
+
+
+
+
+
+
+
+
+        </div>
+
+
+        <div class="col-lg-6 col-md-6" ng-switch-when="require">
+
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Address
+
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" ng-model="x.delegate" placeholder="Event Delegate" required="">
+            </fieldset>
+
+
+
+
+
+
+
+
+        </div>
+
+        <div ng-switch-when="notrequire">
+
+        </div>
+
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+
+        </div>
+
+
+
+
+    </div>
+
+
+
+
+
+
+
+    <div class="row" >
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+            <fieldset class="form-group">
+                <form>
+                    Transportation facility:
+                    <input type="radio" ng-model="myVar" value="yes">Require
+                    <input type="radio" ng-model="myVar" value="no">Not Required
+
+
+                </form>
+            </fieldset>
+        </div>
+
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+
+        </div>
+
+
+
+
+    </div>
+
+
+    <div class="row" ng-switch="myVar" >
+
+
+
+        <div class="col-lg-6 col-md-6" ng-switch-when="yes">
+
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Picup From
+
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" ng-model="x.delegate" placeholder="Event Delegate" required="">
+            </fieldset>
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Drop To
+
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" ng-model="x.delegate" placeholder="Event Delegate" required="">
+            </fieldset>
+
+
+
+
+
+
+
+
+        </div>
+
+
+        <div class="col-lg-6 col-md-6" ng-switch-when="yes">
+
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Invoiced Amount
+
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" ng-model="x.delegate" placeholder="Event Delegate" required="">
+            </fieldset>
+
+
+
+
+            <label class="form-label semibold" for="city">
+                Invoice Required
+
+
+
+            </label>
+
+            <div class="checkbox-toggle">
+                <input type="checkbox" id="check-toggle-1">
+                <label for="check-toggle-1">Yes/No</label>
+            </div>
+
+
+
+        </div>
+
+
+
+
+        <div ng-switch-when="no">
+
+        </div>
+
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+
+        </div>
+
+
+
+
+    </div>
+
+
+
+
+    <div class="row" ng-switch="myVar" >
+
+
+
+        <div class="col-lg-6 col-md-6" ng-switch-when="require">
+
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Booking Status
+
+                </label>
+
+
+
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="checkbox">
+                        <input type="checkbox" id="check-1">
+                        <label for="check-1">Need Reservation </label>
+                    </div>
+
+                    <div class="checkbox">
+                        <input type="checkbox" id="check-2">
+                        <label for="check-2">Order in place </label>
+                    </div>
+
+                    <div class="checkbox">
+                        <input type="checkbox" id="check-3">
+                        <label for="check-3">Confirmed </label>
+                    </div>
+
+
+
+
+                </div>
+            </fieldset>
+
+
+
+
+
+
+
+
+        </div>
+
+
+        <div class="col-lg-6 col-md-6" ng-switch-when="require">
+
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Address
+
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" ng-model="x.delegate" placeholder="Event Delegate" required="">
+            </fieldset>
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Invoiced amount
+
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" ng-model="x.delegate" placeholder="Event Delegate" required="">
+            </fieldset>
+
+            <label class="form-label semibold" for="city">
+                Invoice to institute required
+
+
+            </label>
+
+            <div class="checkbox-toggle">
+                <input type="checkbox" id="check-toggle-1">
+                <label for="check-toggle-1">Yes/No</label>
+            </div>
+
+
+
+        </div>
+
+
+        <div class="col-lg-6 col-md-6" ng-switch-when="require">
+
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Address
+
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" ng-model="x.delegate" placeholder="Event Delegate" required="">
+            </fieldset>
+
+
+
+
+
+
+
+
+        </div>
+
+
+        <div class="col-lg-6 col-md-6" ng-switch-when="require">
+
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Address
+
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" ng-model="x.delegate" placeholder="Event Delegate" required="">
+            </fieldset>
+
+
+
+
+
+
+
+
+        </div>
+
+        <div ng-switch-when="notrequire">
+
+        </div>
+
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+
+        </div>
+
+
+
+
+    </div>
+
+
+
+
+
+
+    <div class="row" >
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+            <fieldset class="form-group">
+                <form>
+                    Refreshment:
+                    <input type="radio" ng-model="myVar" value="refreshmentyes">Require
+                    <input type="radio" ng-model="myVar" value="refreshmentno">Not Required
+
+
+                </form>
+            </fieldset>
+        </div>
+
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+
+        </div>
+
+
+
+
+    </div>
+
+
+    <div class="row" ng-switch="myVar" >
+
+
+
+        <div class="col-lg-6 col-md-6" ng-switch-when="refreshmentyes">
+
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Booking Status
+
+                </label>
+
+
+
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="checkbox">
+                        <input type="checkbox" id="Breakfast">
+                        <label for="Breakfast">Breakfast </label>
+                    </div>
+
+                    <div class="checkbox">
+                        <input type="checkbox" id="Lunch">
+                        <label for="Lunch">Lunch</label>
+                    </div>
+
+                    <div class="checkbox">
+                        <input type="checkbox" id="Dinner">
+                        <label for="Dinner">Dinner  </label>
+                    </div>
+
+                    <div class="checkbox">
+                        <input type="checkbox" id="Light">
+                        <label for="Light">Light Snacks</label>
+                    </div>
+
+
+
+
+                </div>
+            </fieldset>
+
+
+
+        </div>
+
+
+        <div class="col-lg-6 col-md-6" ng-switch-when="refreshmentyes">
+
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Preference (Option 1)
+
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" ng-model="x.delegate" placeholder="Event Delegate" required="">
+            </fieldset>
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Preference (Option 1)
+
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" ng-model="x.delegate" placeholder="Event Delegate" required="">
+            </fieldset>
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Preference (Option 3)
+
+                </label>
+                <input type="text" class="form-control" name="delegate" id="delegate" ng-model="x.delegate" placeholder="Event Delegate" required="">
+            </fieldset>
+
+
+
+
+
+        </div>
+
+
+
+
+
+
+        <div ng-switch-when="refreshmentno">
+
+        </div>
+
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+
+        </div>
+
+
+
+
+    </div>
+
+
+
+    <div class="row" >
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+            <fieldset class="form-group">
+                <form>
+                    Visa invitation letter required
+                    <input type="radio" ng-model="myVar" value="visayes">Require
+                    <input type="radio" ng-model="myVar" value="visano">Not Required
+
+
+                </form>
+            </fieldset>
+        </div>
+
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+
+        </div>
+
+
+
+
+    </div>
+
+
+    <div class="row" ng-switch="myVar" >
+
+
+
+        <div class="col-lg-6 col-md-6" ng-switch-when="visayes">
+
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Select deadline to response,
+
+                </label>
+
+
+
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="checkbox">
+                        <input type="checkbox" id="1">
+                        <label for="1">1 </label>
+                    </div>
+
+                    <div class="checkbox">
+                        <input type="checkbox" id="2">
+                        <label for="2">2</label>
+                    </div>
+
+                    <div class="checkbox">
+                        <input type="checkbox" id="-3">
+                        <label for="3">3  </label>
+                    </div>
+
+
+
+
+
+
+                </div>
+            </fieldset>
+
+
+
+        </div>
+
+
+        <div class="col-lg-6 col-md-6" ng-switch-when="visayes">
+
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Upload Passport Copy
+
+                </label>
+                <input type="file" class="form-control" name="delegate" id="delegate" ng-model="x.delegate" placeholder="Event Delegate" required="">
+            </fieldset>
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="city">
+                    Upload a copy of invitation letter (once its ready)
+
+                </label>
+                <input type="file" class="form-control" name="delegate" id="delegate" ng-model="x.delegate" placeholder="Event Delegate" required="">
+            </fieldset>
+
+
+
+
+
+
+        </div>
+
+
+
+
+
+
+        <div ng-switch-when="visano">
+
+        </div>
+
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+
+        </div>
+
+
+
+
+    </div>
+
+
+
+
+    <div class="row" ng-controller="DateCtrl" >
+
+
+
+
+        <div class="col-lg-6 col-md-6">
+
+
+            <fieldset class="form-group">
+                <label class="form-label semibold" for="datetag">
+                    Date Tag
+                    <span class="color-red">*</span>
+                </label>
+                <input type="text" class="form-control" name="delegate"  required=""  value="" data-role="tagsinput" >
+            </fieldset>
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+    <div class="row">
+        <div class="col-lg-12">
+
+            <button type="submit" class="btn btn-inline btn-success pull-right">
+            <span class="btn-icon">
+                <i class="fa fa-save"></i>
+            </span>
+                Save
+            </button>
+        </div>
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+    app.controller('MainCtrl', function($scope, $http) {
+        $scope.tags = [
+            { text: 'Tag1' },
+            { text: 'Tag2' },
+            { text: 'Tag3' }
+        ];
+    });
+
+</script>
+
+
+
+
+
+
+
+
+

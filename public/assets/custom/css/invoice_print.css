@@ -1,0 +1,288 @@
+.table .td_one{
+     width: 20%;
+     padding: 0px;
+     border: 0px;
+     height: auto;
+     font-weight: 600;
+}
+ .table .td_one1{
+     width: 30%;
+     padding: 0px;
+     border: 0px;
+     height: auto;
+     font-weight: 600;
+}
+ .table .td_two{
+     width: 3%;
+     padding: 0px;
+     border: 0px;
+     height: auto;
+}
+ .table .td_three{
+     width: 76%;
+     padding: 0px;
+     border: 0px;
+     height: auto;
+     text-align: left;
+}
+ .invoice_header{
+     width: 500px;
+     margin: 0 auto;
+     text-align: center;
+}
+ .invoice_header img{
+     width: 105px;
+}
+ .invoice_header h3{
+     font-size: 15px;
+     font-weight: bold;
+     margin: 10px 0 5px;
+}
+ .invoice_header p{
+     margin-bottom: 3px;
+     font-size: 14px;
+     font-weight: 500;
+}
+ .invoice_body h2{
+     text-transform: uppercase;
+     text-decoration: underline;
+     font-size: larger;
+}
+ .payment_table{
+     margin-top: 30px;
+}
+ .payment_table th{
+     background: #fff !important;
+     font-size: 12px !important;
+}
+ .payment_table .total_text{
+     font-size: 11px;
+     font-weight: 600 !important;
+}
+ .info_table .td_one, .info_table .td_one1{
+     font-size: 13px !important 
+}
+ .color_table{
+     margin-top: 30px;
+}
+ .color_table thead tr th {
+     font-weight: 700;
+     font-size: 12px;
+     background: #e4e4e4;
+     padding: 6px 10px 5px;
+     vertical-align: middle;
+}
+ .color_table tbody tr td {
+     font-size: 85%;
+     height: 30px;
+     padding: 5px 10px;
+     border-top: none;
+}
+ .color_table tbody tr:nth-child(even) td {
+     background: #f5f5f5;
+}
+ .btn_group .btn-group{
+    /*margin-top: 30px;
+    */
+     float: right;
+     margin-bottom: 15px;
+}
+ .invoice_body .university_name{
+     font-weight: 700;
+     font-size: 14px;
+     color: #343434;
+     letter-spacing: 0.5px;
+     top: 2px;
+     position: relative;
+}
+ .invoice_body .university_name .fa{
+     font-size: 13px;
+}
+ .btn_group .btn-group .btn{
+     padding: 2px 10px;
+     margin: 0 5px;
+     background: #e4e4e4;
+     color: #333333;
+     font-weight: 400;
+     font-size: 13px;
+     border-color: #9e9993;
+}
+ .btn_group .btn-group .btn:last-child{
+     margin: 0;
+}
+ .btn_group .btn-group .btn .fa{
+     font-size: 12px;
+}
+/* Start new */
+ .color_table tbody tr th.total_text {
+     background: #f1f3f4;
+     text-align: right;
+     font-size: 12px;
+     letter-spacing: 0.5px;
+     padding: 5px 10px;
+     border-top: 1px solid #f2f7f9;
+     font-weight: 600 !important;
+}
+ .footer_row th{
+     font-weight: 400;
+     font-size: 85%;
+     padding: 5px 10px;
+     border-top: 1px solid #f2f7f9;
+}
+ .box-white {
+     background-color: #fff !important;
+     padding: 20px !important;
+     border-radius: 3px !important;
+}
+ .table .td_one {
+     width: 30%;
+}
+ .color_table thead tr th{
+     background: transparent;
+     border-top: 1px solid #d8e2e7;
+     border-bottom: 1px solid #d8e2e7;
+}
+ .invoice_header p {
+     font-size: 12px;
+}
+ .invoice_body .info_table{
+     font-size: 12px;
+}
+ .info_table .td_one1 {
+     font-size: 12px !important;
+}
+ .info_table td {
+     line-height: 1.5;
+}
+ .invoice_body .university_name {
+     top: 16px;
+     font-weight: 600;
+}
+ .pay_method{
+     margin: 35px auto 16px;
+     width: 100%;
+}
+ .pay_method h3{
+     font-size: 13px;
+     font-weight: 600;
+     text-align: center;
+}
+ .pay_method .pay_method_inner{
+     display: flex;
+     width: 100%;
+     font-size: 13px;
+}
+ .pay_method .pay_method_inner .inner_div{
+     width: 50%;
+    /* padding: 0 16px;
+     */
+}
+ .pay_method .pay_method_inner .inner_div:last-child{
+     padding-left: 16px;
+}
+ .pay_method .pay_method_inner .inner_div:first-child{
+     border-right: 1px solid #dedbf1;
+}
+ .pay_method .pay_method_inner .inner_div .title{
+     font-weight: 600;
+     display: flex;
+}
+ .pay_method .pay_method_inner .inner_div .title .circle_box{
+     background: #9e9993;
+     width: 15px;
+     height: 15px;
+     border-radius: 0.25rem;
+     margin-right: 6px;
+     margin-top: 2px;
+}
+ .pay_method .pay_method_inner .inner_div .info{
+    /* margin-left: 21px;
+     */
+     font-size: 12px;
+}
+ .pay_method .pay_method_inner .inner_div .pay_meth_icons{
+     margin-top: 16px;
+}
+ .pay_method .pay_method_inner .inner_div .pay_meth_icons img{
+     width: 32px;
+     margin-right: 4px;
+     border-radius: 0.25rem;
+}
+ .pay_method .pay_method_inner .inner_div .pay_meth_icons img:last-child{
+     margin-right: 0;
+}
+ .invoice_header img {
+     width: 80px;
+}
+ .info dd{
+     margin-left: 0;
+     color: #868e96;
+}
+ .pay_method .pay_method_inner .inner_div .info dt{
+     color: black;
+     font-size: 12px;
+     font-weight: 400;
+     margin-bottom: 6px;
+}
+ .pay_method .pay_method_inner .inner_div .info dl:first-of-type{
+     margin-top: 12px;
+}
+ .pay_method .pay_method_inner .inner_div .info .bank_name{
+     font-weight: 600;
+     font-size: 13px;
+}
+.box-white{
+    position: relative;
+}
+ .btn_group{
+     position: absolute;
+     right: 34px;
+     z-index: 2;
+}
+ #print-section{
+     padding: 0 !important;
+}
+ .info_table .td_one {
+     font-size: 12px !important;
+}
+ .table .td_one{
+     width: 25%;
+}
+ .table .td_three {
+     width: 72%;
+}
+ .inv_no .text{
+     font-size: 13px;
+     color: rgb(134, 142, 150);
+}
+ .inv_no .number{
+     font-size: 18px;
+     font-weight: 600;
+}
+ .light_btn {
+     background: #fff;
+     padding: 5px 10px;
+     line-height: 1.4;
+     border: 1px solid #d8e2e7;
+     border-radius: .25rem;
+     letter-spacing: .2px;
+     display: inline-block;
+     font-size: 12px;
+     color: #343434;
+}
+ .light_btn:hover {
+     background: #dedbf1;
+     transition: all 1s cubic-bezier(0.19, 1, 0.22, 1) 0s;
+     color: currentColor;
+}
+ .pay_method .pay_method_inner .info_table tr td{
+     padding-bottom: 6px;
+}
+ #print_area .invoice_header img {
+     width: 170px;
+}
+ .table .td_three strong{
+     font-weight: 600;
+     color: black;
+}
+ 

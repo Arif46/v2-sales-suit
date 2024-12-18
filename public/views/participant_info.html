@@ -1,0 +1,127 @@
+<!--step 3-->
+
+<!--participant -->
+<section class="box-typical proj-page" ng-repeat="x in dayInfoList">
+    <section class="proj-page-section proj-page-assigned">
+        Event Date {{x.event_start | date :'dd-MM-yyyy'}}
+        <div class="row">
+            <div class="col-lg-6">
+
+                <fieldset class="form-group">
+                    <label for="group" class="form-label semibold">
+                        Group
+                        <span class="color-red">*</span>
+                    </label>
+                    <select
+                            id="my-multi33"
+                            multiple="multiple"
+                            data-value="id"
+                            data-placeholder="With ng-chnage"
+                            ng-options="item as item.name for item in x.groupUniversityInfo track by item.id"
+                            ng-model="x.selectedGroup"
+                            sc-multi-select>
+                    </select>
+                </fieldset>
+                <div ng-repeat="g in x.selectedGroup">
+                    <p class="bg-success">Group Name:{{g.name}}</p>
+                    <div ng-repeat="un in g.latest_universities">
+                        <fieldset class="form-group">
+                            <label class="checkbox-inline">
+                                <input type="checkbox" id="inlineCheckbox1" ng-checked="un.isSelected"
+                                       ng-model="un.isSelected"> {{un.name}}
+
+
+                            </label>
+                        </fieldset>
+                        <div ng-show="un.isSelected" class="form-inline">
+                            <div class="form-group">
+                                <label>select Staff</label>
+                                <select
+                                        class="form-inline"
+                                        id="my-multi339"
+                                        multiple="multiple"
+                                        data-value="id"
+                                        data-placeholder="With ng-chnage"
+                                        ng-options="item as item.name for item in staffs track by item.id"
+                                        ng-model="un.selectedStaff"
+                                        sc-multi-select/>
+                            </div>
+
+                            <div class="form-group" ng-repeat="aStaff in un.selectedStaff">
+                                <label for="inputEmail3" class="col-sm-6 control-label">{{aStaff.name}} -dutites</label>
+                                <div class="col-sm-6">
+                                    <textarea class="form-control" ng-model="aStaff.details" rows="2">{{aStaff.details}}</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+            <div class="col-lg-6">
+
+
+                <fieldset class="form-group">
+                    <label for="university" class="form-label semibold">
+                        University
+                        <span class="color-red">*</span>
+                    </label>
+                    <select
+                            id="my-multi44"
+                            multiple="multiple"
+                            data-value="id"
+                            data-placeholder="With ng-chnage"
+                            ng-options="item as item.name for item in x.universityList track by item.id"
+                            ng-model="x.selectedUniversityList"
+                            sc-multi-select>
+                    </select>
+                    <div ng-repeat="m in x.selectedUniversityList">
+                        <p class="bg-success">University Name:{{m.name}}</p>
+                        <div class="form-inline">
+                            <div class="form-group">
+                                <label>select Staff</label>
+                                <select
+                                        class="form-inline"
+                                        id="my-multi3396"
+                                        multiple="multiple"
+                                        data-value="id"
+                                        data-placeholder="With ng-chnage"
+                                        ng-options="item as item.name for item in staffs track by item.id"
+                                        ng-model="m.selectedStaff"
+                                        sc-multi-select/>
+                            </div>
+                        </div>
+                        <div class="form-group" ng-repeat="aStaff in m.selectedStaff">
+                            <label for="inputEmail3" class="col-sm-6 control-label">{{aStaff.name}} -dutites</label>
+                            <div class="col-sm-6">
+                                <textarea class="form-control" ng-model="aStaff.details" rows="2">{{aStaff.details}}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+
+            </div>
+
+        </div>
+
+    </section>
+</section>
+
+<div class="row">
+    <div class="col-lg-12">
+
+        <button type="button" ng-click="submitThirdStep()" class="btn btn-inline btn-success pull-right">
+            <span class="btn-icon">
+                <i class="fa fa-save"></i>
+            </span>
+            Save
+        </button>
+    </div>
+</div>

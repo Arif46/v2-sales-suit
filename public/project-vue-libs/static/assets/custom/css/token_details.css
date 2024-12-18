@@ -1,0 +1,470 @@
+.token_details_left_part .card, .token_details_right_part .card{
+    border: none;
+    border-radius: 4px;
+    /*box-shadow: rgb(177 177 204) 2px 2px 6px;*/
+  }
+  .token_details_left_part .card .card-header, .token_details_right_part .card .card-header{
+    /*background: #2e1153;*/
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+
+    padding: 7px 20px !important;
+  }
+  .token_details_left_part .card .card-header .simple_title, .token_details_right_part .card .card-header .simple_title{
+    color: #2e1153;
+    letter-spacing: .4px;
+    font-size: 13.5px;
+    font-weight: bold;
+  }
+  .token_details_left_part .card .card-header h3, .token_details_right_part .card .card-header h3{
+    font-size: 13px; 
+    font-weight: bold; 
+    margin-bottom: 0; 
+    color: #2e1153;
+  }
+  .token_details_left_part .card .card-body .ticket_description {
+    color: black;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: .1px;
+}
+.token_details_left_part .issue_box .attachments a .attachment, .token_details_left_part .comment_box .attachments a .attachment{
+  border: 1.5px solid #b6b4ca;
+  width: fit-content;
+  border-radius: 4px;
+  color: #625f8b;
+  font-size: 13px;
+  display: inline-block;
+  margin-top: 8px;
+}
+.token_details_left_part .issue_box .attachments a .attachment{
+  padding: 2px 8px;
+  margin-right: 5px;
+}
+/*.token_details_left_part .issue_box .card-header .simple_title .fa-exclamation-circle{
+  position: relative;
+  font-size: 20px;
+  top: 2px;
+}*/
+.token_details_left_part .issue_box .attachments a .attachment .fa-paperclip{
+  border-right: 1.5px solid #b6b4ca;
+  padding-right: 8px;
+}
+.token_details_left_part .comment_box .attachments a .attachment{
+  padding: 2px 7px;
+  margin-left: : 5px;
+}
+.token_details_left_part .comment_box .single_comment_user .attachments{
+  float: right;
+}
+/*.token_details_left_part .comment_box .card-header .simple_title .fa-comment-o{
+  position: relative;
+  font-size: 20px;
+}*/
+.token_details_left_part .comment_box .card-header .comment_counter{
+  margin-bottom: 2px;
+  color: #2e1153;
+  font-size: 12px;
+  padding: 1px 8px 0;
+  border-radius: 50px;
+  background-color: #fefefe;
+  margin-left: 10px;
+  font-weight: 700;
+  top: -1px;
+  position: relative;
+  border: 1px solid #2e1153;
+}
+.comment_box .comment_form{
+  display: flex;
+  width: 100%;
+}
+.comment_box .comment_form .comment_form_left{
+  width: 84%;
+}
+.comment_box .comment_form .comment_form_left textarea{
+  background: #f2f3f5;
+  height: 35px !important;
+}
+.comment_box .comment_form .comment_form_middle{
+  width: 8%;
+  text-align: right;
+}
+.comment_box .comment_form .comment_form_right{
+  width: 8%;
+  text-align: right;
+}
+.comment_form_middle .file-upload {
+  /*position: relative;*/
+  display: inline-block;
+}
+
+.comment_form_middle .file-upload__label {
+  display: block;
+  padding: 7px 12px;
+  color: #b6b4ca;
+  background: #fff;
+  border-radius: .4em;
+  transition: background .3s;
+  border: 1px dashed #e3e8ec;
+  cursor: pointer;
+}
+    
+.comment_form_middle .file-upload__input {
+    position: absolute;
+    /*left: 0;*/
+    top: 0;
+    right: 0;
+    bottom: 0;
+    font-size: 1;
+    width:0;
+    height: 100%;
+    opacity: 0;
+}
+.comment_form_right .btn{
+    padding: 7px 15px;
+    background: #2e1153;
+    border: none;
+}
+.comment_box .single_comment_admin, .comment_box .single_comment_user{
+    background: #f2f3f5;
+    margin: 15px 0;
+    padding: 15px;
+    display: flex;
+    width: 100%;
+}
+.comment_box .single_comment_admin .comment_info_outer, .comment_box .single_comment_user .comment_info_outer {
+  width: 68%;
+}
+.comment_box .single_comment_admin .comment_info_outer .comment_info, .comment_box .single_comment_user .comment_info_outer .comment_info {
+    /*height: 55px;*/
+    background: white;
+    position: relative;
+    -moz-border-radius: 10px;
+    -webkit-border-radius: 10px;
+    border-radius: 5px;
+    padding: 15px;
+}
+.comment_box .single_comment_admin .comment_info_outer .comment_info p, .comment_box .single_comment_user .comment_info_outer .comment_info p {
+  /*position: absolute;
+  top: 50%;
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);*/
+  font-size: 14px;
+  margin-bottom: 0;
+}
+.comment_box .single_comment_admin .comment_info_outer .comment_info:before, .comment_box .single_comment_user .comment_info_outer .comment_info:before {
+   content:"";
+   position: absolute;
+   top: 0;
+   width: 0;
+   height: 0;
+   border-top: 15px solid transparent;
+   border-bottom: 15px solid transparent;
+}
+.comment_box .single_comment_admin .comment_info_outer .comment_info:before {
+  left: 99%;
+   border-left: 35px solid #fff;
+}
+.comment_box .single_comment_user .comment_info_outer .comment_info:before {
+  right: 99%;
+   border-right: 35px solid #fff;
+}
+.comment_box .single_comment_admin .user_info_outer, .comment_box .single_comment_user .user_info_outer {
+  width: 32%;
+}
+.comment_box .single_comment_admin .user_info_outer .user_info, .comment_box .single_comment_user .user_info_outer .user_info {
+  background: #2e1153;
+  border-radius: 50px;
+  color: #fff;
+  align-self: center;
+  padding: 10px;
+  font-size: 13px;
+  align-items: center;
+  display: flex;
+}
+.comment_box .single_comment_admin .user_info_outer .user_info{
+  margin-left: 45px;
+}
+.comment_box .single_comment_user .user_info_outer .user_info{
+  margin-right: 45px;
+}
+.comment_box .single_comment_admin .user_info_outer .user_info img, .comment_box .single_comment_user .user_info_outer .user_info img{
+  width: 30px; 
+  border-radius: 40px;
+  height: 30px;
+  margin-right: 12px !important;
+}
+.comment_box .single_comment_admin .comment_info_outer .comment_info{
+  text-align: left;
+}
+.comment_box .single_comment_user .comment_info_outer .comment_info{
+  text-align: right;
+}
+.comment_box .single_comment_user .comment_info_outer .comment_info p{
+  right: 15px;
+}
+.comment_box .single_comment_admin .user_info_outer .text-muted {
+  margin-left: 55px;
+  text-align: center;
+}
+.comment_box .single_comment_user .user_info_outer .text-muted {
+  margin-right: 55px;
+  text-align: center;
+}
+.token_info_box .title_box{
+    /*color: #fff;
+letter-spacing: .3px;
+background: #2e1153;
+padding: 5px 10px;
+font-size: 12px;
+font-weight: 500;
+width: 100px;
+text-align: center;
+margin: 0 auto;
+border-radius: 0.25rem;*/
+background: #2e1153;
+    padding: 5px;
+    text-align: center;
+    margin: 5px 0 20px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.3px;
+    border-radius: .25rem;
+    position: relative;
+  }
+  .token_info_box .title_box div{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-right: -50%;
+    transform: translate(-50%, -50%);
+  }
+  .token_info_box .token_id{
+    background: #f2f3f5;
+padding: 5px;
+text-align: center;
+margin: 5px 0 20px;
+font-size: 30px;
+font-weight: 700;
+color: #2e1153;
+letter-spacing: 0.3px;
+border-radius: .25rem;
+  }
+  .token_info_box .creator_infos{
+    display: flex;
+    width: 100%;
+  }
+  .token_info_box .creator_infos .left{
+    width: 30%;
+    margin-right: 15px;
+  }
+  .token_info_box .creator_infos .right{
+    width: 70%;
+  }
+  .token_info_box .content_box{
+    color: #827770;
+background: #f2f3f5;
+padding: 5px 10px;
+font-size: 14px;
+font-weight: 500;
+width: 100%;
+border-radius: 0.25rem;
+  }
+  .token_info_box .content_box img{
+    width: 19px;
+    height: 19px;
+    border-radius: 40px;
+  }
+  .token_info_box .title_box_status{
+    color: #fff;
+letter-spacing: .4px;
+background: #2e1153;
+padding: 7px 10px;
+font-size: 12px;
+font-weight: 500;
+text-align: center;
+border-radius: 0.25rem;
+margin: 20px 0 15px;
+  }
+  .token_info_box .creator_infos .title_box{
+    width: 100%;
+  }
+  .token_info_box .status_btns .btn{
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    cursor: auto;
+    width: 100%;
+    margin-right: 3px;
+    padding: 6px 0;
+    font-size: 12px;
+  }
+  .token_info_box .status_btns .btn:last-child{
+    margin-right: 0;
+  }
+  .token_info_box .status_btns .status_open{
+    background: #faebd7;
+    border: 1px solid #bf006f;
+    color: #bf006f;
+    border-color: #faebd7;
+  }
+  .token_info_box .status_btns .status_assigned{
+    background: #fdf9c5;
+    border: 1px solid #dbb232;
+    color: #dbb232;
+    border-color: #fdf9c5;
+  }
+  .token_info_box .status_btns .status_working{
+    background: #fde8bf;
+    border: 1px solid #d77e34;
+    color: #d77e34;
+    border-color: #fde8bf;
+  }
+  .token_info_box .status_btns .status_fixed{
+    background: #d7e9c8;
+    border: 1px solid #17a546;
+    color: #17a546;
+    border-color: #d7e9c8;
+  }
+  .token_info_box .status_btns .status_deactive{
+    color: #ccc;
+    background: #fff;
+    border: 1px dashed #e3e8ec;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .3px;
+  }
+/*.token_details_right_part .activity_log_box .card-header .simple_title .fa-history{
+  position: relative;
+  font-size: 20px;
+  top: 2px;
+}*/
+.token_details_right_part .activity_log_box .single_activity_log{
+    background: #f2f3f5;
+    color: #827770;
+    padding: 15px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 0.25rem;
+    margin-bottom: 15px;
+}
+.token_details_right_part .activity_log_box .single_activity_log:last-child{
+  margin-bottom: 0;
+}
+.activity_log_box .card-body .activity_logs{
+  max-height: 309px;
+    overflow-y: auto;
+    box-sizing: content-box;
+    padding-right: 15px;
+}
+.activity_log_box .card-body .activity_logs::-webkit-scrollbar {
+      width: 7px;
+    }
+    .activity_log_box .card-body .activity_logs::-webkit-scrollbar-track {
+      background: #fff;
+      border-radius: 5px;
+    }
+    .activity_log_box .card-body .activity_logs::-webkit-scrollbar-thumb {
+      /*background: #00a8ff;*/
+      background: linear-gradient(90deg, rgba(183,180,212,1) 0%, rgb(165 164 181) 0%, #fff 75%);
+      border-radius: 5px;
+    }
+    .issue_box .no_attach, .activity_log_box .no_activity{
+      font-size: 13px;
+    }
+    .comment_box .single_comment_admin .user_info_outer .user_info .name, .comment_box .single_comment_user .user_info_outer .user_info .name{
+  line-height: 16px;
+}
+.token_info_box .status_close_btn{
+    color: #2e1153;
+    letter-spacing: .3px;
+    background: #ccc;
+    padding: 5px 10px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    border-radius: 0.25rem;
+    margin: 20px 0 15px;
+  }
+  .comment_box .no_comment{
+    margin: 0;
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    margin-right: -50%;
+    transform: translate(-50%, -50%);
+    font-size: 13px;
+  }
+  /*.comment_box .card-body{
+    min-height: 300px;
+  }*/
+  .token_info_box .status_btns{
+    /*text-align-last: justify;*/
+    display: flex;
+  }
+  .token_info_box .icon_box{
+    color: #2e1153;
+    padding: 5px 10px;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 auto;
+    border-radius: 0.25rem;
+    text-align: right;
+  }
+  .token_details_left_part .issue_box .attachments a:hover .attachment, .token_details_left_part .issue_box .attachments a:hover .fa{
+    color: #ff7f00 !important;
+    transition: all 1s cubic-bezier(0.19, 1, 0.22, 1) 0s;
+    border-color: #ff7f00;
+  }
+  .comment_form_middle .file-upload:hover *{
+    color: #ff7f00 !important;
+    transition: all 1s cubic-bezier(0.19, 1, 0.22, 1) 0s;
+    border-color: #ff7f00;
+  }
+  .token_details_left_part .comment_box .attachments a .attachment:hover{
+    color: #ff7f00 !important;
+    transition: all 1s cubic-bezier(0.19, 1, 0.22, 1) 0s;
+    border-color: #ff7f00;
+  }
+  .comment_box .comment_form .btn{
+    border: 1px solid #2e1153 !important;
+    padding: 8px 16px;
+  }
+  .comment_box .comment_form .btn:hover{
+    background-color: #fff !important;
+    border: 1px solid #2e1153 !important;
+    color: #2e1153 !important;
+    padding: 8px 16px;
+  }
+
+  .token_info_box .token_number_box{
+    display: flex;
+    width: 100%;
+  }
+  .token_info_box .token_number_box .title_box{
+    width: 30%;
+    margin-right: 15px;
+  }
+  .token_info_box .token_number_box .token_id{
+    width: 70%;
+  }
+
+  .problem_area_box .problem_area{
+    background: #f2f3f5;
+    padding: 15px;
+    color: #827770;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 0.25rem;
+  }
+  .problem_area_box .problem_area .fa-long-arrow-right{
+    top: 1px;
+    position: relative;
+    margin: 0 5px;
+  }
+  
+
+
+
+  

@@ -1,0 +1,41 @@
+body{
+	font-size: 12px;
+	font-family: 'Proxima Nova', sans-serif;
+    line-height: 1.4;
+}
+.box-white{
+	background: #fff;
+	padding: 15px;
+	font-size: 12px;
+	margin-bottom: 20px;
+	border-radius: 3px;
+}
+.box-title .app {
+    background: #fff;
+    width: 32%;
+    padding: 6px 20px;
+    margin-bottom: 0px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-left: 4%;
+}
+.text-semibold{
+	font-weight: 600; 
+}
+.form-label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.checkbox-bird input+label {
+    font-size: 13px !important;
+    line-height: 15px;
+}
+
+.checkbox, .checkbox-bird, .checkbox-detailed, .checkbox-slide, .checkbox-toggle, .radio {
+    margin-bottom: 6px;
+
+}
+.checkbox input+label, .checkbox-bird input+label, .checkbox-detailed input+label, .checkbox-slide input+label, .checkbox-toggle input+label, .radio input+label{
+	font-size: 14px !important;
+}

@@ -1,0 +1,3 @@
+.sync_tz_time, .sync_tz_date, .sync_tz_datetime{
+	visibility: hidden;
+}

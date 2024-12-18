@@ -1,0 +1,90 @@
+<!--step 5-->
+
+<!--assigned list -->
+
+
+    <div class="tbl">
+        <div class="tbl-row">
+            <div class="tbl-cell">
+                <h2>Todos </h2>
+
+            </div>
+            <div class="tbl-cell">
+                <button  class="btn btn-inline btn-secondary pull-right">
+                            <span class="btn-icon">
+                                <i class="fa fa-plus"></i>
+                            </span>
+                    Create new
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+<div id="printableArea">
+
+
+
+    <section class="card">
+        <div class="card-block">
+            <table class="display table table-striped table-bordered" cellspacing="0" width="100%">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Day</th>
+                    <th>Group</th>
+                    <th>University</th>
+                    <th>Staff</th>
+                    <th>Designation</th>
+                    <th>Time</th>
+                </tr>
+                </thead>
+                <tbody>
+
+                <tr>
+
+                    <td>1</td>
+                    <td>12-5-18</td>
+                    <td><b>group one</b>
+                        <ul>
+                            <li>
+
+                                uni 1
+
+                            </li>
+                        </ul>
+
+                    </td>
+                    <td>uni 1</td>
+                    <td>sojib</td>
+                    <td>manager</td>
+                    <td>1:45-2:45</td>
+
+
+                </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+
+
+</div>
+
+<script>
+    function printDiv(divName) {
+        var printContents = document.getElementById(divName).innerHTML;
+        var originalContents = document.body.innerHTML;
+
+        document.body.innerHTML = printContents;
+
+        window.print();
+
+        document.body.innerHTML = originalContents;
+    }
+</script>
+
+

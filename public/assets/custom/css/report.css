@@ -1,0 +1,40 @@
+/* min.css 1065 no line*/
+.statistic-box.blue {
+  background-color: #304b58;
+  background-image: url('../img/statistic-box-blue.png');
+}
+.statistic-box.black {
+  background-color: #304b58;
+  background-image: url('../img/statistic-box-black.png');
+}
+.control-panel-container .custom-right-side-navs li a{
+  color: #333 !important;
+  font-size: 15px !important;
+}
+.control-panel-container .custom-right-side-navs li a:hover{
+  color: #068aa7 !important;
+}
+.statistic-box .number{
+  font-size: 30px;
+}
+.control-panel.open .page-content {
+    padding-right: 245px;
+}
+.control-panel.open .control-panel-container {
+    width: 238px;
+}
+.data-table-order{
+  width: 70px;
+  height: 45px;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+#pending_list_filter label{
+  display: none !important;
+}
+.control-panel.open .control-panel-container .text {
+    line-height: 35px;
+}
+.table a{
+  border-bottom: none !important;
+}
