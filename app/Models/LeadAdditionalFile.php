@@ -20,8 +20,8 @@ class LeadAdditionalFile extends Model{
 
         if($this->lead()->exists() && $this->filename){
 
-            $folder=str_slug(
-                $this->lead->query_number.'-'.str_replace(' ', '-', $this->lead->given_name),
+            $folder=\Illuminate\Support\Str::slug(
+                $this->lead->query_number.'-'.\Illuminate\Support\Str::replace(' ', '-', $this->lead->given_name),
                 '-'
             );
 

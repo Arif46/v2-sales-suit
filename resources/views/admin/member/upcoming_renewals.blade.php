@@ -375,8 +375,8 @@
                                 </label>
                                 <select id="email_verified" name="email_verified" class="form-control">
                                     <option value="none" disabled="" selected=""> Select Verified</option>
-                                    <option value=verified @if(old('email_verified')==verified) selected="" @endif>Verified Email</option>
-                                    <option value=unverified @if(old('email_verified')==unverified) selected="" @endif>Unverified Email</option>
+                                    <option value="verified" @if(old('email_verified')=='verified') selected="" @endif>Verified Email</option>
+                                    <option value="unverified" @if(old('email_verified')=='unverified') selected="" @endif>Unverified Email</option>
                                 </select>
                             </div>
                             <div class="col-md-3 form-group my-2">
@@ -407,9 +407,9 @@
                                 </label>
                                 <select id="invoice" name="invoice" class="form-control">
                                     <option value="none" disabled="" selected="">Select Status</option>
-                                    <option value="Paid" @if(old('invoice')==Paid) selected="" @endif>Paid</option>
-                                    <option value="Due" @if(old('invoice')==Due) selected="" @endif>Due</option>
-                                    <option value="Missing" @if(old('invoice')==Missing) selected="" @endif>None</option>
+                                    <option value="Paid" @if(old('invoice')=='Paid') selected="" @endif>Paid</option>
+                                    <option value="Due" @if(old('invoice')=='Due') selected="" @endif>Due</option>
+                                    <option value="Missing" @if(old('invoice')=='Missing') selected="" @endif>None</option>
                                 </select>
                             </div>
                             <div class="col-md-3 form-group">
@@ -424,8 +424,8 @@
                                 </label>
                                 <select id="expired_date_status" name="expired_date_status" class="form-control">
                                     <option value="none" disabled="" selected="">Select Status</option>
-                                    <option value="Yes" @if(old('expired_date_status')==Yes) selected="" @endif>Yes</option>
-                                    <option value="No" @if(old('expired_date_status')==No) selected="" @endif>No</option>
+                                    <option value="Yes" @if(old('expired_date_status')=='Yes') selected="" @endif>Yes</option>
+                                    <option value="No" @if(old('expired_date_status')=='No') selected="" @endif>No</option>
                                 </select>
                             </div>
                             <div class="col-md-3 form-group text-center">
@@ -506,15 +506,15 @@
 
                                                 <span style="font-weight: 700;" class="text_bold title-hover"> {{ $item->name }} </span>
                                             </a>
-                                            &bull;
+                                            .
                                             <span class="tooltips" title="" style="color: #868e96; margin-top: 1px; display: inline-block;" data-original-title="Registration Date">
                                                 <i class="fa fa-calendar-plus-o" style="color: #908f8f;"></i>
                                                 {{$item->created_at->format('d M Y')}}
                                             </span>
-                                            &bull;
+                                            .
                                             @php
 
-                                                $date1 = date_create(date());
+                                                $date1 = date_create(date('Y-m-d'));
                                                 $date2 = date_create($item->created_at);
                                                 //date_diff($date1, $date2)->format('%y years, %m months and %d days');
                                                 $dateDifference = date_diff($date1, $date2)->format('%y Years');
@@ -616,58 +616,58 @@
                                             @if($l['company_id'] == $item->id)
                                             <span class="activity_counter_badge tooltips hover-circle" title="Day-1">
                                                 <span>
-                                                    {{$l['day_1'] == 0 ? '&bull;' : $l['day_1']}}
+                                                    {{$l['day_1'] == 0 ? '.' : $l['day_1']}}
                                                 </span>
                                             </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Day-2">
                                                 <span>
-                                                    {{$l['day_2'] == 0 ? '&bull;' : $l['day_2']}}
+                                                    {{$l['day_2'] == 0 ? '.' : $l['day_2']}}
                                                 </span>
                                             </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Day-3">
                                                 <span>
-                                                    {{$l['day_3'] == 0 ? '&bull;' : $l['day_3']}}
+                                                    {{$l['day_3'] == 0 ? '.' : $l['day_3']}}
                                                 </span>
                                             </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Day-4">
                                                 <span>
-                                                    {{$l['day_4'] == 0 ? '&bull;' : $l['day_4']}}
+                                                    {{$l['day_4'] == 0 ? '.' : $l['day_4']}}
                                                 </span>
                                             </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Day-5">
                                                 <span>
-                                                    {{$l['day_5'] == 0 ? '&bull;' : $l['day_5']}}
+                                                    {{$l['day_5'] == 0 ? '.' : $l['day_5']}}
                                                 </span>
                                             </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Day-6">
                                                 <span>
-                                                    {{$l['day_6'] == 0 ? '&bull;' : $l['day_6']}}
+                                                    {{$l['day_6'] == 0 ? '.' : $l['day_6']}}
                                                 </span>
                                             </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Day-7">
                                                 <span>
-                                                    {{$l['day_7'] == 0 ? '&bull;' : $l['day_7']}}
+                                                    {{$l['day_7'] == 0 ? '.' : $l['day_7']}}
                                                 </span>
                                             </span>
                                             <span style="border-left: 1px solid #9E9E9E; border-radius: 0px; padding: 3px;margin-left: 15px;margin-right: 0px;"> </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Day-7-14">
                                                 <span>
-                                                    {{$l['day_7_14'] == 0 ? '&bull;' : $l['day_7_14']}}
+                                                    {{$l['day_7_14'] == 0 ? '.' : $l['day_7_14']}}
                                                 </span>
                                             </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Day-14-30">
                                                 <span>
-                                                    {{$l['day_14_30'] == 0 ? '&bull;' : $l['day_14_30']}}
+                                                    {{$l['day_14_30'] == 0 ? '.' : $l['day_14_30']}}
                                                 </span>
                                             </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Month-2-4">
                                                 <span>
-                                                    {{$l['month_2_4'] == 0 ? '&bull;' : $l['month_2_4']}}
+                                                    {{$l['month_2_4'] == 0 ? '.' : $l['month_2_4']}}
                                                 </span>
                                             </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Month-4-6">
                                                 <span>
-                                                    {{$l['month_4_6'] == 0 ? '&bull;' : $l['month_4_6']}}
+                                                    {{$l['month_4_6'] == 0 ? '.' : $l['month_4_6']}}
                                                 </span>
                                             </span>
                                             @endif
@@ -677,58 +677,58 @@
                                             @if($log['company_id'] == $item->id)
                                             <span class="activity_counter_badge tooltips hover-circle" title="Day-1">
                                                 <span>
-                                                    {{$log['day_1'] == 0 ? '&bull;' : $log['day_1']}}
+                                                    {{$log['day_1'] == 0 ? '.' : $log['day_1']}}
                                                 </span>
                                             </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Day-2">
                                                 <span>
-                                                    {{$log['day_2'] == 0 ? '&bull;' : $log['day_2']}}
+                                                    {{$log['day_2'] == 0 ? '.' : $log['day_2']}}
                                                 </span>
                                             </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Day-3">
                                                 <span>
-                                                    {{$log['day_3'] == 0 ? '&bull;' : $log['day_3']}}
+                                                    {{$log['day_3'] == 0 ? '.' : $log['day_3']}}
                                                 </span>
                                             </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Day-4">
                                                 <span>
-                                                    {{$log['day_4'] == 0 ? '&bull;' : $log['day_4']}}
+                                                    {{$log['day_4'] == 0 ? '.' : $log['day_4']}}
                                                 </span>
                                             </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Day-5">
                                                 <span>
-                                                    {{$log['day_5'] == 0 ? '&bull;' : $log['day_5']}}
+                                                    {{$log['day_5'] == 0 ? '.' : $log['day_5']}}
                                                 </span>
                                             </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Day-6">
                                                 <span>
-                                                    {{$log['day_6'] == 0 ? '&bull;' : $log['day_6']}}
+                                                    {{$log['day_6'] == 0 ? '.' : $log['day_6']}}
                                                 </span>
                                             </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Day-7">
                                                 <span>
-                                                    {{$log['day_7'] == 0 ? '&bull;' : $log['day_7']}}
+                                                    {{$log['day_7'] == 0 ? '.' : $log['day_7']}}
                                                 </span>
                                             </span>
                                             <span style="border-left: 1px solid #9E9E9E; border-radius: 0px; padding: 3px;margin-left: 15px;margin-right: 0px;"> </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Day-7-14">
                                                 <span>
-                                                    {{$log['day_7_14'] == 0 ? '&bull;' : $log['day_7_14']}}
+                                                    {{$log['day_7_14'] == 0 ? '.' : $log['day_7_14']}}
                                                 </span>
                                             </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Day-14-30">
                                                 <span>
-                                                    {{$log['day_14_30'] == 0 ? '&bull;' : $log['day_14_30']}}
+                                                    {{$log['day_14_30'] == 0 ? '.' : $log['day_14_30']}}
                                                 </span>
                                             </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Month-2-4">
                                                 <span>
-                                                    {{$log['month_2_4'] == 0 ? '&bull;' : $log['month_2_4']}}
+                                                    {{$log['month_2_4'] == 0 ? '.' : $log['month_2_4']}}
                                                 </span>
                                             </span>
                                             <span class="activity_counter_badge tooltips hover-circle" title="Month-4-6">
                                                 <span>
-                                                    {{$log['month_4_6'] == 0 ? '&bull;' : $log['month_4_6']}}
+                                                    {{$log['month_4_6'] == 0 ? '.' : $log['month_4_6']}}
                                                 </span>
                                             </span>
                                             @endif
@@ -837,7 +837,8 @@
                                                 $discount = $item['company_invoice_last']['discount'] ?? 0;
                                                 $grand_total = ($item['company_invoice_last']['net_total'] - $item['company_invoice_last']['discount']) ?? 0;
                                                 $net_total = $item['company_invoice_last']['net_total'] ?? 0;
-                                                $amount = ($discount/$net_total)*100;
+
+                                                $amount = $discount > 0 ? ($discount/$net_total)*100 : 00;
                                             @endphp
                                             <span class="tooltips d-block" id="amount_count" title="Without discount">
                                                 £{{round($grand_total) ?? 00}}

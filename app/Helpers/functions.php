@@ -94,7 +94,7 @@ function sams_is_domicile_check($university_id){
     return $result;
 }
 
-function check_agent_roles($roles = [], $agent){
+function check_agent_roles($roles = [], $agent=NULL){
 	return \App\Models\AgentRole::where('agent_id', $agent->id)->whereIn('role_id', $roles)->exists();
 }
 
@@ -232,7 +232,7 @@ function lead_document_path($args=[]){
 		cn($attr, 'lead.given_name', FALSE)
 	){
 
-		$folder=str_slug($attr->lead->query_number.'-'.$attr->lead->given_name, '-');
+		$folder=\Illuminate\Support\Str::slug($attr->lead->query_number.'-'.$attr->lead->given_name, '-');
 		
 		if($attr->additional) $path=public_path("/uploads/{$folder}/additional_doc");
 		else $path=public_path("/uploads/{$folder}/all_documents");
@@ -409,7 +409,7 @@ function lead_document_location(\App\Models\Lead $lead, $file=NULL, $additional=
 
 	if($lead->query_number){
 
-		$path=str_slug("{$lead->query_number}-{$lead->given_name}", '-');
+		$path=\Illuminate\Support\Str::slug("{$lead->query_number}-{$lead->given_name}", '-');
 		$path.="/{$postfix}";
 
 		$old_path_exists=\Storage::disk('lead_documents')->exists($old_path);
@@ -436,8 +436,8 @@ function lead_document_location(\App\Models\Lead $lead, $file=NULL, $additional=
 
 function update_lead_document_location(\App\Models\Lead $lead, $old_name){
 
-	$old_directory=str_slug("{$lead->query_number}-{$old_name}", '-');
-	$new_directory=str_slug("{$lead->query_number}-{$lead->given_name}", '-');
+	$old_directory=\Illuminate\Support\Str::slug("{$lead->query_number}-{$old_name}", '-');
+	$new_directory=\Illuminate\Support\Str::slug("{$lead->query_number}-{$lead->given_name}", '-');
 
 	$old_paths=[
 		'all_documents'=>"{$old_directory}/all_documents",
@@ -529,11 +529,11 @@ function add_lead_document(
 
 		if($lead->query_number){
 
-			$file_name=str_slug("{$lead->query_number}_{$lead->given_name}_{$lead->family_name}_{$lead_document->name}_{$uniqid}", '_').'.'.$extension;
+			$file_name=\Illuminate\Support\Str::slug("{$lead->query_number}_{$lead->given_name}_{$lead->family_name}_{$lead_document->name}_{$uniqid}", '_').'.'.$extension;
 
 		}else{
 
-			$file_name=str_slug("{$lead->given_name}_{$lead->family_name}_{$lead_document->name}_{$uniqid}", '_').'.'.$extension;
+			$file_name=\Illuminate\Support\Str::slug("{$lead->given_name}_{$lead->family_name}_{$lead_document->name}_{$uniqid}", '_').'.'.$extension;
 
 		}
 
@@ -610,7 +610,7 @@ function delete_lead_document($document_id){
 
 		$lead=\App\Models\Lead::find($lead_document->lead_id);
 
-		//$file=str_slug("{$lead->query_number}-{$lead->given_name}", '-');
+		//$file=\Illuminate\Support\Str::slug("{$lead->query_number}-{$lead->given_name}", '-');
 		//$file.="/all_documents/{$lead_document->file}";
 
 		$file=lead_document_location($lead, $lead_document->file);
@@ -640,7 +640,7 @@ function lead_document_url($document_id, $if_false='#'){
 
 		$lead=\App\Models\Lead::find($lead_document->lead_id);
 
-		//$file=str_slug("{$lead->query_number}-{$lead->given_name}", '-');
+		//$file=\Illuminate\Support\Str::slug("{$lead->query_number}-{$lead->given_name}", '-');
 		//$file.="/all_documents/{$lead_document->file}";
 
 		$file=lead_document_location($lead, $lead_document->file);
@@ -801,7 +801,7 @@ function permission_status($permission_name)
  
 
 function convert_title_case($str){
-	return ucwords(str_replace(['_', '-', ','], ' ', $str));
+	return ucwords(\Illuminate\Support\Str::replace(['_', '-', ','], ' ', $str));
 }
 
 function email_subject($name=NULL, $args=[]){
@@ -1379,12 +1379,12 @@ if(!function_exists('named_aws_media')){
 		$lead=$aws_media->lead;
 
 		if($lead){
-			$new_filename=str_slug("{$lead->given_name}_{$lead->family_name}_{$aws_media->document_type}", "_");
+			$new_filename=\Illuminate\Support\Str::slug("{$lead->given_name}_{$lead->family_name}_{$aws_media->document_type}", "_");
 		}
 
 		if($suffix){
 
-			$new_filename.='_'.str_slug($suffix, '_').'.'.$aws_media->extension;
+			$new_filename.='_'.\Illuminate\Support\Str::slug($suffix, '_').'.'.$aws_media->extension;
 
 		}else $new_filename.='.'.$aws_media->extension;
 
@@ -1410,13 +1410,13 @@ function download_aws_media($aws_media_id, string $suffix=NULL){
 
 	if($lead){
 
-		$new_filename=str_slug("{$lead->given_name}_{$lead->family_name}_{$aws_media->document_type}", "_");
+		$new_filename=\Illuminate\Support\Str::slug("{$lead->given_name}_{$lead->family_name}_{$aws_media->document_type}", "_");
 
 	}
 
 	if($suffix){
 
-		$new_filename.='_'.str_slug($suffix, '_').'.'.$aws_media->extension;
+		$new_filename.='_'.\Illuminate\Support\Str::slug($suffix, '_').'.'.$aws_media->extension;
 
 	}else $new_filename.='.'.$aws_media->extension;*/
 
@@ -1976,7 +1976,7 @@ if(!function_exists('franchise_local_tz')){
 
 if(!function_exists('utc_to_local')){
 
-	function utc_to_local($tz, $time_str, $format='d M Y g:i A'){
+	function utc_to_local($tz, $time_str=NULL, $format='d M Y g:i A'){
 
 		return \Carbon\Carbon::parse(
 			$time_str
@@ -2171,7 +2171,7 @@ if(!function_exists('make_api_token')){
 if(!function_exists('convert_tz')){
 
 	function convert_tz(
-		$from_tz='UTC', $to_tz, $time_str, $from_format='Y-m-d H:i:s'
+		$from_tz='UTC', $to_tz=NULL, $time_str=NULL, $from_format='Y-m-d H:i:s'
 	){
 
 		return \Carbon\Carbon::createFromFormat(

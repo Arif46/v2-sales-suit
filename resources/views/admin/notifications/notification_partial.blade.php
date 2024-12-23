@@ -1,5 +1,5 @@
 @forelse($notifications as $notification)
-    @include('admin.notifications.type.'.snake_case(class_basename($notification->type)))
+    @include('admin.notifications.type.'.Illuminate\Support\Str::snake(class_basename($notification->type)))
     @empty
     <br>
     <h4 class="text-danger text-center">No Notification Found!</h4>

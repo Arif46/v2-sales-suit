@@ -10,7 +10,7 @@ class ResourceController extends Controller{
 
 	public function dynamic_resource(Request $request, $name){
 
-		$resource='\App\Models\\'.str_replace(['_', '-'], '', ucwords($name, '_-'));
+		$resource='\App\Models\\'.\Illuminate\Support\Str::replace(['_', '-'], '', ucwords($name, '_-'));
 
 		if($request->get('query')){
 

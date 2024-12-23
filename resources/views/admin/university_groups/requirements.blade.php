@@ -13,9 +13,9 @@
                     <div class="input-group-addon">
                         {{$row->level_data->name}}
                     </div>
-                    <input type="number" class="form-control" min="0" step=".1" name="{{ str_replace(' ','_',strtolower($row->level_data->name)) }}[{{$key}}]" value="{{$row->value}}">
+                    <input type="number" class="form-control" min="0" step=".1" name="{{ \Illuminate\Support\Str::replace(' ','_',strtolower($row->level_data->name)) }}[{{$key}}]" value="{{$row->value}}">
                     <div class="input-group-addon">
-                        <select class="select_unit" name="{{ str_replace(' ','_',strtolower($row->level_data->name)).'_unit' }}[{{$key}}]">
+                        <select class="select_unit" name="{{ \Illuminate\Support\Str::replace(' ','_',strtolower($row->level_data->name)).'_unit' }}[{{$key}}]">
                             <option value="gpa" @if($row->unit == 'gpa'){{ 'selected' }}@endif>GPA</option>
                             <option value="percent" @if($row->unit == 'percent'){{ 'selected' }}@endif>%</option>
                         </select>

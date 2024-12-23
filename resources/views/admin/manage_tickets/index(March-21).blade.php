@@ -358,7 +358,7 @@
                   </td>
                   <td width="20%" class="text-left">
 
-                   {{-- <p class="tooltips text-dark text-justify" data-toggle="tooltip" title="{{ $row->description }}"> {{ str_limit($row->description, $limit = 40, $end = '...') }} </p> --}}
+                   {{-- <p class="tooltips text-dark text-justify" data-toggle="tooltip" title="{{ $row->description }}"> {{ \Illuminate\Support\Str::limit($row->description, $limit = 40, $end = '...') }} </p> --}}
                     {{--  {{substr($row->subject,0,30).' ...'}} --}}
 
                     {{ $row->problem_area ? $row->problem_area->area :'' }} 

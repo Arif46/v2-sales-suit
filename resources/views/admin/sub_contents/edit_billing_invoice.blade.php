@@ -77,7 +77,7 @@
 					</option>
 
 					@foreach($companies as $id=>$name)
-						<option value="{{ $id }}" @if($invoice->company_id == $id) selected @endif title="{{ $name }}">{{ str_limit($name, 44, '...') }}</option>
+						<option value="{{ $id }}" @if($invoice->company_id == $id) selected @endif title="{{ $name }}">{{ \Illuminate\Support\Str::limit($name, 44, '...') }}</option>
 					@endforeach
 				</select>
 			</div>

@@ -125,7 +125,7 @@ class HomeController extends Controller
             'email'=>$request->email,
             'password'=>bcrypt('smed#(7@'),
             'verified'=>0,
-            'token'=>str_random(50),
+            'token'=>\Illuminate\Support\Str::random(50),
             'status'=>1,
             'type'=>1,
             'primary'=>1,

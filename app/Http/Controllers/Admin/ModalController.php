@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Models\Admin;
 use App\Models\Applyuser;
-use PDF;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class ModalController extends Controller{
 
@@ -1513,7 +1513,7 @@ class ModalController extends Controller{
 
             $permission = new \App\Models\Permission;
             $permission->title = $request->name;
-            $permission->name = str_replace(' ', '_', strtolower(trim($request->name))); 
+            $permission->name = \Illuminate\Support\Str::replace(' ', '_', strtolower(trim($request->name))); 
             $permission->guard_name = $request->guard_name;
 
             if($request->parent_id !=""){
@@ -1522,7 +1522,7 @@ class ModalController extends Controller{
 
             $permission->save();
 
-            $permission->name = ($request->parent_id?$request->parent_id.':':'').str_replace(' ', '_', strtolower(trim($request->name))).':'.$permission->id;
+            $permission->name = ($request->parent_id?$request->parent_id.':':'').\Illuminate\Support\Str::replace(' ', '_', strtolower(trim($request->name))).':'.$permission->id;
             $permission->update();
 
             $operation= new \App\Models\AdminCrudOperation;
@@ -1553,7 +1553,7 @@ class ModalController extends Controller{
             $permission = model('Permission')::find($request->permission_id); 
 
             $permission->title = $request->name;
-            $permission->name = ($request->parent_id?$request->parent_id.':':'').str_replace(' ', '_', strtolower(trim($request->name))).':'.$permission->id; 
+            $permission->name = ($request->parent_id?$request->parent_id.':':'').\Illuminate\Support\Str::replace(' ', '_', strtolower(trim($request->name))).':'.$permission->id; 
 
             $permission->guard_name = $request->guard_name;
 

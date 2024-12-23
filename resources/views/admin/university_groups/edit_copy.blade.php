@@ -123,13 +123,13 @@
                                                     </label>
                                                     <div class="btn-group" data-toggle="buttons">
                                                         <label class="btn @if($apply_mode->check_mode($university->id,$level->id)==0){{'active'}}@endif">
-                                                            <input type="radio" name="{{ 'level_'.str_replace(' ','_',strtolower($level->name)) }}[{{$key}}]" autocomplete="off" value="0" @if($apply_mode->check_mode($university->id,$level->id)==0){{'checked'}}@endif>Direct
+                                                            <input type="radio" name="{{ 'level_'.\Illuminate\Support\Str::replace(' ','_',strtolower($level->name)) }}[{{$key}}]" autocomplete="off" value="0" @if($apply_mode->check_mode($university->id,$level->id)==0){{'checked'}}@endif>Direct
                                                         </label>
                                                         <label class="btn  @if($apply_mode->check_mode($university->id,$level->id)==1){{'active'}}@endif">
-                                                            <input type="radio" name="{{ 'level_'.str_replace(' ','_',strtolower($level->name)) }}[{{$key}}]" autocomplete="off" value="1" @if($apply_mode->check_mode($university->id,$level->id)==1){{'checked'}}@endif>Group
+                                                            <input type="radio" name="{{ 'level_'.\Illuminate\Support\Str::replace(' ','_',strtolower($level->name)) }}[{{$key}}]" autocomplete="off" value="1" @if($apply_mode->check_mode($university->id,$level->id)==1){{'checked'}}@endif>Group
                                                         </label>
                                                         <label class="btn  @if($apply_mode->check_mode($university->id,$level->id)==2){{'active'}}@endif">
-                                                            <input type="radio" name="{{ 'level_'.str_replace(' ','_',strtolower($level->name)) }}[{{$key}}]" autocomplete="off" value="2" @if($apply_mode->check_mode($university->id,$level->id)==2){{'checked'}}@endif>Both
+                                                            <input type="radio" name="{{ 'level_'.\Illuminate\Support\Str::replace(' ','_',strtolower($level->name)) }}[{{$key}}]" autocomplete="off" value="2" @if($apply_mode->check_mode($university->id,$level->id)==2){{'checked'}}@endif>Both
                                                         </label>
                                                     </div>
                                                 </fieldset>

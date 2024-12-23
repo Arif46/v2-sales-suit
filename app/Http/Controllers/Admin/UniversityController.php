@@ -338,8 +338,8 @@ class UniversityController extends Controller
             if($request->levels != null){
                 foreach($request->levels as $row){
                     $level = Level::find($row);
-                    $lavel_name = str_replace(' ','_',strtolower($level->name));
-                    $lavel_unit = str_replace(' ','_',strtolower($level->name)).'_unit';
+                    $lavel_name = \Illuminate\Support\Str::replace(' ','_',strtolower($level->name));
+                    $lavel_unit = \Illuminate\Support\Str::replace(' ','_',strtolower($level->name)).'_unit';
                     $academic_req = new AccademicRequirement;
                     $academic_req->module = 'universities';
                     $academic_req->module_id = $university->id;
@@ -361,7 +361,7 @@ class UniversityController extends Controller
                     $individual = array();
                     $sections = LanguageTest::where('parent',$row)->get();
                     foreach($sections as $sec){
-                        $section_name = str_replace(' ','_',strtolower($sec->name));
+                        $section_name = \Illuminate\Support\Str::replace(' ','_',strtolower($sec->name));
                         $array = array(
                             'name' => $section_name,
                             'value' => $request->$section_name[$key]
@@ -517,8 +517,8 @@ class UniversityController extends Controller
             if($request->levels != null){
                 foreach($request->levels as $row){
                     $level = Level::find($row);
-                    $lavel_name = str_replace(' ','_',strtolower($level->name));
-                    $lavel_unit = str_replace(' ','_',strtolower($level->name)).'_unit';
+                    $lavel_name = \Illuminate\Support\Str::replace(' ','_',strtolower($level->name));
+                    $lavel_unit = \Illuminate\Support\Str::replace(' ','_',strtolower($level->name)).'_unit';
                     $academic_req = new AccademicRequirement;
                     $academic_req->module = 'universities';
                     $academic_req->module_id = $university->id;
@@ -540,7 +540,7 @@ class UniversityController extends Controller
                     $individual = array();
                     $sections = LanguageTest::where('parent',$row)->get();
                     foreach($sections as $sec){
-                        $section_name = str_replace(' ','_',strtolower($sec->name));
+                        $section_name = \Illuminate\Support\Str::replace(' ','_',strtolower($sec->name));
                         $array = array(
                             'name' => $section_name,
                             'value' => $request->$section_name[$key]

@@ -351,11 +351,11 @@
                         <fieldset class="form-group" style="width: 20%">
                             <select id="status" name="status" class="form-control">
                                 <option value="none" disabled="" selected=""> Status</option>
-                                <option value="open" @if(old('status')==open) selected="" @endif>Open</option> 
-                                <option value="in_process" @if(old('status')==in_process) selected="" @endif>Working</option> 
-                                <option value="assigned" @if(old('status')==assigned) selected="" @endif>Assigned</option>
-                                <option value="fixed" @if(old('status')==fixed) selected="" @endif>Fixed</option>
-                                <option value="close" @if(old('status')==close) selected="" @endif>Close</option>
+                                <option value="open" @if(old('status')=='open') selected="" @endif>Open</option> 
+                                <option value="in_process" @if(old('status')=='in_process') selected="" @endif>Working</option> 
+                                <option value="assigned" @if(old('status')=='assigned') selected="" @endif>Assigned</option>
+                                <option value="fixed" @if(old('status')=='fixed') selected="" @endif>Fixed</option>
+                                <option value="close" @if(old('status')=='close') selected="" @endif>Close</option>
                              </select>
                         </fieldset> 
 
@@ -506,7 +506,7 @@
                   </td>
                   <td width="20%" class="text-left">
 
-                   {{-- <p class="tooltips text-dark text-justify" data-toggle="tooltip" title="{{ $row->description }}"> {{ str_limit($row->description, $limit = 40, $end = '...') }} </p> --}}
+                   {{-- <p class="tooltips text-dark text-justify" data-toggle="tooltip" title="{{ $row->description }}"> {{ \Illuminate\Support\Str::limit($row->description, $limit = 40, $end = '...') }} </p> --}}
                     {{--  {{substr($row->subject,0,30).' ...'}} --}}
 
                     {{ $row->problem_area ? $row->problem_area->area :'' }} 

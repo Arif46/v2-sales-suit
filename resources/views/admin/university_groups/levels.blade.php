@@ -12,13 +12,13 @@
             </label>
             <div class="btn-group" data-toggle="buttons">
                 <label class="btn active">
-                    <input type="radio" name="{{ 'level_'.str_replace(' ','_',strtolower($level->name)) }}[{{$key}}]" autocomplete="off" value="0" checked="">Direct
+                    <input type="radio" name="{{ 'level_'.\Illuminate\Support\Str::replace(' ','_',strtolower($level->name)) }}[{{$key}}]" autocomplete="off" value="0" checked="">Direct
                 </label>
                 <label class="btn">
-                    <input type="radio" name="{{ 'level_'.str_replace(' ','_',strtolower($level->name)) }}[{{$key}}]" autocomplete="off" value="1">Group
+                    <input type="radio" name="{{ 'level_'.\Illuminate\Support\Str::replace(' ','_',strtolower($level->name)) }}[{{$key}}]" autocomplete="off" value="1">Group
                 </label>
                 <label class="btn">
-                    <input type="radio" name="{{ 'level_'.str_replace(' ','_',strtolower($level->name)) }}[{{$key}}]" autocomplete="off" value="2">Both
+                    <input type="radio" name="{{ 'level_'.\Illuminate\Support\Str::replace(' ','_',strtolower($level->name)) }}[{{$key}}]" autocomplete="off" value="2">Both
                 </label>
             </div>
         </fieldset>

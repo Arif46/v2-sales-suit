@@ -406,7 +406,7 @@ class SalesSuitsController extends Controller
             'email'=>$sales_details->email,
             'password'=>bcrypt('bangladesh123'),
             'verified'=>0,
-            'token'=>str_random(50),
+            'token'=>\Illuminate\Support\Str::random(50),
             'status'=>1,
             'active_status'=>0,
             'type'=>1,

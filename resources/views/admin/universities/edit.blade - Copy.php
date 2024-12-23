@@ -168,8 +168,8 @@
                             <div class="fixed_height" style="height: 150px; overflow-y: auto;">
                                 @foreach($levels as $row)
                                     <div class="checkbox-bird green">
-                                        <input class="level" type="checkbox" id="{{ str_replace(' ','_',strtolower($row->name)) }}" name="levels[]" value="{{ $row->id }}" @if(in_array($row->id, $university_programs_level_ids)) checked @endif/>
-                                        <label for="{{ str_replace(' ','_',strtolower($row->name)) }}">{{ $row->name }}</label>
+                                        <input class="level" type="checkbox" id="{{ \Illuminate\Support\Str::replace(' ','_',strtolower($row->name)) }}" name="levels[]" value="{{ $row->id }}" @if(in_array($row->id, $university_programs_level_ids)) checked @endif/>
+                                        <label for="{{ \Illuminate\Support\Str::replace(' ','_',strtolower($row->name)) }}">{{ $row->name }}</label>
                                     </div>
                                     <div id="months_div_{{ $row->id }}" class="months_div ml-3">
                                     @foreach($months as $key=>$value)

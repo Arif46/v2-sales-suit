@@ -4,9 +4,9 @@
         <div class="input-group-addon">
             {{$row->name}}
         </div>
-        <input type="number" class="form-control" min="0" step=".1" name="{{ str_replace(' ','_',strtolower($row->name)) }}">
+        <input type="number" class="form-control" min="0" step=".1" name="{{ \Illuminate\Support\Str::replace(' ','_',strtolower($row->name)) }}">
         <div class="input-group-addon">
-            <select class="select_unit" name="{{ str_replace(' ','_',strtolower($row->name)).'_unit' }}">
+            <select class="select_unit" name="{{ \Illuminate\Support\Str::replace(' ','_',strtolower($row->name)).'_unit' }}">
                 <option value="gpa">GPA</option>
                 <option value="percent">%</option>
             </select>

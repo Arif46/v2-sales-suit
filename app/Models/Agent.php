@@ -212,7 +212,7 @@ class Agent extends Authenticatable implements JWTSubject{
         if($this->token) return $this->token;
 
         do{
-            $token=str_random(123);
+            $token=\Illuminate\Support\Str::random(123);
             $this->token=$token;
         }while($this->where('token', $this->token)->exists());
 

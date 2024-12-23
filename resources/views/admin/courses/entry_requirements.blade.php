@@ -15,7 +15,7 @@
                 <div class="input-group-addon">
                     {{$sec->name}}
                 </div>
-                <input type="number" class="form-control" min="0" step=".1" name="{{ str_replace(' ','_',strtolower($sec->name)) }}[]">
+                <input type="number" class="form-control" min="0" step=".1" name="{{ \Illuminate\Support\Str::replace(' ','_',strtolower($sec->name)) }}[]">
             </div>
         @endif
     @endforeach

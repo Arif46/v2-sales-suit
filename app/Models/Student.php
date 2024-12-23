@@ -37,7 +37,7 @@ class Student extends Authenticatable{
         if($this->api_token) return $this->api_token;
 
         do{
-            $token=str_random(123);
+            $token=\Illuminate\Support\Str::random(123);
             //$this->api_token=hash('sha256', $token);
             $this->api_token=$token;
         }while($this->where('api_token', $this->api_token)->exists());

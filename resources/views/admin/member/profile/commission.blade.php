@@ -108,7 +108,7 @@
                                         @if(empty($ca_row->aws_media_id))
                                             N/A
                                         @else
-                                            <a style="font-size: 16px;border:none;" href="{{ route('admin.download-media', ['id'=>$ca_row->aws_media_id, 'suffix'=>str_slug($ca_row->start_date)]) }}" class="download_btn"> 
+                                            <a style="font-size: 16px;border:none;" href="{{ route('admin.download-media', ['id'=>$ca_row->aws_media_id, 'suffix'=>\Illuminate\Support\Str::slug($ca_row->start_date)]) }}" class="download_btn"> 
                                             <span class="fa fa-download"></span>
                                             </a>
                                         @endif

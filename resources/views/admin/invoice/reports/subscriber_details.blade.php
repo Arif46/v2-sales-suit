@@ -70,15 +70,15 @@
                         </tr> 
                         <tr>
                             <th style="background: #dedbf1;">Micro</td>
-                            <td class="text-center" style="font-size: 12px;">{{count($package_wise_ary[6])}}</th> 
+                            <td class="text-center" style="font-size: 12px;">{{empty($package_wise_ary[6]) ? 0 : count($package_wise_ary[6])}}</th> 
                         </tr>
                         <tr>
                             <th style="background: #dedbf1;">Pro</td>
-                            <td class="text-center" style="font-size: 12px;">{{count($package_wise_ary[2])}}</th> 
+                            <td class="text-center" style="font-size: 12px;">{{empty($package_wise_ary[2]) ? 0 : count($package_wise_ary[2])}}</th> 
                         </tr> 
                         <tr>
                             <th style="background: #dedbf1;">Enterprise</td>
-                            <td class="text-center" style="font-size: 12px;">{{count($package_wise_ary[3])}}</th> 
+                            <td class="text-center" style="font-size: 12px;">{{empty($package_wise_ary[3]) ? 0 : count($package_wise_ary[3])}}</th> 
                         </tr> 
                     </thead>
                 </table>

@@ -703,14 +703,14 @@ class InvoiceController extends Controller
             }            
         }elseif($page =='yearly-subscriber-details'){
 
-            $month_wise_paid = \DB::Select(\DB::raw("SELECT `pricing_period`, MONTH(`payment_date`) as month , count('*') as 'count' from sams_invoices WHERE `payment_status`= 'Paid' and YEAR(`payment_date`) = $year_01 group BY `pricing_period`, MONTH(`payment_date`)")); 
+            $month_wise_paid = \DB::Select("SELECT `pricing_period`, MONTH(`payment_date`) as month , count('*') as 'count' from sams_invoices WHERE `payment_status`= 'Paid' and YEAR(`payment_date`) = $year_01 group BY `pricing_period`, MONTH(`payment_date`)"); 
 
             $month_wise_paid_details = model('SamsInvoice')::where('payment_status','Paid')->whereYear('payment_date', $year_01)->first();   
 
             $month_wise_paid_payment_status = $month_wise_paid_details->payment_status; 
             $month_wise_paid_payment_term = $month_wise_paid_details->payment_term;
 
-            $month_wise_due = \DB::Select(\DB::raw("SELECT `pricing_period`, MONTH(`created_at`) as month , count('*') as 'count' from sams_invoices WHERE `payment_status`= 'Due' and YEAR(`created_at`) = $year_01 group BY `pricing_period`, MONTH(`created_at`)"));
+            $month_wise_due = \DB::Select("SELECT `pricing_period`, MONTH(`created_at`) as month , count('*') as 'count' from sams_invoices WHERE `payment_status`= 'Due' and YEAR(`created_at`) = $year_01 group BY `pricing_period`, MONTH(`created_at`)");
 
             $month_wise_due_details = model('SamsInvoice')::where('payment_status','Due')->whereYear('created_at', $year_01)->first();    
              
@@ -718,11 +718,11 @@ class InvoiceController extends Controller
             $month_wise_due_payment_term = $month_wise_due_details->payment_term;
 
             $current_year_total = model('SamsInvoice')::where('payment_status', 'Paid')->whereYear('payment_date', $year_01)->sum('grand_total');
-            $current_year_paid = \DB::Select(\DB::raw("SELECT `company_id`, `pricing_period`, count('*') as 'count' from sams_invoices WHERE `payment_status`= 'Paid' and YEAR(`payment_date`) = $year_01 group BY `company_id`, `pricing_period`"));
-            $current_year_paid_package = \DB::Select(\DB::raw("SELECT `company_id`, `package_id`, count('*') as 'count' from sams_invoices WHERE `payment_status`= 'Paid' and YEAR(`payment_date`) = $year_01 group BY `company_id`, `package_id`"));
+            $current_year_paid = \DB::Select("SELECT `company_id`, `pricing_period`, count('*') as 'count' from sams_invoices WHERE `payment_status`= 'Paid' and YEAR(`payment_date`) = $year_01 group BY `company_id`, `pricing_period`");
+            $current_year_paid_package = \DB::Select("SELECT `company_id`, `package_id`, count('*') as 'count' from sams_invoices WHERE `payment_status`= 'Paid' and YEAR(`payment_date`) = $year_01 group BY `company_id`, `package_id`");
 
 
-            $month_wise_paid_new = \DB::Select(\DB::raw("SELECT `package_id`, MONTH(`payment_date`) as month , count('*') as 'count' from sams_invoices WHERE `payment_status`= 'Paid' and `payment_term` = 'new' and YEAR(`payment_date`) = $year_01 group BY `package_id`, MONTH(`payment_date`)"));  
+            $month_wise_paid_new = \DB::Select("SELECT `package_id`, MONTH(`payment_date`) as month , count('*') as 'count' from sams_invoices WHERE `payment_status`= 'Paid' and `payment_term` = 'new' and YEAR(`payment_date`) = $year_01 group BY `package_id`, MONTH(`payment_date`)");  
 
             $paid_new_details = model('SamsInvoice')::where('payment_status', 'Paid')->where('payment_term', 'new')->whereYear('payment_date', $year_01)->first();   
             
@@ -731,7 +731,7 @@ class InvoiceController extends Controller
              
            
 
-          /*   $month_wise_due_new = \DB::Select(\DB::raw("SELECT `package_id`, MONTH(`created_at`) as month , COUNT(DISTINCT 'company_id') as 'count' from sams_invoices WHERE `payment_status`= 'Due' and `payment_term` = 'new' and YEAR(`created_at`) = $year_01 group BY `package_id`, MONTH(`created_at`)"));  */
+          /*   $month_wise_due_new = \DB::Select("SELECT `package_id`, MONTH(`created_at`) as month , COUNT(DISTINCT 'company_id') as 'count' from sams_invoices WHERE `payment_status`= 'Due' and `payment_term` = 'new' and YEAR(`created_at`) = $year_01 group BY `package_id`, MONTH(`created_at`)");  */
           
 
             $due_new_details = model('SamsInvoice')::where('payment_status', 'Due')->where('payment_term', 'new')->whereYear('created_at', $year_01)->first();  
@@ -739,14 +739,14 @@ class InvoiceController extends Controller
             $due_payment_status = $due_new_details->payment_status; 
             $due_payment_term = $due_new_details->payment_term; 
 
-            $month_wise_paid_renew = \DB::Select(\DB::raw("SELECT `package_id`, MONTH(`payment_date`) as month , count('*') as 'count' from sams_invoices WHERE `payment_status`= 'Paid' and `payment_term` = 'renew' and YEAR(`payment_date`) = $year_01 group BY `package_id`, MONTH(`payment_date`)"));
+            $month_wise_paid_renew = \DB::Select("SELECT `package_id`, MONTH(`payment_date`) as month , count('*') as 'count' from sams_invoices WHERE `payment_status`= 'Paid' and `payment_term` = 'renew' and YEAR(`payment_date`) = $year_01 group BY `package_id`, MONTH(`payment_date`)");
 
             $renew_paid_details = model('SamsInvoice')::where('payment_status', 'Paid')->where('payment_term', 'renew')->whereYear('payment_date', $year_01)->first();   
             
             $renew_paid_payment_status = $renew_paid_details->payment_status; 
             $renew_paid_payment_term = $renew_paid_details->payment_term;
 
-            $month_wise_due_renew = \DB::Select(\DB::raw("SELECT `package_id`, MONTH(`created_at`) as month , count('*') as 'count' from sams_invoices WHERE `payment_status`= 'Due' and `payment_term` = 'renew' and YEAR(`created_at`) = $year_01 group BY `package_id`, MONTH(`created_at`)")); 
+            $month_wise_due_renew = \DB::Select("SELECT `package_id`, MONTH(`created_at`) as month , count('*') as 'count' from sams_invoices WHERE `payment_status`= 'Due' and `payment_term` = 'renew' and YEAR(`created_at`) = $year_01 group BY `package_id`, MONTH(`created_at`)"); 
 
             $renew_due_details = model('SamsInvoice')::where('payment_status', 'Due')->where('payment_term', 'renew')->whereYear('created_at', $year_01)->first();   
             
@@ -810,9 +810,9 @@ class InvoiceController extends Controller
             } 
              
         }elseif($page=='package-wise-breakdown'){
-            $month_wise_paid = \DB::Select(\DB::raw("SELECT MONTH(`payment_date`) as month , count('*') as 'count' from sams_invoices WHERE `payment_status`= 'Paid' and YEAR(`payment_date`) = $year_01 group BY MONTH(`payment_date`)"));
+            $month_wise_paid = \DB::Select("SELECT MONTH(`payment_date`) as month , count('*') as 'count' from sams_invoices WHERE `payment_status`= 'Paid' and YEAR(`payment_date`) = $year_01 group BY MONTH(`payment_date`)");
 
-            $month_wise_paid_amount = \DB::Select(\DB::raw("SELECT MONTH(`payment_date`) as month , SUM(grand_total) as 'amount' from sams_invoices WHERE `payment_status`= 'Paid' and YEAR(`payment_date`) = $year_01 group BY month"));
+            $month_wise_paid_amount = \DB::Select("SELECT MONTH(`payment_date`) as month , SUM(grand_total) as 'amount' from sams_invoices WHERE `payment_status`= 'Paid' and YEAR(`payment_date`) = $year_01 group BY month");
 
             $total_amount = model('SamsInvoice')::whereYear('payment_date', $year_01)->sum('grand_total');
             $total_paid_amount = model('SamsInvoice')::where('payment_status', 'Paid')->whereYear('payment_date', $year_01)->sum('grand_total');
@@ -1236,7 +1236,7 @@ class InvoiceController extends Controller
                 $data_summary[$y]['total_user']=$total_user;
                 $data_summary[$y]['total_subscriber']=$total_subscriber; 
 
-                $data_summary[$y]['avg_total']=round($total_user / $total_subscriber);
+                $data_summary[$y]['avg_total']=$total_user > 0 ? round($total_user / $total_subscriber) : 00;
 
             } 
             //dd($data_summary); 

@@ -158,8 +158,8 @@
                                         <div class="language_test_list hidden">
                                             @foreach($levels as $row)
                                             <div class="checkbox-bird green">
-                                                <input type="checkbox" id="{{ str_replace(' ','_',strtolower($row->name)) }}" name="levels[]" value="{{ $row->id }}" @if(in_array($row->id,$level_ckecked)){{'checked'}}@endif />
-                                                <label for="{{ str_replace(' ','_',strtolower($row->name)) }}">{{ $row->name }}</label>
+                                                <input type="checkbox" id="{{ \Illuminate\Support\Str::replace(' ','_',strtolower($row->name)) }}" name="levels[]" value="{{ $row->id }}" @if(in_array($row->id,$level_ckecked)){{'checked'}}@endif />
+                                                <label for="{{ \Illuminate\Support\Str::replace(' ','_',strtolower($row->name)) }}">{{ $row->name }}</label>
                                             </div>
                                             @endforeach
                                             @foreach($language_tests as $row)
@@ -187,9 +187,9 @@
                                             <div class="input-group-addon">
                                                 {{$row->level_data->name}}
                                             </div>
-                                            <input type="number" class="form-control" min="0" step=".1" name="{{ str_replace(' ','_',strtolower($row->level_data->name)) }}" value="{{$row->value}}">
+                                            <input type="number" class="form-control" min="0" step=".1" name="{{ \Illuminate\Support\Str::replace(' ','_',strtolower($row->level_data->name)) }}" value="{{$row->value}}">
                                             <div class="input-group-addon">
-                                                <select class="select_unit" name="{{ str_replace(' ','_',strtolower($row->level_data->name)).'_unit' }}">
+                                                <select class="select_unit" name="{{ \Illuminate\Support\Str::replace(' ','_',strtolower($row->level_data->name)).'_unit' }}">
                                                     <option value="gpa" @if($row->unit == 'gpa'){{ 'selected' }}@endif>GPA</option>
                                                     <option value="percent" @if($row->unit == 'percent'){{ 'selected' }}@endif>%</option>
                                                 </select>

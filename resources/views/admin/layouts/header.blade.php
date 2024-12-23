@@ -501,7 +501,7 @@
                                 </div>
                                 <div class="notification_content">
                                   @forelse($notifications as $notification)
-                                        @includeIf('notifications.'.snake_case(class_basename($notification->type)))
+                                        @includeIf('notifications.'.Illuminate\Support\Str::snake(class_basename($notification->type)))
                                         @empty
                                         <br>
                                         <p class="text-center no_notifications">0 Notifications</p>
