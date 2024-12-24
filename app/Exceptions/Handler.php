@@ -3,10 +3,10 @@
 namespace App\Exceptions;
 
 use Auth;
-use Exception;
+use Throwable;
 use Illuminate\Session\TokenMismatchException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
-use Throwable;
+
 class Handler extends ExceptionHandler
 {
     /**
@@ -29,7 +29,7 @@ class Handler extends ExceptionHandler
     ];
 
     
-    public function  report(Throwable $exception)
+    public function report(Throwable $exception)
     {
         parent::report($exception);
     }
@@ -57,13 +57,6 @@ class Handler extends ExceptionHandler
             }
             return parent::render($request, $exception);
         }
-
-        
-
         
     }
-    /*public function render($request, Exception $exception)
-    {
-        return parent::render($request, $exception);
-    }*/
 }
