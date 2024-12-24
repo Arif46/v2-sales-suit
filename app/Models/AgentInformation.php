@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class AgentInformation extends Model{
 
     use SoftDeletes;
-
+    protected $table = 'agent_informations';
     protected $guarded=['id'];
 
     public function agent(){
