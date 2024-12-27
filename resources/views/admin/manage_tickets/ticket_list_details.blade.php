@@ -465,7 +465,7 @@
                       <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" style="color: #272727;width: 100%;"> 
                         <a class="dropdown-item ticket_start" value="in_process" data-id="{{ $ticket->id }}" data-ticket="{{ $ticket->ticket_number }}" data-toggle="tooltip"  title="Start working on this {{ $token }}">Working</a> 
                         <a class="dropdown-item ticket_finish" value="fixed" data-id="{{ $ticket->id }}" data-ticket="{{ $ticket->ticket_number }}" data-toggle="tooltip" title="Finished this {{ $token }} now.">Fixed</a> 
-                        <a class="dropdown-item status-dropdown" data-ticket="{{$ticket->ticket_number}}" href="{{ route('admin.ticket-close-status-update', ['ticket_id'=>$ticket->id]) }}" data-toggle="tooltip" title="Close this {{ $token }} now.">Close</a>
+                        <a class="dropdown-item status-dropdown" data-ticket="{{$ticket->ticket_number}}" href="{{ url('/manage-tickets/close/'.$ticket->id) }}" data-toggle="tooltip" title="Close this {{ $token }} now.">Close</a>
                         <a class="dropdown-item open_modal_page" data-url="{{ route('admin.modal-get',['name'=>'reopen_ticket','ticket_id'=>$ticket->id])}}" data-toggle="tooltip" data-title="Reopen Token #{{ $ticket->ticket_number}}">Reopen</a>
                       </div>
                   </div>
@@ -701,7 +701,7 @@
                     <div class="dropdown-menu">
                       <ul>
                         <li>
-                          <a class="status-dropdown" data-ticket="{{$ticket->ticket_number}}" href="{{ route('admin.ticket-close-status-update', ['ticket_id'=>$ticket->id]) }}"><i class="fa fa-circle mr-1"></i>Close</a>
+                          <a class="status-dropdown" data-ticket="{{$ticket->ticket_number}}" href="{{ url('/manage-tickets/close/'.$ticket->id) }}"><i class="fa fa-circle mr-1"></i>Close</a>
                         </li>
                         <li>
                           <a class="open_modal_page" data-url="{{ route('admin.modal-get',['name'=>'reopen_ticket','ticket_id'=>$ticket->id])}}" data-title="Reopen Token #{{ $ticket->ticket_number}}"><i class="fa fa-circle mr-1"></i>Reopen</a>
