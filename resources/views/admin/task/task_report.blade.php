@@ -193,7 +193,7 @@
 
                       <div class="card-footer">
                         <div class="text-center custom_pagaination float-left m-0">
-                          {{ $list->appends(request()->all())->links() }}
+                          {{ $list->appends(request()->all())->links('pagination::default') }}
                         </div>                      
                       </div>
 

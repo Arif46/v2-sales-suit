@@ -664,7 +664,7 @@
                     </tbody>
                 </table>
 
-                {{$invoices->appends(request()->all())->links()}}
+                {{$invoices->appends(request()->all())->links('pagination::default')}}
 
                 </div>
             </div>
