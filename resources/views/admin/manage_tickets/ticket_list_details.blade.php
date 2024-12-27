@@ -848,7 +848,7 @@
               <h3>
                 <i class="fa fa-tags mr-2" aria-hidden="true"></i>
                 Tags
-                @if(count($tag_count) > 0)
+                @if(is_array($tag_count) > 0)
                 <label class="label comment_counter">{{ $tag_count }}</label>
                 @endif
               </h3>
