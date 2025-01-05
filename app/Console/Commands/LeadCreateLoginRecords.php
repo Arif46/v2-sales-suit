@@ -27,9 +27,6 @@ class LeadCreateLoginRecords extends Command
 
                 $total_leads = \DB::table('leads')->where('company_id', $id)->whereDate("created_at", \Carbon\Carbon::today()->toDateString())->count();
 
-                // $total_agent_login = model("LoginRecords")::whereHas('agent_data', function($q) use($id){
-                //     $q->where("company_id", $id);
-                // })->whereDate("created_at", \Carbon\Carbon::today()->toDateString())->count();
 
                 $company_users = \DB::table('agents')->where('company_id', $id)->pluck('id');
 
@@ -50,6 +47,12 @@ class LeadCreateLoginRecords extends Command
             }
             
         }
+
+        model('CronjobLog')::create([
+            'name'=>$this->description,
+            'time'=>date('Y-m-d H:i:s'),
+            'created_at'=>now()
+        ]);
 
         echo "Successfully done.";
     }

@@ -884,7 +884,7 @@ class AjaxController extends Controller{
       $paid_invoices = model('SamsInvoice')::with('package','invoice_details')
                     ->where('company_id',$req->company_id)
                     ->where('payment_status','Paid')
-                    ->where('invoice_type','Package')
+                    // ->where('invoice_type','Package')
                     ->OrderBy(
                         'id', 'DESC'
                     )->get();
@@ -892,7 +892,7 @@ class AjaxController extends Controller{
       $due_invoices = model('SamsInvoice')::with('package')
                     ->where('company_id',$req->company_id)
                     ->where('payment_status','Due')
-                    ->where('invoice_type','Package')
+                    // ->where('invoice_type','Package')
                     ->OrderBy(
                         'id', 'DESC'
                     )->get();

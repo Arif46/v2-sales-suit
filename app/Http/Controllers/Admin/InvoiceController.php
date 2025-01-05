@@ -345,8 +345,7 @@ class InvoiceController extends Controller
         // dd($req->year, $page);
 
         if($page =='final-report'){
-            $invoice_query = model('SamsInvoice')::where('invoice_type','Package')
-            ->whereIn(
+            $invoice_query = model('SamsInvoice')::whereIn(
                 'payment_status', ['Paid','Due']
             );
 
