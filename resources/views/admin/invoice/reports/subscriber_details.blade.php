@@ -26,7 +26,7 @@
                         </tr> 
                         <tr>
                             <th style="background: #dedbf1;">Total Paid Subscriber</td>
-                            <td class="text-center" style="font-size: 12px;">{{count($company_wise_ary)}}</th> 
+                            <td class="text-center" style="font-size: 12px;">{{$company_wise_ary != NULL ? count($company_wise_ary) : '-'}}</th> 
                         </tr>
                         <tr>
                             <th style="background: #dedbf1;">Total Sales</td>
@@ -44,19 +44,19 @@
                         </tr> 
                         <tr>
                             <th style="background: #dedbf1;">Monthly</td>
-                            <td class="text-center" style="font-size: 12px;">{{count($pricing_period_wise_ary[1])}}</th> 
+                            <td class="text-center" style="font-size: 12px;">{{$pricing_period_wise_ary != NULL ? sizeof($pricing_period_wise_ary[1]) : '-'}}</th> 
                         </tr>
                         <tr>
                             <th style="background: #dedbf1;">3m</td>
-                            <td class="text-center" style="font-size: 12px;">{{count($pricing_period_wise_ary[3])}}</th> 
+                            <td class="text-center" style="font-size: 12px;">{{$pricing_period_wise_ary != NULL ? sizeof($pricing_period_wise_ary[3]) : '-'}}</th> 
                         </tr> 
                         <tr>
                             <th style="background: #dedbf1;">6m</td>
-                            <td class="text-center" style="font-size: 12px;">{{count($pricing_period_wise_ary[6])}}</th> 
+                            <td class="text-center" style="font-size: 12px;">{{$pricing_period_wise_ary != NULL ? sizeof($pricing_period_wise_ary[6]) : '-'}}</th> 
                         </tr> 
                         <tr>
                             <th style="background: #dedbf1;">12m</td>
-                            <td class="text-center" style="font-size: 12px;">{{count($pricing_period_wise_ary[12])}}</th> 
+                            <td class="text-center" style="font-size: 12px;">{{$pricing_period_wise_ary != NULL ? sizeof($pricing_period_wise_ary[12]) : '-'}}</th> 
                         </tr> 
                     </thead>
                 </table>
