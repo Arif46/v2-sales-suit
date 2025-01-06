@@ -99,7 +99,7 @@
           <tr>
             <td style="width:170px;">
               
-      <img height="auto" src="https://samscrm.co.uk/website/images/sams_crm_logo_2.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="170">
+      <img height="auto" src="https://app.samscrm.co.uk/website/images/sams_crm_logo_2.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="170">
     
             </td>
           </tr>
@@ -183,7 +183,7 @@
               <tr>
                 <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
                   
-      <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:400;line-height:1.4;text-align:center;color:#868e96;">SAMS CRM is a SaaS platform by SAMS Global Solutions Ltd. SAMS CRM encompasses the whole student recruitment process under one single software to achieve greater efficiency. <br><br> SAMS Global Solutions Ltd <br> 269 Glossop Road, Sheffield S10 2HB, United Kingdom <br> Telephone: +44 114 272 5444, Email: contact@samsglobal.co.uk <br> <a href="{{ url('contact-us') }}" class="anchors" target="_blank" style="color: #2199e8; text-decoration: none;"> Contact </a> | <a href="{{ url('privacy-policy') }}" class="anchors" target="_blank" style="color: #2199e8; text-decoration: none;"> Privacy policy </a></div>
+      <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:400;line-height:1.4;text-align:center;color:#868e96;">SAMS CRM is a SaaS platform by SAMS Global Solutions Ltd. SAMS CRM encompasses the whole student recruitment process under one single software to achieve greater efficiency. <br><br> SAMS Global Solutions Ltd <br> The Workstation, 15 Paternoster Row, Sheffield S1 2BX, United Kingdom. <br> Telephone: +44 114 272 5444, Email: contact@samsglobal.co.uk <br> <a href="{{ url('contact-us') }}" class="anchors" target="_blank" style="color: #2199e8; text-decoration: none;"> Contact </a> | <a href="{{ url('privacy-policy') }}" class="anchors" target="_blank" style="color: #2199e8; text-decoration: none;"> Privacy policy </a></div>
     
                 </td>
               </tr>

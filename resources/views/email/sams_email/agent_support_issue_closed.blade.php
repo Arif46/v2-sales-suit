@@ -63,7 +63,7 @@
 <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:separate;line-height:100%;">
 <tr>
   <td align="center" bgcolor="#2e1153" role="presentation" style="border:none;border-radius:30px;cursor:auto;mso-padding-alt:10px 25px;background:#2e1153;" valign="middle">
-    <a href="https://samsglobal.co.uk/agent/token-details/{{ $ticket->id }}" style="display:inline-block;background:#2e1153;color:white;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:16px;font-weight:600;line-height:120%;letter-spacing:.4px;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:30px;" target="_blank">
+    <a href="https://app.samscrm.co.uk/agent/token-details/{{ $ticket->id }}" style="display:inline-block;background:#2e1153;color:white;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:16px;font-weight:600;line-height:120%;letter-spacing:.4px;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:30px;" target="_blank">
       View Token Details
     </a>
   </td>
@@ -106,7 +106,7 @@
       <tr>
         <td align="left" style="font-size:0px;padding:0;word-break:break-word;">
           
-<div style="font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.4;text-align:left;color:#333e49;">If clicking on the link does not work just copy and paste the following address into your browser: <a href="https://samsglobal.co.uk/agent/token-details/{{ $ticket->id }}" class="anchors" target="_blank" style="color: #2199e8; text-decoration: none;">https://samsglobal.co.uk/agent/token-details{{ $ticket->id }}</a></div>
+<div style="font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.4;text-align:left;color:#333e49;">If clicking on the link does not work just copy and paste the following address into your browser: <a href="https://app.samscrm.co.uk/agent/token-details/{{ $ticket->id }}" class="anchors" target="_blank" style="color: #2199e8; text-decoration: none;">https://app.samscrm.co.uk/agent/token-details{{ $ticket->id }}</a></div>
 
         </td>
       </tr>
@@ -184,7 +184,7 @@
 <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:separate;line-height:100%;">
 <tr>
   <td align="center" bgcolor="#2e1153" role="presentation" style="border:none;border-radius:30px;cursor:auto;mso-padding-alt:10px 25px;background:#2e1153;" valign="middle">
-    <a href="https://samsglobal.co.uk/agent/token-details/{{ $ticket->id }}" style="display:inline-block;background:#2e1153;color:white;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:16px;font-weight:600;line-height:120%;letter-spacing:.4px;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:30px;" target="_blank">
+    <a href="https://app.samscrm.co.uk/agent/token-details/{{ $ticket->id }}" style="display:inline-block;background:#2e1153;color:white;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:16px;font-weight:600;line-height:120%;letter-spacing:.4px;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:30px;" target="_blank">
       View Token Details
     </a>
   </td>
@@ -227,7 +227,7 @@
       <tr>
         <td align="left" style="font-size:0px;padding:0;word-break:break-word;">
           
-<div style="font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.4;text-align:left;color:#333e49;">If clicking on the link does not work just copy and paste the following address into your browser: <a href="https://samsglobal.co.uk/agent/token-details/{{ $ticket->id }}" class="anchors" target="_blank" style="color: #2199e8; text-decoration: none;">https://samsglobal.co.uk/agent/token-details/{{ $ticket->id }}</a></div>
+<div style="font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.4;text-align:left;color:#333e49;">If clicking on the link does not work just copy and paste the following address into your browser: <a href="https://app.samscrm.co.uk/agent/token-details/{{ $ticket->id }}" class="anchors" target="_blank" style="color: #2199e8; text-decoration: none;">https://app.samscrm.co.uk/agent/token-details/{{ $ticket->id }}</a></div>
 
         </td>
       </tr>

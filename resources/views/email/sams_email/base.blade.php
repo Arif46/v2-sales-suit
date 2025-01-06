@@ -61,7 +61,7 @@
 		                    <dl style="margin-bottom: 0;">
 		                    	<dd>
 		                    		<p style="font-size: 12.5px !important;color: #9e812c;margin-bottom: 0px;">
-		                    			269 Glossop Road Sheffield S10 2HB <br/>
+		                    			The Workstation, 15 Paternoster Row, Sheffield S1 2BX<br/>
 		                    			United Kingtom
 		                    		</p>
 		                    	</dd>
