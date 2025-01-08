@@ -386,7 +386,7 @@ class ManageTicketController extends Controller{
 
                 \Mail::to(
                     $assignment_notification->admin->email
-                )->queue($assignment_notification);
+                )->send($assignment_notification);
 
             }
            
@@ -942,7 +942,7 @@ class ManageTicketController extends Controller{
 
                     \Mail::to(
                         $agent_email
-                    )->queue($notification_mail);
+                    )->send($notification_mail);
 
                     $agent_information = model('AgentInformation')::where(['agent_id'=>$data->creator_agent_id])->first();
 
@@ -958,7 +958,7 @@ class ManageTicketController extends Controller{
 
                     \Mail::to(
                         $notify_admin_email->agent_admin->email
-                    )->queue($notify_admin_email);
+                    )->send($notify_admin_email);
 
                     $agent_information = model('AgentInformation')::where(['agent_id'=>$data->creator_agent_id])->first();
 
@@ -985,14 +985,14 @@ class ManageTicketController extends Controller{
 
                     \Mail::to(
                         $apply_email
-                    )->queue($notification_apply_mail); 
+                    )->send($notification_apply_mail); 
                 }
 
                 if(isset($notify_apply_admin_email->apply_admin) && $user_ticket_info->creator_applyuser_id !=$notify_apply_admin_email->apply_admin->id){
 
                     \Mail::to(
                         $notify_apply_admin_email->apply_admin->email
-                    )->queue($notify_apply_admin_email); 
+                    )->send($notify_apply_admin_email); 
                 }
             }
 
@@ -1009,7 +1009,7 @@ class ManageTicketController extends Controller{
 
                     \Mail::to(
                         $franchise_email
-                    )->queue($notification_franchise_mail); 
+                    )->send($notification_franchise_mail); 
                 }
             }
 
