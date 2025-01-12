@@ -349,9 +349,9 @@ class InvoiceController extends Controller
                 'payment_status', ['Paid','Due']
             );
 
-            $data_current_year = (clone $invoice_query)->whereYear('payment_date', $year_01)->get();
-            $data_year_02 = (clone $invoice_query)->whereYear('payment_date', $year_02)->get();
-            $data_year_03 = (clone $invoice_query)->whereYear('payment_date', $year_03)->get();
+            $data_current_year = (clone $invoice_query)->whereYear('payment_date', $year_01)->distinct('company_id')->get();
+            $data_year_02 = (clone $invoice_query)->whereYear('payment_date', $year_02)->distinct('company_id')->get();
+            $data_year_03 = (clone $invoice_query)->whereYear('payment_date', $year_03)->distinct('company_id')->get();
 
             foreach($data_current_year as $key=>$val){
                 
