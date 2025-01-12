@@ -29,6 +29,7 @@ class ForgotPasswordController extends Controller
     public function __construct()
     {
         $this->middleware('admin.guest');
+		$this->middleware('check.admin-status')->only(['sendResetLinkEmail']);
     }
 
     /**
