@@ -100,7 +100,7 @@
 			@if(isset($to_email))
 			This email was send to {{ $to_email }}<br>
 			@endif
-			SAMS Global Solutions Ltd, 269 Glossop Road, Sheffield S10 2HB, United Kingdom<br>&copy; {{ now()->year }} SAMS Global | <a href="https://samsglobal.co.uk/contact-us" style="color:#2199e8;font-family:Helvetica,Arial,sans-serif;font-weight:400;line-height:1.3;padding:0;text-align:left;text-decoration:none">Contact</a> | <a href="https://samsglobal.co.uk/privacy-policy" style="color:#2199e8;font-family:Helvetica,Arial,sans-serif;font-weight:400;line-height:1.3;padding:0;text-align:left;text-decoration:none">Privacy Notice </a>
+			SAMS Global Solutions Ltd, The Workstation, 15 Paternoster Row, Sheffield S1 2BX, United Kingdom.<br>&copy; {{ now()->year }} SAMS Global | <a href="https://samsglobal.co.uk/contact-us" style="color:#2199e8;font-family:Helvetica,Arial,sans-serif;font-weight:400;line-height:1.3;padding:0;text-align:left;text-decoration:none">Contact</a> | <a href="https://samsglobal.co.uk/privacy-policy" style="color:#2199e8;font-family:Helvetica,Arial,sans-serif;font-weight:400;line-height:1.3;padding:0;text-align:left;text-decoration:none">Privacy Notice </a>
 			<br><br>
 			<small>
 			You received this email because you are registered with SAMS Global to
