@@ -120,7 +120,7 @@
                                     @if ($message = Session::get('error'))
                                         <div class="row mb-1">
                                             <div class="col-md-12">
-                                                <div class="alert alert-dsnger" style="font-size: small; border-color: #158a1b !important;padding: 10px;">
+                                                <div class="alert alert-danger" style="font-size: small; border-color: #158a1b !important;padding: 10px;">
                                                   {{@$message}}
                                                 </div>
                                             </div>
