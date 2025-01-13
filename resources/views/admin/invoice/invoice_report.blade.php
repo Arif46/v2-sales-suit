@@ -207,13 +207,13 @@
                     <table class="table table-bordered list_table" id="tbl_header">
                         <thead>
                             <tr>
-                                <th colspan="10" class="text-center tbl_header_top"><span class="sams_title">Sams Global UK CRM INCOME</span></th>
+                                <th colspan="14" class="text-center tbl_header_top"><span class="sams_title">Sams Global UK CRM INCOME</span></th>
                             </tr>
                             <tr>
                                 <th class="year"></th>
-                                <th colspan="3" class="text-center year">{{$year_01}}</th>
-                                <th colspan="3" class="text-center year">{{$year_02}}</th> 
-                                <th colspan="3" class="text-center year">{{$year_03}}</th> 
+                                <th colspan="4" class="text-center year">{{$year_01}}</th>
+                                <th colspan="4" class="text-center year">{{$year_02}}</th> 
+                                <th colspan="4" class="text-center year">{{$year_03}}</th> 
                             </tr>
                             <tr>
                                 <th>Month</th>
