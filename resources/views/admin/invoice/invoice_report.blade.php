@@ -219,12 +219,15 @@
                                 <th>Month</th>
                                 <th class="text-center">New</th>
                                 <th class="text-center">Renew</th>
+                                <th class="text-center">Addon</th>
                                 <th class="text-right">AMT</th>
                                 <th class="text-center">New </th>
                                 <th class="text-center">Renew</th>
+                                <th class="text-center">Addon</th>
                                 <th class="text-right">AMT</th>
                                 <th class="text-center">New </th>
                                 <th class="text-center">Renew</th>
+                                <th class="text-center">Addon</th>
                                 <th class="text-right">AMT</th>
                             </tr> 
                         </thead>
@@ -248,6 +251,17 @@
                                     @if(array_key_exists($val, $year_01_ary))
                                         @if(array_key_exists('renew', $year_01_ary[$val]))
                                             {{$year_01_ary[$val]['renew']}}
+                                        @else
+                                            -
+                                        @endif
+                                    @else
+                                        -
+                                    @endif
+                                </td>
+                                <td class="text-right">
+                                    @if(array_key_exists($val, $year_01_ary))
+                                        @if(array_key_exists('addon', $year_01_ary[$val]))
+                                            {{round($year_01_ary[$val]['addon'])}}
                                         @else
                                             -
                                         @endif
@@ -290,6 +304,17 @@
                                 </td>
                                 <td class="text-right">
                                     @if(array_key_exists($val, $year_02_ary))
+                                        @if(array_key_exists('addon', $year_02_ary[$val]))
+                                            {{round($year_02_ary[$val]['addon'])}}
+                                        @else
+                                            -
+                                        @endif
+                                    @else
+                                        -
+                                    @endif
+                                </td>
+                                <td class="text-right">
+                                    @if(array_key_exists($val, $year_02_ary))
                                         @if(array_key_exists('atm', $year_02_ary[$val]))
                                             {{round($year_02_ary[$val]['atm'])}}
                                         @else
@@ -314,6 +339,17 @@
                                     @if(array_key_exists($val, $year_03_ary))
                                         @if(array_key_exists('renew', $year_03_ary[$val]))
                                             {{$year_03_ary[$val]['renew']}}
+                                        @else
+                                            -
+                                        @endif
+                                    @else
+                                        -
+                                    @endif
+                                </td>
+                                <td class="text-right">
+                                    @if(array_key_exists($val, $year_03_ary))
+                                        @if(array_key_exists('addon', $year_03_ary[$val]))
+                                            {{round($year_03_ary[$val]['addon'])}}
                                         @else
                                             -
                                         @endif

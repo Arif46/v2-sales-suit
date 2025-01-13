@@ -349,9 +349,9 @@ class InvoiceController extends Controller
                 'payment_status', ['Paid','Due']
             );
 
-            $data_current_year = (clone $invoice_query)->whereYear('payment_date', $year_01)->distinct('company_id')->get();
-            $data_year_02 = (clone $invoice_query)->whereYear('payment_date', $year_02)->distinct('company_id')->get();
-            $data_year_03 = (clone $invoice_query)->whereYear('payment_date', $year_03)->distinct('company_id')->get();
+            $data_current_year = (clone $invoice_query)->whereYear('payment_date', $year_01)->get();
+            $data_year_02 = (clone $invoice_query)->whereYear('payment_date', $year_02)->get();
+            $data_year_03 = (clone $invoice_query)->whereYear('payment_date', $year_03)->get();
 
             foreach($data_current_year as $key=>$val){
                 
@@ -360,111 +360,135 @@ class InvoiceController extends Controller
                 if($val->payment_date >= "$year_01-01-01" && $val->payment_date <= "$year_01-01-31"){
                     $year_01_ary['January']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_01_ary['January']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_01_ary['January']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_01_ary['January']['addon'] +=1;
                     }
 
                 }elseif($val->payment_date >= "$year_01-02-01" && $val->payment_date <= "$year_01-02-31") {
                     $year_01_ary['February']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_01_ary['February']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_01_ary['February']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_01_ary['February']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_01-03-01" && $val->payment_date <= "$year_01-03-31") {
                     $year_01_ary['March']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_01_ary['March']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_01_ary['March']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_01_ary['March']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_01-04-01" && $val->payment_date <= "$year_01-04-31") {
                     $year_01_ary['April']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_01_ary['April']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_01_ary['April']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_01_ary['April']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_01-05-01" && $val->payment_date <= "$year_01-05-31") {
                     $year_01_ary['May']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_01_ary['May']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_01_ary['May']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_01_ary['May']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_01-06-01" && $val->payment_date <= "$year_01-06-31") {
                     $year_01_ary['June']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_01_ary['June']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_01_ary['June']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_01_ary['June']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_01-07-01" && $val->payment_date <= "$year_01-07-31") {
                     $year_01_ary['July']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_01_ary['July']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_01_ary['July']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_01_ary['July']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_01-08-01" && $val->payment_date <= "$year_01-08-31") {
                     $year_01_ary['August']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_01_ary['August']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_01_ary['August']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_01_ary['August']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_01-09-01" && $val->payment_date <= "$year_01-09-31") {
                     $year_01_ary['September']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_01_ary['September']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_01_ary['September']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_01_ary['September']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_01-10-01" && $val->payment_date <= "$year_01-10-31") {
                     $year_01_ary['October']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_01_ary['October']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_01_ary['October']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_01_ary['October']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_01-11-01" && $val->payment_date <= "$year_01-11-31") {
                     $year_01_ary['November']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_01_ary['November']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_01_ary['November']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_01_ary['November']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_01-12-01" && $val->payment_date <= "$year_01-12-31") {
                     $year_01_ary['December']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_01_ary['December']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_01_ary['December']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_01_ary['December']['addon'] +=1;
                     }
                 }
             }
@@ -476,110 +500,134 @@ class InvoiceController extends Controller
                 if($val->payment_date >= "$year_02-01-01" && $val->payment_date <= "$year_02-01-31"){
                     $year_02_ary['January']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_02_ary['January']['new'] += 1;    
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_02_ary['December']['addon'] += 1;
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_02_ary['January']['renew'] += 1;
                     }
 
                 }elseif($val->payment_date >= "$year_02-02-01" && $val->payment_date <= "$year_02-02-31") {
                     $year_02_ary['February']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_02_ary['February']['new'] += 1;    
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_02_ary['December']['addon'] += 1;
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_02_ary['February']['renew'] += 1;
                     }
                 }elseif($val->payment_date >= "$year_02-03-01" && $val->payment_date <= "$year_02-03-31") {
                     $year_02_ary['March']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_02_ary['March']['new'] += 1;    
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_02_ary['December']['addon'] += 1;
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_02_ary['March']['renew'] += 1;
                     }
                 }elseif($val->payment_date >= "$year_02-04-01" && $val->payment_date <= "$year_02-04-31") {
                     $year_02_ary['April']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_02_ary['April']['new'] += 1;    
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_02_ary['December']['addon'] += 1;
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_02_ary['April']['renew'] += 1;
                     }
                 }elseif($val->payment_date >= "$year_02-05-01" && $val->payment_date <= "$year_02-05-31") {
                     $year_02_ary['May']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_02_ary['May']['new'] += 1;    
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_02_ary['December']['addon'] += 1;
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_02_ary['May']['renew'] += 1;
                     }
                 }elseif($val->payment_date >= "$year_02-06-01" && $val->payment_date <= "$year_02-06-31") {
                     $year_02_ary['June']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_02_ary['June']['new'] += 1;    
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_02_ary['December']['addon'] += 1;
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_02_ary['June']['renew'] += 1;
                     }
                 }elseif($val->payment_date >= "$year_02-07-01" && $val->payment_date <= "$year_02-07-31") {
                     $year_02_ary['July']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_02_ary['July']['new'] += 1;    
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_02_ary['December']['addon'] += 1;
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_02_ary['July']['renew'] += 1;
                     }
                 }elseif($val->payment_date >= "$year_02-08-01" && $val->payment_date <= "$year_02-08-31") {
                     $year_02_ary['August']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_02_ary['August']['new'] += 1;    
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_02_ary['December']['addon'] += 1;
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_02_ary['August']['renew'] += 1;
                     }
                 }elseif($val->payment_date >= "$year_02-09-01" && $val->payment_date <= "$year_02-09-31") {
                     $year_02_ary['September']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_02_ary['September']['new'] += 1;    
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_02_ary['December']['addon'] += 1;
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_02_ary['September']['renew'] += 1;
                     }
                 }elseif($val->payment_date >= "$year_02-10-01" && $val->payment_date <= "$year_02-10-31") {
                     $year_02_ary['October']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_02_ary['October']['new'] += 1;    
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_02_ary['December']['addon'] += 1;
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_02_ary['October']['renew'] += 1;
                     }
                 }elseif($val->payment_date >= "$year_02-11-01" && $val->payment_date <= "$year_02-11-31") {
                     $year_02_ary['November']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_02_ary['November']['new'] += 1;    
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_02_ary['December']['addon'] += 1;
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_02_ary['November']['renew'] += 1;
                     }
                 }elseif($val->payment_date >= "$year_02-12-01" && $val->payment_date <= "$year_02-12-31") {
                     $year_02_ary['December']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_02_ary['December']['new'] += 1;    
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_02_ary['December']['addon'] += 1;
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_02_ary['December']['renew'] += 1;
                     }
                 }
@@ -592,111 +640,135 @@ class InvoiceController extends Controller
                 if($val->payment_date >= "$year_03-01-01" && $val->payment_date <= "$year_03-01-31"){
                     $year_03_ary['January']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_03_ary['January']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_03_ary['January']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_03_ary['January']['addon'] +=1;
                     }
 
                 }elseif($val->payment_date >= "$year_03-02-01" && $val->payment_date <= "$year_03-02-31") {
                     $year_03_ary['February']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_03_ary['February']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_03_ary['February']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_03_ary['February']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_03-03-01" && $val->payment_date <= "$year_03-03-31") {
                     $year_03_ary['March']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_03_ary['March']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_03_ary['March']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_03_ary['March']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_03-04-01" && $val->payment_date <= "$year_03-04-31") {
                     $year_03_ary['April']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_03_ary['April']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_03_ary['April']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_03_ary['April']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_03-05-01" && $val->payment_date <= "$year_03-05-31") {
                     $year_03_ary['May']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_03_ary['May']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_03_ary['May']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_03_ary['May']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_03-06-01" && $val->payment_date <= "$year_03-06-31") {
                     $year_03_ary['June']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_03_ary['June']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_03_ary['June']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_03_ary['June']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_03-07-01" && $val->payment_date <= "$year_03-07-31") {
                     $year_03_ary['July']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_03_ary['July']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_03_ary['July']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_03_ary['July']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_03-08-01" && $val->payment_date <= "$year_03-08-31") {
                     $year_03_ary['August']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_03_ary['August']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_03_ary['August']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_03_ary['August']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_03-09-01" && $val->payment_date <= "$year_03-09-31") {
                     $year_03_ary['September']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_03_ary['September']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_03_ary['September']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_03_ary['September']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_03-10-01" && $val->payment_date <= "$year_03-10-31") {
                     $year_03_ary['October']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_03_ary['October']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_03_ary['October']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_03_ary['October']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_03-11-01" && $val->payment_date <= "$year_03-11-31") {
                     $year_03_ary['November']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_03_ary['November']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_03_ary['November']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_03_ary['November']['addon'] +=1;
                     }
                 }elseif($val->payment_date >= "$year_03-12-01" && $val->payment_date <= "$year_03-12-31") {
                     $year_03_ary['December']['atm'] += $val->grand_total;
                     
-                    if($val->payment_term == 'new'){
+                    if($val->payment_term == 'new' && $val->invoice_type == 'Package'){
                         $year_03_ary['December']['new'] += 1;    
                     }
-                    else{
+                    elseif($val->payment_term == 'renew' && $val->invoice_type == 'Package'){
                         $year_03_ary['December']['renew'] += 1;
+                    }elseif($val->invoice_type == 'Addon'){
+                        $year_03_ary['December']['addon'] +=1;
                     }
                 }
             }            
