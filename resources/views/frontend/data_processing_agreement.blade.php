@@ -122,7 +122,7 @@
 		  <ul>
 		  	<li style="list-style: none;margin: 3px 0px;"><strong>If you domiciled in: UK</strong></li>
 		  	<li style="list-style: none;margin: 3px 0px;"><strong>Customer is contracting with:</strong> SAMS Global Solutions Limited</li>
-		  	<li style="list-style: none;margin: 3px 0px;"><strong>Notices should be sent to:</strong> SAMS Global Solutions Limited, 269 Glossop Road, Sheffield S10 2HB.</li>
+		  	<li style="list-style: none;margin: 3px 0px;"><strong>Notices should be sent to:</strong> SAMS Global Solutions Limited, The Workstation, 15 Paternoster Row, Sheffield S1 2BX.</li>
 		  	<li style="list-style: none;margin: 3px 0px;"><strong>The governing law is:</strong> United Kingdom</li>
 		  	<li style="list-style: none;margin: 3px 0px;"><strong>The courts having exclusive jurisdiction are:</strong> Milton Keynes, UK</li>
 		  </ul>

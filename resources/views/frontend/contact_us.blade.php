@@ -40,9 +40,7 @@
       <address>
         <p>
           <strong>SAMS Global Solutions Ltd.</strong><br />
-          269 Glossop Road <br />
-          Sheffield S10 2HB<br />
-          United Kingdom
+          {!! samsCrmCompanyAddress() !!}
         </p>
       </address>
     </div>

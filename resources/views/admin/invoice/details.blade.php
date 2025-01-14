@@ -169,7 +169,7 @@
                      <div class="invoice_header">
                         <img src="{{ asset('frontend/images/logo.png') }}" class="img-responsive">
                         <h3>SAMS Global Solutions Ltd</h3>
-                        <p>The Workstation, 15 Paternoster Row, Sheffield S1 2BX, United Kingdom</p>
+                        <p>{!! samsCrmCompanyAddress() !!}</p>
                         <p>
                             Telephone: +44 114 272 5444, Email: contact@samsglobal.co.uk
                         </p>

@@ -2,7 +2,7 @@
 
 @section('subject')
 SAMS Global Solutions Ltd <br>
-269 Glossop Road Sheffield S10 2HB United Kingtom
+{!! samsCrmCompanyAddress() !!}
 @endsection
 @section('content')
 
