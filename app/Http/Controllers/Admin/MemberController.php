@@ -1141,7 +1141,8 @@ class MemberController extends Controller{
         $unverified_agents = model('Agent')::where('primary',1)->where('verified',0)->pluck('company_id')->toArray();
         $added_in_initial_config= model('InitialSetupStatus')::pluck('company_id')->toArray();
         $missing_ids = model('Company')::whereNotIn('id',$added_in_initial_config)->pluck('id')->toArray();
-        $excludes_com_ids = array_merge($incomplete_values,$unverified_agents,$missing_ids);
+        // $excludes_com_ids = array_merge($incomplete_values,$unverified_agents,$missing_ids);
+        $excludes_com_ids = $incomplete_values;
 
 
         if(count($excludes_com_ids)){
@@ -1151,41 +1152,41 @@ class MemberController extends Controller{
         $user_type = Auth::guard('admin')->user()->type;
 
         if($user_type==1 || $user_type==5 || $user_type==113 || $user_type==99){
-        $member_list =model('Company')::whereNull('deleted_at')
-        ->where('company_type',0)
-        ->where(function($query){
-            $query->whereIn('apply_preference_status', [1,3])
-                ->orWhereNull('apply_preference_status'); 
-            })
-        ->orderBy('created_at','DESC')
-        ->whereIn('id', $excludes_com_ids);
-        
-        $franchise = model('FranchiseCompany')::where(
-                'status',1
-            )->orderBy(
-                'name'
-            )->pluck('name','id');
-
-        }elseif($user_type==2){
-
-        $franchise = model('FranchiseCompany')::where(
-                'status',1
-            )->where(
-                'country_id', Auth::guard('admin')->user()->assigned_country
-            )->orderBy(
-                'name'
-            )->pluck('name','id');
-
-        $franchise_id = Auth::guard('admin')->user()->franchise_id;
-
-        $member_list =model('Company')::whereNull('deleted_at')
-            ->where('country_id', Auth::guard('admin')->user()->assigned_country)
-            ->orderBy('created_at','DESC')
+            $member_list =model('Company')::whereNull('deleted_at')
+            ->where('company_type',0)
             ->where(function($query){
                 $query->whereIn('apply_preference_status', [1,3])
                     ->orWhereNull('apply_preference_status'); 
                 })
+            ->orderBy('created_at','DESC')
             ->whereIn('id', $excludes_com_ids);
+            
+            $franchise = model('FranchiseCompany')::where(
+                    'status',1
+                )->orderBy(
+                    'name'
+                )->pluck('name','id');
+
+        }elseif($user_type==2){
+
+            $franchise = model('FranchiseCompany')::where(
+                    'status',1
+                )->where(
+                    'country_id', Auth::guard('admin')->user()->assigned_country
+                )->orderBy(
+                    'name'
+                )->pluck('name','id');
+
+            $franchise_id = Auth::guard('admin')->user()->franchise_id;
+
+            $member_list =model('Company')::whereNull('deleted_at')
+                ->where('country_id', Auth::guard('admin')->user()->assigned_country)
+                ->orderBy('created_at','DESC')
+                ->where(function($query){
+                    $query->whereIn('apply_preference_status', [1,3])
+                        ->orWhereNull('apply_preference_status'); 
+                    })
+                ->whereIn('id', $excludes_com_ids);
         
         }else{
            
@@ -3173,7 +3174,9 @@ class MemberController extends Controller{
                 'package'=>$trail, 
                 'apply_pref_status'=>'C'.' '.$apply_pref_status,  
                 'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
-                'sams_apply' => $value->franchise->name,  
+                'sams_apply' => $value->franchise->name, 
+                'email'=> $value->business_email,
+                'phone_no'=> $value->business_contact,
            ];
            
         }
@@ -3185,13 +3188,15 @@ class MemberController extends Controller{
         return (new FastExcel($members))->download('member.xlsx', function ($row) {
                                                                          
             return [
-                'Status' => $row['status'],
+                // 'Status' => $row['status'],
                 'Client Information' => $row['company_info'],
+                'Email'=>$row['email'] ?? 'N/A',
+                'Phone No'=>$row['phone_no'] ?? 'N/A',
                 'Office Information' => $row['office_info'], 
                 'Package' => $row['package'], 
-                'Pref.' => $row['apply_pref_status'], 
+                // 'Pref.' => $row['apply_pref_status'], 
                 'Exp Date' => $row['expired_date'], 
-                'SAMS Apply' => $row['sams_apply'],  
+                // 'SAMS Apply' => $row['sams_apply'],  
             ];
         });
     }

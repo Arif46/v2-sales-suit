@@ -708,7 +708,7 @@ class AdminController extends Controller{
 
 
     public function lead_login_job(Request $req) {
-
+        
         $date = new \DateTime($req->year.'-'.$req->month.'-01'); 
         $days = intval($date->format('t')) + 1;
 
