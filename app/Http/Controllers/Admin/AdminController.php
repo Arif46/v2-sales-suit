@@ -29,7 +29,7 @@ class AdminController extends Controller{
         $admin = Auth::guard('admin')->user();
 
         if($admin->type==2){
-            return redirect('admin/crm_trail');
+            return redirect('admin/crm_trial');
         }
 
         $carbon = new \Carbon\Carbon;

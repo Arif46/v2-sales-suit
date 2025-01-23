@@ -121,8 +121,8 @@ $auth_admin=auth_user('admin');
           </li>
           @if(in_array(Auth::guard('admin')->user()->type, [1,5,2,99]))
           
-          <li class="{{ active([url('admin/crm_trail'), url('admin/crm_paid'), url('admin/crm_incomplete'), url('admin/crm_exclusive'), url('admin/crm_all')], 'active') }} for_hover">
-            <a href="{{ url('admin/crm_trail') }}" class="buisness_nav_a">
+          <li class="{{ active([url('admin/crm_trial'), url('admin/crm_paid'), url('admin/crm_incomplete'), url('admin/crm_exclusive'), url('admin/crm_all')], 'active') }} for_hover">
+            <a href="{{ url('admin/crm_trial') }}" class="buisness_nav_a">
               <i class="fa fa-rocket"></i>
               <span>Subscribers</span>
             </a>

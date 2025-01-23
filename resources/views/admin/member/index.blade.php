@@ -450,16 +450,37 @@
                 $currentURL = \Request::fullUrl();
                 $parameters = [];
                 $parameters = (explode("?",$currentURL));
-
-                if(isset($parameters[1]) != null){
-                $param = $parameters[1];
+                
+                if(parse_url($currentURL)['path'] == '/admin/crm_paid'){
+                    $param = 'paid';
+                }elseif(parse_url($currentURL)['path'] == '/admin/crm_trial'){
+                    $param = 'trial';
+                }elseif(parse_url($currentURL)['path'] == '/admin/crm_incomplete'){
+                    $param = 'incomplete';
+                }elseif(parse_url($currentURL)['path'] == '/admin/crm_expired'){
+                    $param = 'expired';
+                }elseif(parse_url($currentURL)['path'] == '/admin/crm_all'){
+                    $param = 'all';
                 }else{
-                $param ='';
+                    $param = '';
                 }
                 @endphp
-                <form action="{{ route('admin.members.excel-download', $param) }}" method="POST">
-                    <a class="p-2 badge badge-primary font-weight-bold text-uppercase" href="{{ route('admin.members.excel-download', $param) }}" style="background: none;"> <span class="btn btn-sm btn_excel"><i class="fa fa-cloud-download excel_icon" aria-hidden="true"></i><span style="text-transform: capitalize !important;"> Export</span></span></a>
-                </form>
+                
+                <a class="p-2 badge badge-primary font-weight-bold text-uppercase" href="{{ route('admin.members.excel-download', [
+                    'qstr'=>$param,
+                    'expired_date'=>request()->expired_date,
+                    'expired_date_to'=>request()->expired_date_to,
+                    'preference'=>request()->preference,
+                    'package'=>request()->package,
+                    'email_verified'=>request()->email_verified,
+                    'franchise'=>request()->franchise,
+                    'country'=>request()->country,
+                    'invoice'=>request()->invoice,
+                    'client_name'=>request()->client_name,
+                    'email'=>request()->email,
+                    'expired_date_status'=>request()->expired_date_status
+                ]) }}" style="background: none;"> <span class="btn btn-sm btn_excel"><i class="fa fa-cloud-download excel_icon" aria-hidden="true"></i><span style="text-transform: capitalize !important;"> Export</span></span></a>
+                
             </div>
             
             <div class="col-md-12">
@@ -472,7 +493,7 @@
                                 <th style="width: 20%;">Client Information</th>
                                 <th class="text-center" style="width: 12%;">Office Information</th>
 
-                                {{-- @if(active(url('admin/crm_paid')) || active(url('admin/crm_trail')) || active(url('admin/crm_all'))) --}}
+                                {{-- @if(active(url('admin/crm_paid')) || active(url('admin/crm_trial')) || active(url('admin/crm_all'))) --}}
                                 {{-- <th class="text-center" style="width: 38%;">Activity <i class="fa fa-info-circle tooltips" title="First row represents - Lead Number , 2nd row represents - Daily Login" aria-hidden="true" style="font-size: 12px; cursor: pointer;"></i></th> --}}
                                 {{-- @endif --}}
 
@@ -638,7 +659,7 @@
                                     </span>
                                     <span class="office_info_counter_badge tooltips" title="User" style="@if(count($row->agents) > 0) background: #cbd5cb; @else background: #fdd8d8; @endif">
                                         <i class="fa fa-user" style="padding: 4px 5px;"></i>
-                                        <span style="color: black;">{{ cn($row,'company_package_current.num_of_user','-') }}</span>
+                                        <span style="color: black;">{{ cn($row,'company_package_current.num_of_user',0) }}</span>
                                     </span>
                                     <span class="office_info_counter_badge tooltips" title="Destination" style="@if(count($row->market_countries) > 0) background: #ccdbaf; @else background: #fdd8d8; @endif">
                                         <i class="fa fa-flag" style="padding: 4px 5px;"></i>
@@ -809,7 +830,7 @@
                                     @endif
                                     <br>
 
-                                    @if(!active(url('admin/crm_trail')))
+                                    @if(!active(url('admin/crm_trial')))
 
                                         @if(count($row->company_paid_invoices))
                                             <div>

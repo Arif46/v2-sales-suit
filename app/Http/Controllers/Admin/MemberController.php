@@ -22,7 +22,7 @@ use App\Models\Enrollment;
 use App\Models\CrudOperation;
 use App\Models\AgentUniversity;
 use App\Models\Lead;
-
+use App\Services\ExcelDownloadService;
 use Session;
 use Carbon\Carbon;
 
@@ -31,6 +31,13 @@ use Rap2hpoutre\FastExcel\FastExcel;
 use Maatwebsite\Excel\Facades\Excel;
 
 class MemberController extends Controller{
+
+    protected $excelDownloadService;
+
+    public function __construct(ExcelDownloadService $excelDownloadService)
+    {
+        $this->excelDownloadService = $excelDownloadService;
+    }
 
     public function index(Request $req){
 
@@ -344,7 +351,7 @@ class MemberController extends Controller{
         } 
 
         $list=$member_list->paginate(50);
-
+        // dd($list);
         $tmp_data = [];
         $login_data = [];
 
@@ -3026,179 +3033,14 @@ class MemberController extends Controller{
 
 
     public function membersCrmExcelDownload(Request $req){
-
-
-
-        $page = $req->page;
-
-        $req->flash();
-
-        $user_type = Auth::guard('admin')->user()->type;
-
-        if($user_type==1 || $user_type==5){
-        $member_list =model('Company')::where('source','crm')->whereNull('deleted_at')->where('company_type',0)->orderBy('created_at','DESC');
-         
-
-        }elseif($user_type==2){
-
-        $member_list =model('Company')::whereNull('deleted_at')->where('company_type',0)->where('country_id', Auth::guard('admin')->user()->assigned_country)->orderBy('created_at','DESC'); 
         
-        }else{
-           
-            $member_list=model('Company')::whereNull('deleted_at')->where('company_type',0)->where('supervisor_id',Auth::guard('admin')->user()->id)->orderBy('created_at','DESC'); 
-            
-        } 
+        if($req->qstr == 'trial') return $this->excelDownloadService->download_trial($req);
+        elseif($req->qstr == 'paid') return $this->excelDownloadService->download_paid($req);
+        elseif($req->qstr == 'incomplete') return $this->excelDownloadService->download_incomplete($req);
+        elseif($req->qstr == 'expired') return $this->excelDownloadService->expired($req);
+        elseif($req->qstr == 'all') return $this->excelDownloadService->all_data($req);
 
-        if($req->client_name){
-
-            $member_list->where('name', 'like', "%{$req->client_name}%"); 
-
-        }
-
-
-        if($req->country){
-
-            $member_list->where('country_id', $req->country);
-            
-        }
-
-        if($req->preference){
-            if($req->preference==2)
-                $member_list->where('has_sams_apply', 0);
-                else  
-            $member_list->where('has_sams_apply', 1);
-            
-        }
-
-
-        if($req->package){
-
-            $member_list->where('package_id', $req->package);
-            
-        }
-
-        if($req->franchise){
-
-            $member_list->where('franchise_id', $req->franchise);
-            
-        } 
-
-        if($req->expired_date && $req->expired_date_to){
-
-            $member_list->whereDate('expired_date', '>=',Carbon::parse($req->expired_date))
-                        ->whereDate('expired_date', '<=',Carbon::parse($req->expired_date_to)); 
-        }
-        if($req->expired_date){
-           $member_list->whereDate('expired_date', '>=',Carbon::parse($req->expired_date)); 
-
-        }
-
-        if($req->expired_date_to){
-           $member_list->whereDate('expired_date', '<=',Carbon::parse($req->expired_date_to));
-        }
-
-        if($req->expired_date_status =='Yes'){ 
-            $member_list->whereDate('expired_date', '<',Carbon::today()->toDateString());
-        }
-
-        if($req->expired_date_status =='No'){ 
-            $member_list->whereDate('expired_date', '>',Carbon::today()->toDateString());
-        }
-
-
-        if($req->email_verified){ 
-
-         
-            if($req->email_verified =="verified")
-
-            $agent_company_ids =model('Agent')::where('primary',1)->where('status',1)->where('verified',1)->pluck('company_id'); 
-            else 
-
-            $agent_company_ids =model('Agent')::where('primary',1)->where('status',1)->where('verified',0)->pluck('company_id'); 
-            
-            $member_list->whereIn('id',$agent_company_ids);
-           
-        } 
-        if($req->invoice){ 
-
-            if($req->invoice=="Missing"){
-
-                $paid_company_ids=model('SamsInvoice')::pluck('company_id'); 
-
-                $member_list->whereNotIn('id',$paid_company_ids);
-
-            }else{
-                $paid_company_ids= model('SamsInvoice')::where('payment_status',$req->invoice)->pluck('company_id');
-
-                $member_list->whereIn('id',$paid_company_ids)->whereDate('expired_date','>',now()->toDateString())->where('is_trial',0); 
-            } 
-            
-        } 
-
-
-        $members=$member_list->paginate(50); 
-
-        $data=[]; 
-
-        foreach ($members as $key => $value) {   
-            if(cn($value, 'setup_status.overall_setup_status', NULL)==NULL){
-                $setup_status ='Overall Setup Status : No';
-            }
-
-            if($value->has_training){
-              $has_training = 'Training Conducted : Yes'; 
-            }  
-
-            if($value->city && $value->company_country->name){ 
-                $country_name =$value->company_country->name;
-            }
-
-            if($value->is_trial ==1){
-                $trail = 'Trial';
-            }else{
-                $trail = cn($value,'package.name'); 
-            }
-
-            if(cn($value, 'setup_status.apply_preference_setup_status', NULL)){
-                $apply_pref_status=cn($value, 'setup_status.apply_preference_setup_status', NULL);
-
-                if($apply_pref_status==1 || $apply_pref_status==3){
-                    $apply_pref_status ="D";
-                }
-            } 
-
-            $data[]=[
-                'status'=>$value->priority,
-                'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
-                'office_info' =>'Office :'.count($value->offices)."\r\n".'Total Users :'.count($value->agents)."\r\n".'Destination :'.count($value->market_countries), 
-                'package'=>$trail, 
-                'apply_pref_status'=>'C'.' '.$apply_pref_status,  
-                'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
-                'sams_apply' => $value->franchise->name, 
-                'email'=> $value->business_email,
-                'phone_no'=> $value->business_contact,
-           ];
-           
-        }
-
-        $members = collect($data);
-
-        // dd($members);
-
-        return (new FastExcel($members))->download('member.xlsx', function ($row) {
-                                                                         
-            return [
-                // 'Status' => $row['status'],
-                'Client Information' => $row['company_info'],
-                'Email'=>$row['email'] ?? 'N/A',
-                'Phone No'=>$row['phone_no'] ?? 'N/A',
-                'Office Information' => $row['office_info'], 
-                'Package' => $row['package'], 
-                // 'Pref.' => $row['apply_pref_status'], 
-                'Exp Date' => $row['expired_date'], 
-                // 'SAMS Apply' => $row['sams_apply'],  
-            ];
-        });
+        
     }
 
     function remove_franchise($id){

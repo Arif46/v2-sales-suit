@@ -122,8 +122,8 @@
           </li>
           @if(Auth::guard('admin')->user()->type==1 || Auth::guard('admin')->user()->type==5 || Auth::guard('admin')->user()->type==2 )
           {{-- @if(admin_permission('member_list:138',Auth::guard('admin')->user())) --}}
-          <li class="{{ active([url('admin/crm_trail'), url('admin/crm_paid'), url('admin/crm_incomplete'), url('admin/crm_exclusive'), url('admin/crm_all')], 'active') }} for_hover">
-            <a href="{{ url('admin/crm_trail') }}" class="buisness_nav_a">
+          <li class="{{ active([url('admin/crm_trial'), url('admin/crm_paid'), url('admin/crm_incomplete'), url('admin/crm_exclusive'), url('admin/crm_all')], 'active') }} for_hover">
+            <a href="{{ url('admin/crm_trial') }}" class="buisness_nav_a">
               <i class="fa fa-rocket"></i>
               <span>Subscribers</span>
             </a>

@@ -30,14 +30,14 @@
 
         @if(admin_permission('member_list:138',Auth::guard('admin')->user())) 
 
-         <li class="with-sub {{ active([url('admin/crm_trail'), url('admin/crm_paid'), url('admin/crm_incomplete'), url('admin/crm_exclusive')], 'opened') }}">
+         <li class="with-sub {{ active([url('admin/crm_trial'), url('admin/crm_paid'), url('admin/crm_incomplete'), url('admin/crm_exclusive')], 'opened') }}">
             <span style="padding-left: 45px;">
                 <i class="font-icon fa fa-users"></i>
                 <span class="lbl">SAMS CRM</span>
             </span>
             <ul> 
-                <li class="{{ active(url('admin/crm_trail')) }}">
-                    <a href="{{ url('admin/crm_trail') }}" style="padding-left: 60px;">
+                <li class="{{ active(url('admin/crm_trial')) }}">
+                    <a href="{{ url('admin/crm_trial') }}" style="padding-left: 60px;">
                         <span class="lbl">Trial Accounts</span>
                     </a>
                 </li> 
