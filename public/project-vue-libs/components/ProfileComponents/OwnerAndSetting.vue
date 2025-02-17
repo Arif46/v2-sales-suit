@@ -264,6 +264,14 @@
                                                     <label for="remarks">Student Portal URL</label>
                                                     <input v-model="form.student_portal_url" class="form-control" placeholder="Student Portal URL"/>
                                                 </div>
+                                                <div class="col-12 form-group">
+                                                    <label for="remarks">Student Event Registration URL</label>
+                                                    <input v-model="form.student_event_reg_url" class="form-control" placeholder="Student Event Registration URL"/>
+                                                </div>
+                                                <div class="col-12 form-group">
+                                                    <label for="remarks">Event Delegate Portal URL</label>
+                                                    <input v-model="form.event_delegate_url" class="form-control" placeholder="Event Delegate Portal URL"/>
+                                                </div>
                                                 
                                             </div>
                                         </div>
@@ -325,7 +333,9 @@ export default {
             form: {
                 q_form_url: null,
                 subagent_portal_url: null,
-                student_portal_url: null 
+                student_portal_url: null,
+                student_event_reg_url:null,
+                event_delegate_url:null
             },
         }
     },
@@ -371,6 +381,8 @@ export default {
                 ref.form.q_form_url = ref.cn(res, 'data.company.white_labling.q_form_url', '');
                 ref.form.subagent_portal_url = ref.cn(res, 'data.company.white_labling.subagent_portal_url', '');
                 ref.form.student_portal_url = ref.cn(res, 'data.company.white_labling.student_portal_url', ''); 
+                ref.form.student_event_reg_url = ref.cn(res, 'data.company.white_labling.student_event_reg_url', ''); 
+                ref.form.event_delegate_url = ref.cn(res, 'data.company.white_labling.event_delegate_url', ''); 
 
                 ref.cn(ref.company_data,'apply_preference_status',null) == 1 ?  ref.apply_preference_status_1 = 1 :
                 ref.cn(ref.company_data,'apply_preference_status',null) == 2 ?  ref.apply_preference_status_2 = 2 :
@@ -392,7 +404,9 @@ export default {
                 company_id: this.company_data.id,
                 q_form_url: this.form.q_form_url,
                 subagent_portal_url: this.form.subagent_portal_url,
-                student_url: this.form.student_portal_url 
+                student_url: this.form.student_portal_url,
+                student_event_reg_url: this.form.student_event_reg_url,
+                event_delegate_url: this.form.event_delegate_url 
             }
 
             jq.post(url, qstr, function(res){

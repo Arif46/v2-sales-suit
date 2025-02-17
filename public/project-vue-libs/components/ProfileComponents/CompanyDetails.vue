@@ -752,7 +752,7 @@ export default {
             });
         },
         err_img: function(ev){
-            ev.target.src = 'https://via.placeholder.com/150?text=Upload+Logo'
+            ev.target.src = 'https://placehold.co/150?text=Upload+Logo'
         },
         open_expire_extension_model: function(){
 
