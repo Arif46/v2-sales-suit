@@ -1423,7 +1423,7 @@ class MemberController extends Controller{
         $user_type = Auth::guard('admin')->user()->type;
 
         if($user_type==1 || $user_type==5 || $user_type==113 || $user_type==99){
-            $member_list =model('Company')::with('company_paid_invoices.invoice_details_user','company_package','company_paid_invoice_last')->whereNull('deleted_at')->where('company_type',0)->whereIn('membership', [2,3,6])->orderBy('id','DESC')->where('is_trial',0)->where('is_exclusive',0)->whereDate('expired_date', '>=',Carbon::now());
+            $member_list =model('Company')::with('company_paid_invoices.invoice_details_user','company_package','company_paid_invoice_last','active_user')->whereNull('deleted_at')->where('company_type',0)->whereIn('membership', [2,3,6])->orderBy('id','DESC')->where('is_trial',0)->where('is_exclusive',0)->whereDate('expired_date', '>=',Carbon::now());
             
             $franchise = model('FranchiseCompany')::where(
                     'status',1
@@ -1443,11 +1443,11 @@ class MemberController extends Controller{
 
             $franchise_id = Auth::guard('admin')->user()->franchise_id;
 
-            $member_list =model('Company')::with('company_paid_invoices.invoice_details_user','company_package','company_paid_invoice_last')->whereNull('deleted_at')->where('country_id', Auth::guard('admin')->user()->assigned_country)->orderBy('created_at','DESC')->where('is_trial',0)->where('is_exclusive',0)->whereIn('membership', [2,3,6])->whereDate('expired_date', '>=',Carbon::now());
+            $member_list =model('Company')::with('company_paid_invoices.invoice_details_user','company_package','company_paid_invoice_last','active_user')->whereNull('deleted_at')->where('country_id', Auth::guard('admin')->user()->assigned_country)->orderBy('created_at','DESC')->where('is_trial',0)->where('is_exclusive',0)->whereIn('membership', [2,3,6])->whereDate('expired_date', '>=',Carbon::now());
         
         }else{
            
-            $member_list=model('Company')::with('company_paid_invoices.invoice_details_user','company_package','company_paid_invoice_last')->whereNull('deleted_at')->where('company_type',0)->where('supervisor_id',Auth::guard('admin')->user()->id)->orderBy('created_at','DESC')->whereIn('id', $paid_values);
+            $member_list=model('Company')::with('company_paid_invoices.invoice_details_user','company_package','company_paid_invoice_last','active_user')->whereNull('deleted_at')->where('company_type',0)->where('supervisor_id',Auth::guard('admin')->user()->id)->orderBy('created_at','DESC')->whereIn('id', $paid_values);
 
             $franchise = model('FranchiseCompany')::where(
                 'status',1

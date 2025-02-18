@@ -648,18 +648,27 @@
                                     @endif
                                     
                                     {{-- @if($row->company_paid_invoice_last->payment_status)
-                                &bull;
-                                <span class="label_badge_radius" style="@if($row->company_paid_invoice_last->payment_status == "Paid") background: #e7f3ea !important; color: #0ba52e; @elseif($row->company_paid_invoice_last->payment_status == "Due") background: #f3dadc !important; color: #de1528; @endif">{{ cn($row,'company_paid_invoice_last.payment_status', '')}}</span>
-                                    @endif --}}
-                                </td>
+                                    &bull;
+                                    <span class="label_badge_radius" style="@if($row->company_paid_invoice_last->payment_status == "Paid") background: #e7f3ea !important; color: #0ba52e; @elseif($row->company_paid_invoice_last->payment_status == "Due") background: #f3dadc !important; color: #de1528; @endif">{{ cn($row,'company_paid_invoice_last.payment_status', '')}}</span>
+                                        @endif --}}
+                                    </td>
                                 <td class="text-center">
                                     <span class="office_info_counter_badge tooltips" title="Office" style="@if(count($row->offices) > 0) background: #c8e6f3; @else background: #fdd8d8; @endif">
                                         <i class="fa fa-building-o" style="padding: 4px 5px;"></i>
                                         <span style="color: black;">{{ count($row->offices) }}</span>
                                     </span>
-                                    <span class="office_info_counter_badge tooltips" title="User" style="@if(count($row->agents) > 0) background: #cbd5cb; @else background: #fdd8d8; @endif">
+                                    <span class="office_info_counter_badge tooltips" title="User Limit" style="@if(count($row->agents) > 0) background: #cbd5cb; @else background: #fdd8d8; @endif">
                                         <i class="fa fa-user" style="padding: 4px 5px;"></i>
                                         <span style="color: black;">{{ cn($row,'company_package_current.num_of_user',0) }}</span>
+                                    </span>
+                                    
+                                    <span class="office_info_counter_badge tooltips" title="Active User" style="@if(count($row->agents) > 0) background: #cbd5cb; @else background: #fdd8d8; @endif">
+                                        <i class="fa fa-user" style="padding: 4px 5px;"></i>
+                                        <span style="color: black;">
+                                            @if(sizeof($row->active_user) > 0) {{ sizeof($row->active_user) }}
+                                            @else 0
+                                            @endif
+                                        </span>
                                     </span>
                                     <span class="office_info_counter_badge tooltips" title="Destination" style="@if(count($row->market_countries) > 0) background: #ccdbaf; @else background: #fdd8d8; @endif">
                                         <i class="fa fa-flag" style="padding: 4px 5px;"></i>
