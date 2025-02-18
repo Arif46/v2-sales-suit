@@ -225,25 +225,25 @@ class MemberController extends Controller{
 
         if($user_type==1 || $user_type==5 || $user_type==113 || $user_type==99){
     
-        $franchise = model('FranchiseCompany')::where(
-                'status',1
-            )->orderBy(
-                'name'
-            )->pluck('name','id');
+            $franchise = model('FranchiseCompany')::where(
+                    'status',1
+                )->orderBy(
+                    'name'
+                )->pluck('name','id');
 
         }elseif($user_type==2){
 
-        $franchise = model('FranchiseCompany')::where(
-                'status',1
-            )->where(
-                'country_id', Auth::guard('admin')->user()->assigned_country
-            )->orderBy(
-                'name'
-            )->pluck('name','id');
+            $franchise = model('FranchiseCompany')::where(
+                    'status',1
+                )->where(
+                    'country_id', Auth::guard('admin')->user()->assigned_country
+                )->orderBy(
+                    'name'
+                )->pluck('name','id');
 
-        $franchise_id = Auth::guard('admin')->user()->franchise_id;
+            $franchise_id = Auth::guard('admin')->user()->franchise_id;
 
-        $member_list = $member_list->where('country_id',Auth::guard('admin')->user()->assigned_country);
+            $member_list = $member_list->where('country_id',Auth::guard('admin')->user()->assigned_country);
         
         }else{
            
