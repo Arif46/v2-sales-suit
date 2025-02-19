@@ -657,7 +657,8 @@
                                         <i class="fa fa-building-o" style="padding: 4px 5px;"></i>
                                         <span style="color: black;">{{ count($row->offices) }}</span>
                                     </span>
-                                    <span class="office_info_counter_badge tooltips" title="User Limit" style="@if(count($row->agents) > 0) background: #cbd5cb; @else background: #fdd8d8; @endif">
+
+                                    <span class="office_info_counter_badge tooltips" title="Total User" style="@if(count($row->agents) > 0) background: #cbd5cb; @else background: #fdd8d8; @endif">
                                         <i class="fa fa-user" style="padding: 4px 5px;"></i>
                                         <span style="color: black;">{{ cn($row,'company_package_current.num_of_user',0) }}</span>
                                     </span>
@@ -670,6 +671,7 @@
                                             @endif
                                         </span>
                                     </span>
+
                                     <span class="office_info_counter_badge tooltips" title="Destination" style="@if(count($row->market_countries) > 0) background: #ccdbaf; @else background: #fdd8d8; @endif">
                                         <i class="fa fa-flag" style="padding: 4px 5px;"></i>
                                         <span style="color: black;">{{ count($row->market_countries) }}</span>
