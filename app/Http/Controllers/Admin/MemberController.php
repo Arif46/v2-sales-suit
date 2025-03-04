@@ -1531,7 +1531,9 @@ class MemberController extends Controller{
         }
 
         if($req->email){
-            $member_list->where('business_email', $req->email); 
+            $agent= model('Agent')::where('email', $req->email)->where('primary', 1)->first();
+            // $member_list->where('business_email', $req->email); 
+            $member_list->where('id',$agent->company_id); 
         }
 
 
