@@ -574,6 +574,10 @@ class MemberController extends Controller{
             $member_list->whereDate('expired_date', '>',Carbon::today()->toDateString());
         }
 
+        if($req->email){
+            $member_list->where('business_email', $req->email); 
+        }
+
 
         if($req->email_verified){ 
 
@@ -817,6 +821,10 @@ class MemberController extends Controller{
             $member_list->whereDate('expired_date', '>',Carbon::today()->toDateString());
         }
 
+        if($req->email){
+            $member_list->where('business_email', $req->email); 
+        }
+
 
         if($req->email_verified){ 
 
@@ -999,6 +1007,10 @@ class MemberController extends Controller{
 
         if($req->expired_date_status =='No'){ 
             $member_list->whereDate('expired_date', '>',Carbon::today()->toDateString());
+        }
+
+        if($req->email){
+            $member_list->where('business_email', $req->email); 
         }
 
 
@@ -1272,6 +1284,10 @@ class MemberController extends Controller{
             $member_list->whereDate('expired_date', '>',Carbon::today()->toDateString());
         }
 
+        if($req->email){
+            $member_list->where('business_email', $req->email); 
+        }
+
 
         if($req->email_verified){ 
 
@@ -1512,6 +1528,10 @@ class MemberController extends Controller{
 
         if($req->expired_date_status =='No'){ 
             $member_list->whereDate('expired_date', '>',Carbon::today()->toDateString());
+        }
+
+        if($req->email){
+            $member_list->where('business_email', $req->email); 
         }
 
 
