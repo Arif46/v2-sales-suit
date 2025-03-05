@@ -189,7 +189,17 @@ class ExcelDownloadService
 
         $members = collect($data);
 
-        return (new FastExcel($members))->download('member.xlsx', function ($row) {
+        $header_style = (new Style())->setFontBold();
+
+        $rows_style = (new Style())
+            ->setFontSize(15)
+            ->setShouldWrapText();
+
+        return (new FastExcel($members))
+            ->headerStyle($header_style)
+            ->rowsStyle($rows_style)
+            ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; $writer->DEFAULT_ROW_HEIGHT = 20; })
+            ->download('trial-subscriber.xlsx', function ($row) {
                                                                         
             return [
                 // 'Status' => $row['status'],
@@ -367,7 +377,17 @@ class ExcelDownloadService
 
         $members = collect($data);
 
-        return (new FastExcel($members))->download('member.xlsx', function ($row) {
+        $header_style = (new Style())->setFontBold();
+
+        $rows_style = (new Style())
+            ->setFontSize(15)
+            ->setShouldWrapText();
+
+        return (new FastExcel($members))
+            ->headerStyle($header_style)
+            ->rowsStyle($rows_style)
+            ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; $writer->DEFAULT_ROW_HEIGHT = 20; })
+            ->download('paid-subscriber.xlsx', function ($row) {
                                                                         
             return [
                 'Client Information' => $row['company_info'],
@@ -566,7 +586,17 @@ class ExcelDownloadService
 
         $members = collect($data);
 
-        return (new FastExcel($members))->download('member.xlsx', function ($row) {
+        $header_style = (new Style())->setFontBold();
+
+        $rows_style = (new Style())
+            ->setFontSize(15)
+            ->setShouldWrapText();
+
+        return (new FastExcel($members))
+            ->headerStyle($header_style)
+            ->rowsStyle($rows_style)
+            ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; $writer->DEFAULT_ROW_HEIGHT = 20; })
+            ->download('incomplete-subscriber.xlsx', function ($row) {
                                                                         
             return [
                 'Client Information' => $row['company_info'],
@@ -753,7 +783,17 @@ class ExcelDownloadService
 
         $members = collect($data);
 
-        return (new FastExcel($members))->download('member.xlsx', function ($row) {
+        $header_style = (new Style())->setFontBold();
+
+        $rows_style = (new Style())
+            ->setFontSize(15)
+            ->setShouldWrapText();
+
+        return (new FastExcel($members))
+            ->headerStyle($header_style)
+            ->rowsStyle($rows_style)
+            ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; $writer->DEFAULT_ROW_HEIGHT = 20; })
+            ->download('expired-subscriber.xlsx', function ($row) {
                                                                         
             return [
                 'Client Information' => $row['company_info'],
