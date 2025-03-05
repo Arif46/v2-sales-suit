@@ -203,7 +203,7 @@ $auth_admin=auth_user('admin');
           @endif
         </ul>
       </div>
-      <div class="sidebar-footer" style="display: block; bottom: 65px !important;">
+      {{-- <div class="sidebar-footer" style="display: block; bottom: 65px !important;">
         <style type="text/css">
           #sams_apply_nav{
             margin: 0;
@@ -224,7 +224,7 @@ $auth_admin=auth_user('admin');
           </ul>
         </div>
 
-      </div>
+      </div>  --}}
     </div>
   </nav>
 </div>

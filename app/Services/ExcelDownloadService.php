@@ -5,6 +5,7 @@ namespace App\Services;
 use Carbon\Carbon;
 use Rap2hpoutre\FastExcel\FastExcel;
 use Auth;
+use OpenSpout\Common\Entity\Style\Style;
 class ExcelDownloadService
 {
     public function download_trial($req){
@@ -107,6 +108,12 @@ class ExcelDownloadService
             $member_list->whereDate('expired_date', '>',Carbon::today()->toDateString());
         }
 
+        if($req->email){
+            $agent= model('Agent')::where('email', $req->email)->where('primary', 1)->first();
+            // $member_list->where('business_email', $req->email); 
+            $member_list->where('id',$agent->company_id); 
+        }
+
 
         if($req->email_verified)
         { 
@@ -164,6 +171,8 @@ class ExcelDownloadService
                 }
             } 
 
+            $agent= model('Agent')::where('company_id', $value->id)->where('primary', 1)->first();
+
             $data[]=[
                 'status'=>$value->priority,
                 'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
@@ -172,7 +181,7 @@ class ExcelDownloadService
                 'apply_pref_status'=>'C'.' '.$apply_pref_status,  
                 'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
                 'sams_apply' => $value->franchise->name, 
-                'email'=> $value->business_email,
+                'email'=> $agent->email,
                 'phone_no'=> $value->business_contact,
            ];
            
@@ -279,6 +288,12 @@ class ExcelDownloadService
             $member_list->whereDate('expired_date', '>',Carbon::today()->toDateString());
         }
 
+        if($req->email){
+            $agent= model('Agent')::where('email', $req->email)->where('primary', 1)->first();
+            // $member_list->where('business_email', $req->email); 
+            $member_list->where('id',$agent->company_id); 
+        }
+
 
         if($req->email_verified){ 
 
@@ -334,6 +349,8 @@ class ExcelDownloadService
                 }
             } 
 
+            $agent= model('Agent')::where('company_id', $value->id)->where('primary', 1)->first();
+
             $data[]=[
                 'status'=>$value->priority,
                 'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
@@ -342,7 +359,7 @@ class ExcelDownloadService
                 'apply_pref_status'=>'C'.' '.$apply_pref_status,  
                 'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
                 'sams_apply' => $value->franchise->name, 
-                'email'=> $value->business_email,
+                'email'=> $agent->email,
                 'phone_no'=> $value->business_contact,
            ];
            
@@ -470,6 +487,12 @@ class ExcelDownloadService
             $member_list->whereDate('expired_date', '>',Carbon::today()->toDateString());
         }
 
+        if($req->email){
+            $agent= model('Agent')::where('email', $req->email)->where('primary', 1)->first();
+            // $member_list->where('business_email', $req->email); 
+            $member_list->where('id',$agent->company_id); 
+        }
+
 
         if($req->email_verified){ 
 
@@ -525,6 +548,8 @@ class ExcelDownloadService
                 }
             } 
 
+            $agent= model('Agent')::where('company_id', $value->id)->where('primary', 1)->first();
+
             $data[]=[
                 'status'=>$value->priority,
                 'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
@@ -533,7 +558,7 @@ class ExcelDownloadService
                 'apply_pref_status'=>'C'.' '.$apply_pref_status,  
                 'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
                 'sams_apply' => $value->franchise->name, 
-                'email'=> $value->business_email,
+                'email'=> $agent->email,
                 'phone_no'=> $value->business_contact,
            ];
            
@@ -649,6 +674,12 @@ class ExcelDownloadService
             $member_list->whereDate('expired_date', '>',Carbon::today()->toDateString());
         }
 
+        if($req->email){
+            $agent= model('Agent')::where('email', $req->email)->where('primary', 1)->first();
+            // $member_list->where('business_email', $req->email); 
+            $member_list->where('id',$agent->company_id); 
+        }
+
 
         if($req->email_verified){ 
 
@@ -704,6 +735,8 @@ class ExcelDownloadService
                 }
             } 
 
+            $agent= model('Agent')::where('company_id', $value->id)->where('primary', 1)->first();
+
             $data[]=[
                 'status'=>$value->priority,
                 'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
@@ -712,7 +745,7 @@ class ExcelDownloadService
                 'apply_pref_status'=>'C'.' '.$apply_pref_status,  
                 'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
                 'sams_apply' => $value->franchise->name, 
-                'email'=> $value->business_email,
+                'email'=> $agent->email,
                 'phone_no'=> $value->business_contact,
            ];
            
@@ -824,6 +857,12 @@ class ExcelDownloadService
             $member_list->whereDate('expired_date', '>',Carbon::today()->toDateString());
         }
 
+        if($req->email){
+            $agent= model('Agent')::where('email', $req->email)->where('primary', 1)->first();
+            // $member_list->where('business_email', $req->email); 
+            $member_list->where('id',$agent->company_id); 
+        }
+
 
         if($req->email_verified){ 
 
@@ -879,6 +918,8 @@ class ExcelDownloadService
                 }
             } 
 
+            $agent= model('Agent')::where('company_id', $value->id)->where('primary', 1)->first();
+
             $data[]=[
                 'status'=>$value->priority,
                 'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
@@ -887,7 +928,7 @@ class ExcelDownloadService
                 'apply_pref_status'=>'C'.' '.$apply_pref_status,  
                 'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
                 'sams_apply' => $value->franchise->name, 
-                'email'=> $value->business_email,
+                'email'=> $agent->email,
                 'phone_no'=> $value->business_contact,
            ];
            
@@ -895,7 +936,22 @@ class ExcelDownloadService
 
         $members = collect($data);
 
-        return (new FastExcel($members))->download('member.xlsx', function ($row) {
+        $header_style = (new Style())->setFontBold();
+
+        $rows_style = (new Style())
+            ->setFontSize(15)
+            ->setShouldWrapText()
+            ->setBackgroundColor("EDEDED");
+
+        // return (new FastExcel($list))
+        //     ->headerStyle($header_style)
+        //     ->rowsStyle($rows_style)
+        //     ->download('file.xlsx');
+
+        return (new FastExcel($members))
+            ->headerStyle($header_style)
+            ->rowsStyle($rows_style)
+            ->download('all-subscriber.xlsx', function ($row) {
                                                                         
             return [
                 'Client Information' => $row['company_info'],

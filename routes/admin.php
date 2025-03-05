@@ -1047,9 +1047,9 @@ Route::get(
 Route::get(
 	'training-request', 'HomeController@training_request'
 );
-Route::get(
-	'support', 'HomeController@support'
-);
+// Route::get(
+// 	'support', 'HomeController@support'
+// );
 
 Route::group([
 	'middleware'=>['admin'],
