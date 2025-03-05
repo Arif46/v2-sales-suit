@@ -950,6 +950,9 @@ class ExcelDownloadService
         return (new FastExcel($members))
             ->headerStyle($header_style)
             ->rowsStyle($rows_style)
+            ->configureOptionsUsing(function (\OpenSpout\Writer\Common\AbstractOptions $options) {
+                $options->setColumnWidthForRange(30, 1, 1);
+            })
             ->download('all-subscriber.xlsx', function ($row) {
                                                                         
             return [
