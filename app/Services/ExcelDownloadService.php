@@ -198,7 +198,7 @@ class ExcelDownloadService
         return (new FastExcel($members))
             ->headerStyle($header_style)
             ->rowsStyle($rows_style)
-            ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; $writer->DEFAULT_ROW_HEIGHT = 20; })
+            ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; })
             ->download('trial-subscriber.xlsx', function ($row) {
                                                                         
             return [
@@ -386,7 +386,7 @@ class ExcelDownloadService
         return (new FastExcel($members))
             ->headerStyle($header_style)
             ->rowsStyle($rows_style)
-            ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40;})
+            ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; })
             ->download('paid-subscriber.xlsx', function ($row) {
                                                                         
             return [
@@ -595,7 +595,7 @@ class ExcelDownloadService
         return (new FastExcel($members))
             ->headerStyle($header_style)
             ->rowsStyle($rows_style)
-            ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; $writer->DEFAULT_ROW_HEIGHT = 20; })
+            ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; })
             ->download('incomplete-subscriber.xlsx', function ($row) {
                                                                         
             return [
@@ -792,7 +792,7 @@ class ExcelDownloadService
         return (new FastExcel($members))
             ->headerStyle($header_style)
             ->rowsStyle($rows_style)
-            ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; $writer->DEFAULT_ROW_HEIGHT = 20; })
+            ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; })
             ->download('expired-subscriber.xlsx', function ($row) {
                                                                         
             return [
@@ -990,7 +990,7 @@ class ExcelDownloadService
         return (new FastExcel($members))
             ->headerStyle($header_style)
             ->rowsStyle($rows_style)
-            ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; $writer->DEFAULT_ROW_HEIGHT = 20; })
+            ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; })
             ->download('all-subscriber.xlsx', function ($row) {
                                                                         
             return [
