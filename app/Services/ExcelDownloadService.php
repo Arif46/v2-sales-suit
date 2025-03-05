@@ -940,8 +940,7 @@ class ExcelDownloadService
 
         $rows_style = (new Style())
             ->setFontSize(15)
-            ->setShouldWrapText()
-            ->setBackgroundColor("EDEDED");
+            ->setShouldWrapText();
 
         // return (new FastExcel($list))
         //     ->headerStyle($header_style)
