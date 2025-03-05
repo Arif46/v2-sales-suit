@@ -6,9 +6,11 @@ use Carbon\Carbon;
 use Rap2hpoutre\FastExcel\FastExcel;
 use Auth;
 use OpenSpout\Common\Entity\Style\Style;
+use Maatwebsite\Excel\Facades\Excel;
 class ExcelDownloadService
 {
     public function download_trial($req){
+
         $user_type = Auth::guard('admin')->user()->type;
         $incomplete_values = model('InitialSetupStatus')::whereNull('overall_setup_status')->pluck('company_id')->toArray();
         $unverified_agents = model('Agent')::where('primary',1)->where('verified',0)->pluck('company_id')->toArray();
@@ -29,7 +31,25 @@ class ExcelDownloadService
                 $query->whereNotIn('membership',[2,3,6]);
             }); 
 
-        if($user_type==2){
+        if($user_type==1 || $user_type==5 || $user_type==113 || $user_type==99){
+    
+            $franchise = model('FranchiseCompany')::where(
+                    'status',1
+                )->orderBy(
+                    'name'
+                )->pluck('name','id');
+
+        }elseif($user_type==2){
+
+            $franchise = model('FranchiseCompany')::where(
+                    'status',1
+                )->where(
+                    'country_id', Auth::guard('admin')->user()->assigned_country
+                )->orderBy(
+                    'name'
+                )->pluck('name','id');
+
+            $franchise_id = Auth::guard('admin')->user()->franchise_id;
 
             $member_list = $member_list->where('country_id',Auth::guard('admin')->user()->assigned_country);
         
@@ -53,8 +73,9 @@ class ExcelDownloadService
         }
 
         if($req->email){
-            $member_list->where('business_email', 'like', "%{$req->email}%");
-                        // ->orWhere('email', 'like', "%{$req->email}%"); 
+            $agent= model('Agent')::where('email', $req->email)->where('primary', 1)->first();
+            // $member_list->where('business_email', $req->email); 
+            $member_list->where('id',$agent->company_id); 
         }
 
 
@@ -108,12 +129,6 @@ class ExcelDownloadService
             $member_list->whereDate('expired_date', '>',Carbon::today()->toDateString());
         }
 
-        if($req->email){
-            $agent= model('Agent')::where('email', $req->email)->where('primary', 1)->first();
-            // $member_list->where('business_email', $req->email); 
-            $member_list->where('id',$agent->company_id); 
-        }
-
 
         if($req->email_verified)
         { 
@@ -145,10 +160,10 @@ class ExcelDownloadService
         } 
 
         $list=$member_list->paginate(50);
+        
+        $data = [];
 
-        $data=[]; 
-
-        foreach ($list as $key => $value) {   
+        foreach ($list as $key => $value) {
             if(cn($value, 'setup_status.overall_setup_status', NULL)==NULL){
                 $setup_status ='Overall Setup Status : No';
             }
@@ -173,10 +188,17 @@ class ExcelDownloadService
 
             $agent= model('Agent')::where('company_id', $value->id)->where('primary', 1)->first();
 
-            $data[]=[
+            $obj=[
                 'status'=>$value->priority,
-                'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
-                'office_info' =>'Office :'.count($value->offices)."\r\n".'Total Users :'.cn($value,'company_package_current.num_of_user',0)."\r\n".'Destination :'.count($value->market_countries), 
+                'company_info' =>$value->name,
+                'setup_status' =>$setup_status,
+                'has_training' =>$has_training,
+                'city' =>$value->city,
+                'created_at' =>$value->created_at->format('d M Y'),
+                'payment_status' =>$value->company_paid_invoice_last->payment_status,
+                'total_office' =>count($value->offices), 
+                'total_user' =>cn($value,'company_package_current.num_of_user',0),
+                'total_market_country' =>count($value->market_countries), 
                 'package'=>$trail, 
                 'apply_pref_status'=>'C'.' '.$apply_pref_status,  
                 'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
@@ -184,35 +206,13 @@ class ExcelDownloadService
                 'email'=> $agent->email,
                 'phone_no'=> $value->business_contact,
            ];
-           
+
+           array_push($data, $obj);
+            
+
         }
 
-        $members = collect($data);
-
-        $header_style = (new Style())->setFontBold();
-
-        $rows_style = (new Style())
-            ->setFontSize(15)
-            ->setShouldWrapText();
-
-        return (new FastExcel($members))
-            ->headerStyle($header_style)
-            ->rowsStyle($rows_style)
-            ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; })
-            ->download('trial-subscriber.xlsx', function ($row) {
-                                                                        
-            return [
-                // 'Status' => $row['status'],
-                'Client Information' => $row['company_info'],
-                'Email'=>$row['email'] ?? 'N/A',
-                'Phone No'=>$row['phone_no'] ?? 'N/A',
-                'Office Information' => $row['office_info'], 
-                'Package' => $row['package'], 
-                // 'Pref.' => $row['apply_pref_status'], 
-                'Exp Date' => $row['expired_date'], 
-                // 'SAMS Apply' => $row['sams_apply'],  
-            ];
-        });
+        return Excel::download(new \App\Exports\TrialSubscriberExport($data), "trial-subscriber.xlsx");
         
     }
 
