@@ -474,7 +474,7 @@
                     <table class="table table-bordered list_table">
                         <thead>
                             <tr style="width: 100%;">
-                                <th class="text-center" style="width: 3%;">SL</th>
+                                <th class="text-center" style="width: 3%;">SN</th>
                                 <th style="width: 18%;">Client Information</th>
 
                                 <th class="text-center" style="width: 20%;">Activity <i class="fa fa-info-circle tooltips" title="1st row - Lead Number , 2nd row - Daily Login" aria-hidden="true" style="font-size: 12px; cursor: pointer;"></i></th>

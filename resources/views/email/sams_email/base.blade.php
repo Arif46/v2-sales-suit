@@ -61,8 +61,7 @@
 		                    <dl style="margin-bottom: 0;">
 		                    	<dd>
 		                    		<p style="font-size: 12.5px !important;color: #9e812c;margin-bottom: 0px;">
-		                    			The Workstation, 15 Paternoster Row, Sheffield S1 2BX<br/>
-		                    			United Kingtom
+		                    			{!! samsCrmCompanyAddress() !!}
 		                    		</p>
 		                    	</dd>
 

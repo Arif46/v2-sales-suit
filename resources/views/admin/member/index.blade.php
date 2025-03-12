@@ -437,36 +437,63 @@
                 </form>
             </div>
         </div>
-
+        
         <div class="row">
+            <div class="col-md-8">
+                @if(Request::url() === url('admin/crm_incomplete'))
+                    <span class="text-white mb-2 mt-2 bg-danger p-1" style="border-radius: 5px;position: absolute;">Company information setup not completed</span>
+                @endif
+            </div>
+            <div class="col-md-4 text-right my-1">
 
-            <div class="col-md-12 text-right my-1">
                 @php
                 $currentURL = \Request::fullUrl();
                 $parameters = [];
                 $parameters = (explode("?",$currentURL));
-
-                if(isset($parameters[1]) != null){
-                $param = $parameters[1];
+                
+                if(parse_url($currentURL)['path'] == '/admin/crm_paid'){
+                    $param = 'paid';
+                }elseif(parse_url($currentURL)['path'] == '/admin/crm_trial'){
+                    $param = 'trial';
+                }elseif(parse_url($currentURL)['path'] == '/admin/crm_incomplete'){
+                    $param = 'incomplete';
+                }elseif(parse_url($currentURL)['path'] == '/admin/crm_expired'){
+                    $param = 'expired';
+                }elseif(parse_url($currentURL)['path'] == '/admin/crm_all'){
+                    $param = 'all';
                 }else{
-                $param ='';
+                    $param = '';
                 }
                 @endphp
-                <form action="{{ route('admin.members.excel-download', $param) }}" method="POST">
-                    <a class="p-2 badge badge-primary font-weight-bold text-uppercase" href="{{ route('admin.members.excel-download', $param) }}" style="background: none;"> <span class="btn btn-sm btn_excel"><i class="fa fa-cloud-download excel_icon" aria-hidden="true"></i><span style="text-transform: capitalize !important;"> Export</span></span></a>
-                </form>
+                
+                <a class="p-2 badge badge-primary font-weight-bold text-uppercase" href="{{ route('admin.members.excel-download', [
+                    'qstr'=>$param,
+                    'expired_date'=>request()->expired_date,
+                    'expired_date_to'=>request()->expired_date_to,
+                    'preference'=>request()->preference,
+                    'package'=>request()->package,
+                    'email_verified'=>request()->email_verified,
+                    'franchise'=>request()->franchise,
+                    'country'=>request()->country,
+                    'invoice'=>request()->invoice,
+                    'client_name'=>request()->client_name,
+                    'email'=>request()->email,
+                    'expired_date_status'=>request()->expired_date_status
+                ]) }}" style="background: none;"> <span class="btn btn-sm btn_excel"><i class="fa fa-cloud-download excel_icon" aria-hidden="true"></i><span style="text-transform: capitalize !important;"> Export</span></span></a>
+                
             </div>
+            
             <div class="col-md-12">
                 <div class="list_tbl_back">
                     <table class="table table-bordered list_table">
                         <thead>
                             <tr style="width: 100%;">
-                                <th class="text-center" style="width: 3%;">SL</th>
+                                <th class="text-center" style="width: 3%;">SN</th>
                                 <th class="text-center" style="width: 5%;">Status</th>
                                 <th style="width: 20%;">Client Information</th>
                                 <th class="text-center" style="width: 12%;">Office Information</th>
 
-                                {{-- @if(active(url('admin/crm_paid')) || active(url('admin/crm_trail')) || active(url('admin/crm_all'))) --}}
+                                {{-- @if(active(url('admin/crm_paid')) || active(url('admin/crm_trial')) || active(url('admin/crm_all'))) --}}
                                 {{-- <th class="text-center" style="width: 38%;">Activity <i class="fa fa-info-circle tooltips" title="First row represents - Lead Number , 2nd row represents - Daily Login" aria-hidden="true" style="font-size: 12px; cursor: pointer;"></i></th> --}}
                                 {{-- @endif --}}
 
@@ -621,19 +648,30 @@
                                     @endif
                                     
                                     {{-- @if($row->company_paid_invoice_last->payment_status)
-                                &bull;
-                                <span class="label_badge_radius" style="@if($row->company_paid_invoice_last->payment_status == "Paid") background: #e7f3ea !important; color: #0ba52e; @elseif($row->company_paid_invoice_last->payment_status == "Due") background: #f3dadc !important; color: #de1528; @endif">{{ cn($row,'company_paid_invoice_last.payment_status', '')}}</span>
-                                    @endif --}}
-                                </td>
+                                    &bull;
+                                    <span class="label_badge_radius" style="@if($row->company_paid_invoice_last->payment_status == "Paid") background: #e7f3ea !important; color: #0ba52e; @elseif($row->company_paid_invoice_last->payment_status == "Due") background: #f3dadc !important; color: #de1528; @endif">{{ cn($row,'company_paid_invoice_last.payment_status', '')}}</span>
+                                        @endif --}}
+                                    </td>
                                 <td class="text-center">
                                     <span class="office_info_counter_badge tooltips" title="Office" style="@if(count($row->offices) > 0) background: #c8e6f3; @else background: #fdd8d8; @endif">
                                         <i class="fa fa-building-o" style="padding: 4px 5px;"></i>
                                         <span style="color: black;">{{ count($row->offices) }}</span>
                                     </span>
-                                    <span class="office_info_counter_badge tooltips" title="User" style="@if(count($row->agents) > 0) background: #cbd5cb; @else background: #fdd8d8; @endif">
+
+                                    <span class="office_info_counter_badge tooltips" title="Total User" style="@if(count($row->agents) > 0) background: #cbd5cb; @else background: #fdd8d8; @endif">
                                         <i class="fa fa-user" style="padding: 4px 5px;"></i>
-                                        <span style="color: black;">{{ count($row->agents) }}</span>
+                                        <span style="color: black;">{{ cn($row,'company_package_current.num_of_user',0) }}</span>
                                     </span>
+                                    
+                                    <span class="office_info_counter_badge tooltips" title="Active User" style="@if(count($row->agents) > 0) background: #cbd5cb; @else background: #fdd8d8; @endif">
+                                        <i class="fa fa-user" style="padding: 4px 5px;"></i>
+                                        <span style="color: black;">
+                                            @if(sizeof($row->active_user) > 0) {{ sizeof($row->active_user) }}
+                                            @else 0
+                                            @endif
+                                        </span>
+                                    </span>
+
                                     <span class="office_info_counter_badge tooltips" title="Destination" style="@if(count($row->market_countries) > 0) background: #ccdbaf; @else background: #fdd8d8; @endif">
                                         <i class="fa fa-flag" style="padding: 4px 5px;"></i>
                                         <span style="color: black;">{{ count($row->market_countries) }}</span>
@@ -778,25 +816,32 @@
                                 <td class="divTableCell text-center">
                                     {{--<label class="label custom-label" style="font-size: 12px;color: rgb(61, 84, 71);background: rgb(219, 228, 234); font-weight: bold;">
                                    
-                                    @if($row->apply_preference_status==2)
-                                        Apply
-                                    @elseif($row->apply_preference_status==1 || $row->apply_preference_status==3)
-                                        CRM
-                                    @else
-                                        N/A
-                                    @endif
-                                </label>--}}
+                                        @if($row->apply_preference_status==2)
+                                            Apply
+                                        @elseif($row->apply_preference_status==1 || $row->apply_preference_status==3)
+                                            CRM
+                                        @else
+                                            N/A
+                                        @endif
+                                    </label>--}}
 
                                     @if($row->company_package->name != NULL)
                                         <label class="label custom-label mb-1 d-block" style="font-size: 12px;color: rgb(61, 84, 71);background: rgb(219, 228, 234); font-weight: bold;">
                                             <span style="font-size: 12px; color: #868e96;">{{$row->company_package->name}}</span>
                                         </label>
+                                        @if(count($row->company_paid_invoices) > 0)
+                                        <hr style="margin: .1em 0 !important;">
+                                        <span class="badge badge-secondary badge-sm tooltips" title="Total Invoice" style="font-size: 12px;background: #dedbf1 !important;color: #535353;display: block;width: 19%;margin-left: 39.5%;margin-bottom: 5px;">
+                                            {{count($row->company_paid_invoices) ?? 0}}
+                                        </span>
+                                        @endif
+
                                     @else
                                         <span class="badge badge-secondary badge-sm" style="font-size: 12px;background: #dedbf1 !important;color: #535353;display: block;width: 19%;margin-left: 39.5%;margin-bottom: 5px;">-</span>
                                     @endif
                                     <br>
 
-                                    @if(!active(url('admin/crm_trail')))
+                                    @if(!active(url('admin/crm_trial')))
 
                                         @if(count($row->company_paid_invoices))
                                             <div>

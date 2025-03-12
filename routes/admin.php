@@ -188,7 +188,7 @@ Route::get('/admins/manage-tickets/ticket-details-new/{id}','Admin\ManageTicketC
 
 //------------------ New Comment :: SAMS CRM-----------------------------------
 
- Route::get('crm_trail', 'Admin\MemberController@crm_trial');
+ Route::get('crm_trial', 'Admin\MemberController@crm_trial');
  Route::get('crm_paid', 'Admin\MemberController@crm_paid');
  Route::get('crm_incomplete', 'Admin\MemberController@crm_incomplete');
  Route::get('crm_expired', 'Admin\MemberController@crm_expired');
@@ -1047,9 +1047,9 @@ Route::get(
 Route::get(
 	'training-request', 'HomeController@training_request'
 );
-Route::get(
-	'support', 'HomeController@support'
-);
+// Route::get(
+// 	'support', 'HomeController@support'
+// );
 
 Route::group([
 	'middleware'=>['admin'],

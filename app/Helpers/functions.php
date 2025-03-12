@@ -2344,3 +2344,12 @@ function dDateTime($date=NULL, $format='d M Y h:i:sa', $default='N/A'){
 }
 
 
+function samsCrmCompanyAddress(){ 
+
+	$key = 'sams_crm_company_address';
+    $companyAddress = \DB::table('configurations')->where('key', $key)->value('value');
+    
+    return $companyAddress ?: null;
+}
+
+
