@@ -434,11 +434,11 @@
                                             ->first();
                                             $paid_amount = 0;
                                             if ($latestInvoice) {
-                                                $startDate = $latestInvoice->created_at; // Use the created_at or another date column
+                                                $startDate = $latestInvoice->start_date; // Use the created_at or another date column
 
                                                 // Get the sum of 'total' from the selected start date
                                                 $paid_amount = model('SamsInvoice')::where('company_id', $item->id)
-                                                    ->where('created_at', '>=', $startDate)
+                                                    ->where('start_date', '>=', $startDate)
                                                     ->sum('grand_total');
                                             }
                                         @endphp
