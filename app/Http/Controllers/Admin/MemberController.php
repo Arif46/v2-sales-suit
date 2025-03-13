@@ -22,6 +22,7 @@ use App\Models\Enrollment;
 use App\Models\CrudOperation;
 use App\Models\AgentUniversity;
 use App\Models\Lead;
+use Log;
 
 use Session;
 use Carbon\Carbon;
@@ -466,6 +467,7 @@ class MemberController extends Controller{
                 })->whereNull('deleted_at')
                     ->where('company_type',0)
                     ->orderBy('id','DESC');
+                    
             
             $franchise = model('FranchiseCompany')::where(
                     'status',1
@@ -602,6 +604,8 @@ class MemberController extends Controller{
         
         
         $list=$member_list->paginate(50);
+
+        // return $list;
 
         $tmp_data = [];
         $login_data = [];
@@ -2408,6 +2412,7 @@ class MemberController extends Controller{
 			'profile_id'=> $id,
             'company_details' => $company_details
 		];
+        // return $data;
         return view('admin.member.profile', $data);
     }
 
@@ -3035,9 +3040,8 @@ class MemberController extends Controller{
         $user_type = Auth::guard('admin')->user()->type;
 
         if($user_type==1 || $user_type==5){
-        $member_list =model('Company')::where('source','crm')->whereNull('deleted_at')->where('company_type',0)->orderBy('created_at','DESC');
-         
-
+            $member_list =model('Company')::whereIn('apply_preference_status',[1,3])->whereNull('deleted_at')->where('company_type',0)->orderBy('created_at','DESC');
+             
         }elseif($user_type==2){
 
         $member_list =model('Company')::whereNull('deleted_at')->where('company_type',0)->where('country_id', Auth::guard('admin')->user()->assigned_country)->orderBy('created_at','DESC'); 
@@ -3166,32 +3170,61 @@ class MemberController extends Controller{
                 }
             } 
 
+            // return $value->company_package_current;
+
+            $director_contacts = '';
+
+            if ($value->primary_user?->id) {
+                $director_contacts = model('AgentInformation')::where(
+                    'agent_id', $value->primary_user->id
+                )->first()->contact;
+            }
+
             $data[]=[
+                'contact_name' => $value->primary_user?->name,
+                'contact_email' => $value->primary_user?->email,
+                'contact_phone' => $director_contacts,
                 'status'=>$value->priority,
-                'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
-                'office_info' =>'Office :'.count($value->offices)."\r\n".'Total Users :'.count($value->agents)."\r\n".'Destination :'.count($value->market_countries), 
+                // 'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
+                'company_name' =>$value->name,
+                'country' => $value->company_country?->name,
+                'capital' => $value->company_country?->capital,
+                'city' =>$value->city,
+                'start_date' =>$value->created_at->format('d M Y'),
+                // 'office_info' =>'Office :'.count($value->offices)."\r\n".'Total Users :'.count($value->agents)."\r\n".'Destination :'.count($value->market_countries), 
+                'tot_office' =>count($value->offices), 
+                'tot_user' =>count($value->agents), 
+                'tot_active_user' =>count($value->active_user), 
+                'tot_destination' =>count($value->market_countries), 
                 'package'=>$trail, 
                 'apply_pref_status'=>'C'.' '.$apply_pref_status,  
                 'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
                 'sams_apply' => $value->franchise->name,  
+                'paid_amount' => $value->company_package_current?->price
            ];
            
         }
 
         $members = collect($data);
 
-        // dd($members);
-
         return (new FastExcel($members))->download('member.xlsx', function ($row) {
                                                                          
             return [
-                'Status' => $row['status'],
-                'Client Information' => $row['company_info'],
-                'Office Information' => $row['office_info'], 
-                'Package' => $row['package'], 
-                'Pref.' => $row['apply_pref_status'], 
-                'Exp Date' => $row['expired_date'], 
-                'SAMS Apply' => $row['sams_apply'],  
+                'Company Name'      => $row['company_name'],
+                'Contact Name'      => $row['contact_name'],
+                'Email Address'     => $row['contact_email'],
+                'Phone Number'      => $row['contact_phone'], 
+                'Country'           => $row['country'], 
+                'City'              => $row['city'], 
+                'Start Date'        => $row['start_date'], 
+                'Status'            => $row['status'],  
+                'Pacakage'          => $row['package'],  
+                'Office'            => $row['tot_office'],  
+                'Total User'        => $row['tot_user'],  
+                'Active User'       => $row['tot_active_user'],  
+                'Paid Amount'       => $row['paid_amount'],  
+                'Destination'       => $row['tot_destination'],  
+                'Exp Date'          => $row['expired_date'],  
             ];
         });
     }
@@ -3752,6 +3785,7 @@ class MemberController extends Controller{
             ->whereDate('created_at','>=', \Carbon\Carbon::now()->subMonths(6))->sum('total');
 
         }
+
 
         $data = [
             'tmp_arr' => $tmp_arr,
