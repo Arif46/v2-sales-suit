@@ -351,7 +351,7 @@
                         <div class="invoice_header">
                             <img src="{{ asset('assets/custom/img/sams_crm_logo_2.png') }}" class="img-responsive">
                             <h3>SAMS Global Solutions Ltd</h3>
-                            <span>269 Glossop Road, Sheffield S10 2HB, United Kingdom</span>
+                            <span>{!! samsCrmCompanyAddress() !!}</span>
                             <span>
                                 Telephone: +44 114 272 5444, Email: sales@samscrm.co.uk
                             </span>

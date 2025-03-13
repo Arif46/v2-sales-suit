@@ -386,9 +386,7 @@
     <div class="row fourth_part mt-3">
         <div class="col-lg-6">
             <span>SAMS Global Solutions Ltd.</span><br>
-            <span>269 Glossop Road</span><br>
-            <span>Sheffield S10 2HB</span><br>
-            <span>United Kingdom</span>
+            <span>{!! samsCrmCompanyAddress() !!}</span><br> 
         </div>
         <div class="col-lg-6 text-right">
             <span>{{$invoice->company->name}}</span><br>

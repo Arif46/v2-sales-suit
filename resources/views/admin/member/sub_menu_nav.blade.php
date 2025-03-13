@@ -98,9 +98,9 @@
 
 
 <div class="navbar">
-    <ul class="{{ active(url('admin/crm_trail'), 'active_nav_bar') }}">
+    <ul class="{{ active(url('admin/crm_trial'), 'active_nav_bar') }}">
         <li>
-            <a href="{{ url('admin/crm_trail') }}">
+            <a href="{{ url('admin/crm_trial') }}">
                 <i class="fa fa-user mr-2"></i>
                 Trial Accounts
             </a>

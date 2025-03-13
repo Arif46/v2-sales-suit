@@ -183,7 +183,7 @@
               <tr>
                 <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
                   
-      <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:400;line-height:1.4;text-align:center;color:#868e96;">SAMS CRM is a SaaS platform by SAMS Global Solutions Ltd. SAMS CRM encompasses the whole student recruitment process under one single software to achieve greater efficiency. <br><br> SAMS Global Solutions Ltd <br> The Workstation, 15 Paternoster Row, Sheffield S1 2BX, United Kingdom. <br> Telephone: +44 114 272 5444, Email: contact@samsglobal.co.uk <br> <a href="{{ url('contact-us') }}" class="anchors" target="_blank" style="color: #2199e8; text-decoration: none;"> Contact </a> | <a href="{{ url('privacy-policy') }}" class="anchors" target="_blank" style="color: #2199e8; text-decoration: none;"> Privacy policy </a></div>
+      <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:400;line-height:1.4;text-align:center;color:#868e96;">SAMS CRM is a SaaS platform by SAMS Global Solutions Ltd. SAMS CRM encompasses the whole student recruitment process under one single software to achieve greater efficiency. <br><br> SAMS Global Solutions Ltd <br> {!! samsCrmCompanyAddress() !!} <br> Telephone: +44 114 272 5444, Email: contact@samsglobal.co.uk <br> <a href="{{ url('contact-us') }}" class="anchors" target="_blank" style="color: #2199e8; text-decoration: none;"> Contact </a> | <a href="{{ url('privacy-policy') }}" class="anchors" target="_blank" style="color: #2199e8; text-decoration: none;"> Privacy policy </a></div>
     
                 </td>
               </tr>

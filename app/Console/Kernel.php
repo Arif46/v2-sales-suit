@@ -38,7 +38,7 @@ class Kernel extends ConsoleKernel
         //$schedule->command('support-token:close')->daily();
         //$schedule->command('billing:expiry-notification')->daily();
         $schedule->command('monthly-leads:cron')->daily();
-        $schedule->command('lead-create-login-records:cron')->dailyAt('10:00 PM');
+        $schedule->command('lead-create-login-records:cron')->dailyAt('22:00');
         $schedule->command('user-monthly-records:cron')->monthly();
         // $schedule->command('agent-leads:cron')->daily();
         // $schedule->command('lead-source-stats:cron')->daily();

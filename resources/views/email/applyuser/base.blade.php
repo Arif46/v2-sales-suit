@@ -210,8 +210,7 @@
                                     </span>
                                     <br>
                                     <span style="color: #9e812c;">
-                                      269 Glossop Road, Sheffield S10 2HB
-                                      United Kingdom. 
+                                      {!! samsCrmCompanyAddress() !!}
                                     </span>                              
 
                                   {{-- <hr style="border-style: dashed; color: #e9ecef;"> --}}

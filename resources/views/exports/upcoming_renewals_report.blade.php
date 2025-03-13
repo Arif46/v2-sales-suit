@@ -345,18 +345,19 @@
             <div class="container-fluid px-0">
                 @foreach($listData as $key => $row)
                 <div class="list_tbl_back mb-3">
-                    <div class="d-flex mb-2">
+                    {{-- <div class="d-flex mb-2">
                         <tr>
                             <td><span class="badge badge-pill badge-success mr-2">{{$row['month']}}</span></td>
                             <td><span class="badge badge-pill badge-info badge-sm mr-2">Expiring Clients: {{count($row['list'])}}</span></td>
                             <td><span class="badge badge-pill badge-info badge-sm mr-2">Total Expected Renewal Income: £<span id="total_amount{{$key}}">{{$row['total']}}</span></span></td>
                         </tr>
-                    </div>
+                    </div> --}}
                     <table class="table table-bordered list_table">
                         <thead>
-                            <tr style="width: 100%;">
+                            {{-- <tr style="width: 100%;">
                                 <th class="text-center" style="width: 3%;">SL</th>
                                 <!-- <th class="text-center" style="width: 5%;">Status</th> -->
+                                <th style="width: 20%;">Month</th>
                                 <th style="width: 20%;">Client Information</th>
                                 <!-- <th class="text-center" style="width: 12%;">Office Information</th> -->
 
@@ -371,6 +372,27 @@
                                 <th class="text-center" style="width: 9%;">Expire Date</th>
                                 <!-- <th class="text-center" style="width: 9%;">Include In Total</th>
                                 <th class="text-center" style="width: 6%;">Action</th> -->
+                            </tr> --}}
+
+                            <tr>
+                                <th class="text-center">SL</th>
+                                <!-- <th class="text-center" style="width: 5%;">Status</th> -->
+                                <th >Month</th>
+                                <th>Company Name</th>
+                                <th>Contact Name</th>
+                                <th >Email Address</th>
+                                <th >Phone Number</th>
+                                <th >Country </th>
+                                <th >City</th>
+                                <th >Start Date</th>
+                                <th >Status</th>
+                                <th >Package</th>
+                                <th >Office</th>
+                                <th >Total User</th>
+                                <th >Active User</th>
+                                <th >Paid Amount</th>
+                                <th >Destination</th>
+                                <th >Exp Date</th>
                             </tr>
                         </thead>
 
@@ -382,8 +404,11 @@
                                             {{ $k+1 }}
                                         </td>
                                         <td>
+                                            <strong class="text_bold"> {{ $row['month'] }} </strong>
+                                        </td>
+                                        <td>
                                             <strong class="text_bold"> {{ $item->name }} </strong>
-                                            @if(cn($item, 'setup_status.overall_setup_status', NULL)==NULL)
+                                            {{-- @if(cn($item, 'setup_status.overall_setup_status', NULL)==NULL)
                                             <i class="fa fa-warning text-danger tooltips" title="Setup not Finished" style="margin-left: 3px;"></i>
                                             @endif
                                             @if($item->primary_user)
@@ -404,9 +429,51 @@
                                             <span class="tooltips" title="" style="color: #868e96; margin-top: 1px; display: inline-block;" data-original-title="Registration Date">
                                                 <i class="fa fa-calendar-plus-o" style="color: #908f8f;"></i>
                                                 {{$item->created_at->format('d M Y')}}
-                                            </span>
+                                            </span> --}}
                                         </td>
-                                        <td class="divTableCell text-center">
+                                      
+                                        @php
+                                            $director_contacts = '';
+
+                                            if ($item->primary_user?->id) {
+                                                $director_contacts = model('AgentInformation')::where(
+                                                    'agent_id', $item->primary_user->id
+                                                )->first()->contact;
+                                            }
+                                        @endphp
+
+                                        <td> {{ $item->primary_user?->name }} </td>
+                                        <td> {{ $item->primary_user?->email }} </td>
+                                        <td> {{ $director_contacts  }} </td>
+
+                                        <td> {{@$item->company_country->name}}   </td>
+                                        <td> {{$item->city}}    </td>
+
+
+                                        <td> {{$item->created_at->format('d M Y')}}   </td>
+
+                                        <td> {{ $item->priority }} </td>
+
+                                        <td>
+                                            @php
+                                                 if($item->is_trial ==1){
+                                                    $trail = 'Trial';
+                                                }else{
+                                                    $trail = cn($item,'package.name'); 
+                                                }
+                                            @endphp
+                                            {{ $trail }}
+                                        </td>
+                                        <td> {{ count($item->offices) }}   </td>
+                                        <td> {{ count($item->agents) }}   </td>
+                                        <td> {{ count($item->active_user) }}   </td>
+                                        <td> {{ '222222' }}   </td>
+
+                                        <td> {{ count($item->market_countries) }}   </td>
+                                        
+
+
+                                        {{-- <td class="divTableCell text-center">
                                             <label class="label custom-label" style="font-size: 12px;color: rgb(61, 84, 71);background: rgb(219, 228, 234); font-weight: bold;">
                                             
                                             @if($item->apply_preference_status==2)
@@ -418,8 +485,8 @@
                                                 @endif
                                             </label>
 
-                                        </td>
-                                        <td class="text-center">
+                                        </td> --}}
+                                        {{-- <td class="text-center">
                                             <div style="text-align: -webkit-center;display: flex; justify-content: center;">
 
                                                 @php
@@ -447,13 +514,13 @@
                                             </div>
                                             
 
-                                        </td>
+                                        </td> --}}
 
-                                        <td class="text-center">
+                                        {{-- <td class="text-center">
                                             £{{$item['company_paid_invoice_last']['net_total'] ?? 00}}
                                             <br>
                                             £{{$item['company_paid_invoice_last']['net_total'] ?? 00}}
-                                        </td>
+                                        </td> --}}
 
                                         <td class="divTableCell text-center" style="font-size: 12px;color: rgb(98, 95, 139);font-weight: 700;">
 
