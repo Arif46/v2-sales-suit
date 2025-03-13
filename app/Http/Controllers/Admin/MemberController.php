@@ -3411,9 +3411,16 @@ class MemberController extends Controller{
     public function download_upcoming_renewals(Request $req) {
         $user_type = Auth::guard('admin')->user()->type;
 
-        $member_list = model('Company')::whereNull('deleted_at')
+        // $member_list = model('Company')::whereNull('deleted_at')
+        //     ->where('company_type', 0)
+        //     ->whereIn('apply_preference_status', [2, 3, 6]);
+
+            $last_month_end_date = new \DateTime("last day of last month");
+            $member_list = model('Company')::whereNull('deleted_at')
             ->where('company_type', 0)
-            ->whereIn('apply_preference_status', [2, 3, 6]);
+            ->whereIn('apply_preference_status', [1, 3])
+            ->whereIn('package_id',[2,3,6])
+            ->whereDate('expired_date','>',$last_month_end_date);
 
         if ($user_type == 1 || $user_type == 5 || $user_type == 113 || $user_type == 99) {
 

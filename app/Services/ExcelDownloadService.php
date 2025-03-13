@@ -202,6 +202,24 @@ class ExcelDownloadService
                 $trail = cn($value,'package.name'); 
             }
 
+               // Get the latest invoice for the company
+            $latestInvoice = model('SamsInvoice')::where('company_id', $value->id)
+               ->where('invoice_type','Package')
+               ->where('payment_status','Paid')
+               ->OrderBy('id', 'DESC')
+               ->first();
+
+            $paid_amount = 0;
+
+            if ($latestInvoice) {
+                $startDate = $latestInvoice->created_at; // Use the created_at or another date column
+
+                // Get the sum of 'total' from the selected start date
+                $paid_amount = model('SamsInvoice')::where('company_id', $value->id)
+                    ->where('created_at', '>=', $startDate)
+                    ->sum('grand_total');
+             }
+
             $obj=[
                 'contact_name' => $value->primary_user?->name,
                 'contact_email' => $value->primary_user?->email,
@@ -222,27 +240,8 @@ class ExcelDownloadService
                 'apply_pref_status'=>'C'.' '.$apply_pref_status,  
                 'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
                 'sams_apply' => $value->franchise->name,  
-                'paid_amount' => $value->company_package_current?->price
+                'paid_amount' => $paid_amount
            ];
-
-        //     $obj=[
-        //         'status'=>$value->priority,
-        //         'company_info' =>$value->name,
-        //         'setup_status' =>$setup_status,
-        //         'has_training' =>$has_training,
-        //         'city' =>$value->city,
-        //         'created_at' =>$value->created_at->format('d M Y'),
-        //         'payment_status' =>$value->company_paid_invoice_last->payment_status,
-        //         'total_office' =>count($value->offices), 
-        //         'total_user' =>cn($value,'company_package_current.num_of_user',0),
-        //         'total_market_country' =>count($value->market_countries), 
-        //         'package'=>$trail, 
-        //         'apply_pref_status'=>'C'.' '.$apply_pref_status,  
-        //         'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
-        //         'sams_apply' => $value->franchise->name, 
-        //         'email'=> $agent->email,
-        //         'phone_no'=> $value->business_contact,
-        //    ];
 
            array_push($data, $obj);
             
@@ -406,11 +405,31 @@ class ExcelDownloadService
                 )->first()->contact;
             }
 
+            $trail = 'Trial';
+
             if($value->is_trial ==1){
                 $trail = 'Trial';
             }else{
                 $trail = cn($value,'package.name'); 
             }
+
+             // Get the latest invoice for the company
+             $latestInvoice = model('SamsInvoice')::where('company_id', $value->id)
+             ->where('invoice_type','Package')
+             ->where('payment_status','Paid')
+             ->OrderBy('id', 'DESC')
+             ->first();
+ 
+            $paid_amount = 0;
+
+            if ($latestInvoice) {
+                $startDate = $latestInvoice->created_at; // Use the created_at or another date column
+
+                // Get the sum of 'total' from the selected start date
+                $paid_amount = model('SamsInvoice')::where('company_id', $value->id)
+                    ->where('created_at', '>=', $startDate)
+                    ->sum('grand_total');
+             }
 
             $data[]=[
                 'contact_name' => $value->primary_user?->name,
@@ -432,21 +451,8 @@ class ExcelDownloadService
                 'apply_pref_status'=>'C'.' '.$apply_pref_status,  
                 'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
                 'sams_apply' => $value->franchise->name,  
-                'paid_amount' => $value->company_package_current?->price
-           ];
-
-        //     $data[]=[
-        //         'status'=>$value->priority,
-        //         'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
-        //         'office_info' =>'Office :'.count($value->offices)."\r\n".'Total Users :'.cn($value,'company_package_current.num_of_user',0)."\r\n".'Destination :'.count($value->market_countries), 
-        //         'package'=>'Paid', 
-        //         'apply_pref_status'=>'C'.' '.$apply_pref_status,  
-        //         'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
-        //         'sams_apply' => $value->franchise->name, 
-        //         'email'=> $agent->email,
-        //         'phone_no'=> $value->business_contact,
-        //    ];
-           
+                'paid_amount' => $paid_amount
+           ];           
            
         }
 
@@ -481,15 +487,6 @@ class ExcelDownloadService
                     'Destination'       => $row['tot_destination'],  
                     'Exp Date'          => $row['expired_date'],  
                 ];
-                                                                        
-            // return [
-            //     'Client Information' => $row['company_info'],
-            //     'Email'=>$row['email'] ?? 'N/A',
-            //     'Phone No'=>$row['phone_no'] ?? 'N/A',
-            //     'Office Information' => $row['office_info'], 
-            //     'Package' => $row['package'], 
-            //     'Exp Date' => $row['expired_date'],  
-            // ];
         });
     }
 
@@ -671,11 +668,33 @@ class ExcelDownloadService
                 )->first()->contact;
             }
 
+            $trail = 'Trial';
+
             if($value->is_trial ==1){
                 $trail = 'Trial';
             }else{
                 $trail = cn($value,'package.name'); 
             }
+
+
+            // Get the latest invoice for the company
+            $latestInvoice = model('SamsInvoice')::where('company_id', $value->id)
+            ->where('invoice_type','Package')
+            ->where('payment_status','Paid')
+            ->OrderBy('id', 'DESC')
+            ->first();
+
+            $paid_amount = 0;
+
+            if ($latestInvoice) {
+                $startDate = $latestInvoice->created_at; // Use the created_at or another date column
+
+                // Get the sum of 'total' from the selected start date
+                $paid_amount = model('SamsInvoice')::where('company_id', $value->id)
+                    ->where('created_at', '>=', $startDate)
+                    ->sum('grand_total');
+            }
+    
 
             $data[]=[
                 'contact_name' => $value->primary_user?->name,
@@ -697,20 +716,8 @@ class ExcelDownloadService
                 'apply_pref_status'=>'C'.' '.$apply_pref_status,  
                 'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
                 'sams_apply' => $value->franchise->name,  
-                'paid_amount' => $value->company_package_current?->price
+                'paid_amount' => $paid_amount
            ];
-
-        //     $data[]=[
-        //         'status'=>$value->priority,
-        //         'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
-        //         'office_info' =>'Office :'.count($value->offices)."\r\n".'Total Users :'.cn($value,'company_package_current.num_of_user',0)."\r\n".'Destination :'.count($value->market_countries), 
-        //         'package'=>'Paid', 
-        //         'apply_pref_status'=>'C'.' '.$apply_pref_status,  
-        //         'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
-        //         'sams_apply' => $value->franchise->name, 
-        //         'email'=> $agent->email,
-        //         'phone_no'=> $value->business_contact,
-        //    ];
            
         }
 
@@ -746,15 +753,6 @@ class ExcelDownloadService
                     'Destination'       => $row['tot_destination'],  
                     'Exp Date'          => $row['expired_date'],  
                 ];
-                                                                        
-            // return [
-            //     'Client Information' => $row['company_info'],
-            //     'Email'=>$row['email'] ?? 'N/A',
-            //     'Phone No'=>$row['phone_no'] ?? 'N/A',
-            //     'Office Information' => $row['office_info'], 
-            //     'Package' => $row['package'], 
-            //     'Exp Date' => $row['expired_date'],  
-            // ];
         });
     }
 
@@ -925,10 +923,30 @@ class ExcelDownloadService
                 )->first()->contact;
             }
 
+            $trail = 'Trial';
+
             if($value->is_trial ==1){
                 $trail = 'Trial';
             }else{
                 $trail = cn($value,'package.name'); 
+            }
+
+            // Get the latest invoice for the company
+            $latestInvoice = model('SamsInvoice')::where('company_id', $value->id)
+            ->where('invoice_type','Package')
+            ->where('payment_status','Paid')
+            ->OrderBy('id', 'DESC')
+            ->first();
+
+            $paid_amount = 0;
+
+            if ($latestInvoice) {
+                $startDate = $latestInvoice->created_at; // Use the created_at or another date column
+
+                // Get the sum of 'total' from the selected start date
+                $paid_amount = model('SamsInvoice')::where('company_id', $value->id)
+                    ->where('created_at', '>=', $startDate)
+                    ->sum('grand_total');
             }
 
             $data[]=[
@@ -951,21 +969,8 @@ class ExcelDownloadService
                 'apply_pref_status'=>'C'.' '.$apply_pref_status,  
                 'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
                 'sams_apply' => $value->franchise->name,  
-                'paid_amount' => $value->company_package_current?->price
+                'paid_amount' => $paid_amount
            ];
-
-        //     $data[]=[
-        //         'status'=>$value->priority,
-        //         'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
-        //         'office_info' =>'Office :'.count($value->offices)."\r\n".'Total Users :'.cn($value,'company_package_current.num_of_user',0)."\r\n".'Destination :'.count($value->market_countries), 
-        //         'package'=>'Paid', 
-        //         'apply_pref_status'=>'C'.' '.$apply_pref_status,  
-        //         'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
-        //         'sams_apply' => $value->franchise->name, 
-        //         'email'=> $agent->email,
-        //         'phone_no'=> $value->business_contact,
-        //    ];
-           
         }
 
         $members = collect($data);
@@ -981,16 +986,7 @@ class ExcelDownloadService
             ->rowsStyle($rows_style)
             ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; })
             ->download('expired-subscriber.xlsx', function ($row) {
-                                                                        
-            // return [
-            //     'Client Information' => $row['company_info'],
-            //     'Email'=>$row['email'] ?? 'N/A',
-            //     'Phone No'=>$row['phone_no'] ?? 'N/A',
-            //     'Office Information' => $row['office_info'], 
-            //     'Package' => $row['package'], 
-            //     'Exp Date' => $row['expired_date'],  
-            // ];
-
+                                                            
             return [
                 'Company Name'      => $row['company_name'],
                 'Contact Name'      => $row['contact_name'],
@@ -1173,10 +1169,30 @@ class ExcelDownloadService
                 )->first()->contact;
             }
 
+            $trail = 'Trial';
+
             if($value->is_trial ==1){
                 $trail = 'Trial';
             }else{
                 $trail = cn($value,'package.name'); 
+            }
+
+            // Get the latest invoice for the company
+            $latestInvoice = model('SamsInvoice')::where('company_id', $value->id)
+            ->where('invoice_type','Package')
+            ->where('payment_status','Paid')
+            ->OrderBy('id', 'DESC')
+            ->first();
+
+            $paid_amount = 0;
+
+            if ($latestInvoice) {
+                $startDate = $latestInvoice->created_at; // Use the created_at or another date column
+
+                // Get the sum of 'total' from the selected start date
+                $paid_amount = model('SamsInvoice')::where('company_id', $value->id)
+                    ->where('created_at', '>=', $startDate)
+                    ->sum('grand_total');
             }
 
             $data[]=[
@@ -1199,20 +1215,8 @@ class ExcelDownloadService
                 'apply_pref_status'=>'C'.' '.$apply_pref_status,  
                 'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
                 'sams_apply' => $value->franchise->name,  
-                'paid_amount' => $value->company_package_current?->price
+                'paid_amount' => $paid_amount
            ];
-
-        //     $data[]=[
-        //         'status'=>$value->priority,
-        //         'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
-        //         'office_info' =>'Office :'.count($value->offices)."\r\n".'Total Users :'.cn($value,'company_package_current.num_of_user',0)."\r\n".'Destination :'.count($value->market_countries), 
-        //         'package'=>'Paid', 
-        //         'apply_pref_status'=>'C'.' '.$apply_pref_status,  
-        //         'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
-        //         'sams_apply' => $value->franchise->name, 
-        //         'email'=> $agent->email,
-        //         'phone_no'=> $value->business_contact,
-        //    ];
            
         }
 
