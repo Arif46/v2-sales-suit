@@ -3052,11 +3052,8 @@ class MemberController extends Controller{
             );  
         } 
 
-
         $mail_sent_count =$mail_sent_count->groupBy('office_id')->paginate(20); 
 
-       // dd($mail_sent_count); 
-       
         return view('admin.mail_sent_report.index', compact('office','mail_sent_count'));
     }
 
