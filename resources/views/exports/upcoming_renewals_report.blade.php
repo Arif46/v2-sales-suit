@@ -425,7 +425,7 @@
                                         <td> {{ count($item->offices) }}   </td>
                                         <td> {{ count($item->agents) }}   </td>
                                         <td> {{ count($item->active_user) }}   </td>
-                                       {{-- @php
+                                       @php
                                            // Get the latest invoice for the company
                                             $latestInvoice = model('SamsInvoice')::where('company_id', $item->id ?? NULL)
                                             ->where('invoice_type','Package')
@@ -443,10 +443,10 @@
                                             }
                                         @endphp
                                         <td> {{ $paid_amount }}</td>
-                                        <td> {{ count($item->market_countries) }}</td>
+                                        {{-- <td> {{ count($item->market_countries ?? []) }}</td>--}}
                                         <td>
                                             {{date('d M Y', strtotime($item->expired_date))}}
-                                        </td> --}}
+                                        </td>
                                     </tr>
                                 @endforeach
                             @elseif(count($row['list']) == 0)
