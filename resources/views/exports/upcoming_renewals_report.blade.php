@@ -427,7 +427,7 @@
                                         <td> {{ count($item->active_user) }}   </td>
                                         @php
                                            // Get the latest invoice for the company
-                                            $latestInvoice = model('SamsInvoice')::where('company_id', $item->id)
+                                            $latestInvoice = model('SamsInvoice')::where('company_id', $item->id ?? NULL)
                                             ->where('invoice_type','Package')
                                             ->where('payment_status','Paid')
                                             ->OrderBy('id', 'DESC')
@@ -437,7 +437,7 @@
                                                 $startDate = $latestInvoice->start_date; // Use the created_at or another date column
 
                                                 // Get the sum of 'total' from the selected start date
-                                                $paid_amount = model('SamsInvoice')::where('company_id', $item->id)
+                                                $paid_amount = model('SamsInvoice')::where('company_id', $item->id ?? NULL)
                                                     ->where('start_date', '>=', $startDate)
                                                     ->sum('grand_total');
                                             }
