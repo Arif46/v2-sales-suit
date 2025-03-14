@@ -427,23 +427,23 @@
                                         <td> {{ count($item->active_user) }}   </td>
                                        @php
                                            // Get the latest invoice for the company
-                                            $latestInvoice = model('SamsInvoice')::where('company_id', $item->id ?? NULL)
+                                            $latestInvoice = model('SamsInvoice')::where('company_id', 1)
                                             ->where('invoice_type','Package')
                                             ->where('payment_status','Paid')
                                             ->OrderBy('id', 'DESC')
                                             ->first();
                                             $paid_amount = 0;
-                                            if ($latestInvoice) {
-                                                $startDate = $latestInvoice->start_date; // Use the created_at or another date column
+                                            // if ($latestInvoice) {
+                                            //     $startDate = $latestInvoice->start_date; // Use the created_at or another date column
 
-                                                // Get the sum of 'total' from the selected start date
-                                                $paid_amount = model('SamsInvoice')::where('company_id', $item->id ?? NULL)
-                                                    ->where('start_date', '>=', $startDate)
-                                                    ->sum('grand_total');
-                                            }
+                                            //     // Get the sum of 'total' from the selected start date
+                                            //     $paid_amount = model('SamsInvoice')::where('company_id', 1)
+                                            //         ->where('start_date', '>=', $startDate)
+                                            //         ->sum('grand_total');
+                                            // }
                                         @endphp
                                         <td> {{ $paid_amount }}</td>
-                                        {{-- <td> {{ count($item->market_countries ?? []) }}</td>--}}
+                                        <td> {{ count($item->market_countries ?? []) }}</td>
                                         <td>
                                             {{date('d M Y', strtotime($item->expired_date))}}
                                         </td>
