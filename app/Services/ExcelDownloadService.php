@@ -188,23 +188,59 @@ class ExcelDownloadService
 
             $agent= model('Agent')::where('company_id', $value->id)->where('primary', 1)->first();
 
+            $director_contacts = '';
+
+            if ($value->primary_user?->id) {
+                $director_contacts = model('AgentInformation')::where(
+                    'agent_id', $value->primary_user->id
+                )->first()->contact;
+            }
+
+            if($value->is_trial ==1){
+                $trail = 'Trial';
+            }else{
+                $trail = cn($value,'package.name'); 
+            }
+
+               // Get the latest invoice for the company
+            $latestInvoice = model('SamsInvoice')::where('company_id', $value->id)
+               ->where('invoice_type','Package')
+               ->where('payment_status','Paid')
+               ->OrderBy('id', 'DESC')
+               ->first();
+
+            $paid_amount = 0;
+
+            if ($latestInvoice) {
+                $startDate = $latestInvoice->start_date; // Use the start_date or another date column
+
+                // Get the sum of 'total' from the selected start date
+                $paid_amount = model('SamsInvoice')::where('company_id', $value->id)
+                    ->where('start_date', '>=', $startDate)
+                    ->sum('grand_total');
+             }
+
             $obj=[
+                'contact_name' => $value->primary_user?->name,
+                'contact_email' => $value->primary_user?->email,
+                'contact_phone' => $director_contacts,
                 'status'=>$value->priority,
-                'company_info' =>$value->name,
-                'setup_status' =>$setup_status,
-                'has_training' =>$has_training,
+                // 'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
+                'company_name' =>$value->name,
+                'country' => $country_name,
+                'capital' => $value->company_country?->capital,
                 'city' =>$value->city,
-                'created_at' =>$value->created_at->format('d M Y'),
-                'payment_status' =>$value->company_paid_invoice_last->payment_status,
-                'total_office' =>count($value->offices), 
-                'total_user' =>cn($value,'company_package_current.num_of_user',0),
-                'total_market_country' =>count($value->market_countries), 
+                'start_date' =>$value->created_at->format('d M Y'),
+                // 'office_info' =>'Office :'.count($value->offices)."\r\n".'Total Users :'.count($value->agents)."\r\n".'Destination :'.count($value->market_countries), 
+                'tot_office' =>count($value->offices), 
+                'tot_user' =>count($value->agents), 
+                'tot_active_user' =>count($value->active_user), 
+                'tot_destination' =>count($value->market_countries), 
                 'package'=>$trail, 
                 'apply_pref_status'=>'C'.' '.$apply_pref_status,  
                 'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
-                'sams_apply' => $value->franchise->name, 
-                'email'=> $agent->email,
-                'phone_no'=> $value->business_contact,
+                'sams_apply' => $value->franchise->name,  
+                'paid_amount' => $paid_amount
            ];
 
            array_push($data, $obj);
@@ -361,17 +397,62 @@ class ExcelDownloadService
 
             $agent= model('Agent')::where('company_id', $value->id)->where('primary', 1)->first();
 
+            $director_contacts = '';
+
+            if ($value->primary_user?->id) {
+                $director_contacts = model('AgentInformation')::where(
+                    'agent_id', $value->primary_user->id
+                )->first()->contact;
+            }
+
+            $trail = 'Trial';
+
+            if($value->is_trial ==1){
+                $trail = 'Trial';
+            }else{
+                $trail = cn($value,'package.name'); 
+            }
+
+             // Get the latest invoice for the company
+             $latestInvoice = model('SamsInvoice')::where('company_id', $value->id)
+             ->where('invoice_type','Package')
+             ->where('payment_status','Paid')
+             ->OrderBy('id', 'DESC')
+             ->first();
+ 
+            $paid_amount = 0;
+
+            if ($latestInvoice) {
+                $startDate = $latestInvoice->start_date; // Use the start_date or another date column
+
+                // Get the sum of 'total' from the selected start date
+                $paid_amount = model('SamsInvoice')::where('company_id', $value->id)
+                    ->where('start_date', '>=', $startDate)
+                    ->sum('grand_total');
+             }
+
             $data[]=[
+                'contact_name' => $value->primary_user?->name,
+                'contact_email' => $value->primary_user?->email,
+                'contact_phone' => $director_contacts,
                 'status'=>$value->priority,
-                'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
-                'office_info' =>'Office :'.count($value->offices)."\r\n".'Total Users :'.cn($value,'company_package_current.num_of_user',0)."\r\n".'Destination :'.count($value->market_countries), 
-                'package'=>'Paid', 
+                // 'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
+                'company_name' =>$value->name,
+                'country' => $country_name,
+                'capital' => $value->company_country?->capital,
+                'city' =>$value->city,
+                'start_date' =>$value->created_at->format('d M Y'),
+                // 'office_info' =>'Office :'.count($value->offices)."\r\n".'Total Users :'.count($value->agents)."\r\n".'Destination :'.count($value->market_countries), 
+                'tot_office' =>count($value->offices), 
+                'tot_user' =>count($value->agents), 
+                'tot_active_user' =>count($value->active_user), 
+                'tot_destination' =>count($value->market_countries), 
+                'package'=>$trail, 
                 'apply_pref_status'=>'C'.' '.$apply_pref_status,  
                 'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
-                'sams_apply' => $value->franchise->name, 
-                'email'=> $agent->email,
-                'phone_no'=> $value->business_contact,
-           ];
+                'sams_apply' => $value->franchise->name,  
+                'paid_amount' => $paid_amount
+           ];           
            
         }
 
@@ -388,15 +469,24 @@ class ExcelDownloadService
             ->rowsStyle($rows_style)
             ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; })
             ->download('paid-subscriber.xlsx', function ($row) {
-                                                                        
-            return [
-                'Client Information' => $row['company_info'],
-                'Email'=>$row['email'] ?? 'N/A',
-                'Phone No'=>$row['phone_no'] ?? 'N/A',
-                'Office Information' => $row['office_info'], 
-                'Package' => $row['package'], 
-                'Exp Date' => $row['expired_date'],  
-            ];
+
+                return [
+                    'Company Name'      => $row['company_name'],
+                    'Contact Name'      => $row['contact_name'],
+                    'Email Address'     => $row['contact_email'],
+                    'Phone Number'      => $row['contact_phone'], 
+                    'Country'           => $row['country'], 
+                    'City'              => $row['city'], 
+                    'Start Date'        => $row['start_date'], 
+                    'Status'            => $row['status'],  
+                    'Pacakage'          => $row['package'],  
+                    'Office'            => $row['tot_office'],  
+                    'Total User'        => $row['tot_user'],  
+                    'Active User'       => $row['tot_active_user'],  
+                    'Paid Amount'       => $row['paid_amount'],  
+                    'Destination'       => $row['tot_destination'],  
+                    'Exp Date'          => $row['expired_date'],  
+                ];
         });
     }
 
@@ -570,16 +660,63 @@ class ExcelDownloadService
 
             $agent= model('Agent')::where('company_id', $value->id)->where('primary', 1)->first();
 
+            $director_contacts = '';
+
+            if ($value->primary_user?->id) {
+                $director_contacts = model('AgentInformation')::where(
+                    'agent_id', $value->primary_user->id
+                )->first()->contact;
+            }
+
+            $trail = 'Trial';
+
+            if($value->is_trial ==1){
+                $trail = 'Trial';
+            }else{
+                $trail = cn($value,'package.name'); 
+            }
+
+
+            // Get the latest invoice for the company
+            $latestInvoice = model('SamsInvoice')::where('company_id', $value->id)
+            ->where('invoice_type','Package')
+            ->where('payment_status','Paid')
+            ->OrderBy('id', 'DESC')
+            ->first();
+
+            $paid_amount = 0;
+
+            if ($latestInvoice) {
+                $startDate = $latestInvoice->start_date; // Use the start_date or another date column
+
+                // Get the sum of 'total' from the selected start date
+                $paid_amount = model('SamsInvoice')::where('company_id', $value->id)
+                    ->where('start_date', '>=', $startDate)
+                    ->sum('grand_total');
+            }
+    
+
             $data[]=[
+                'contact_name' => $value->primary_user?->name,
+                'contact_email' => $value->primary_user?->email,
+                'contact_phone' => $director_contacts,
                 'status'=>$value->priority,
-                'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
-                'office_info' =>'Office :'.count($value->offices)."\r\n".'Total Users :'.cn($value,'company_package_current.num_of_user',0)."\r\n".'Destination :'.count($value->market_countries), 
-                'package'=>'Paid', 
+                // 'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
+                'company_name' =>$value->name,
+                'country' => $country_name,
+                'capital' => $value->company_country?->capital,
+                'city' =>$value->city,
+                'start_date' =>$value->created_at->format('d M Y'),
+                // 'office_info' =>'Office :'.count($value->offices)."\r\n".'Total Users :'.count($value->agents)."\r\n".'Destination :'.count($value->market_countries), 
+                'tot_office' =>count($value->offices), 
+                'tot_user' =>count($value->agents), 
+                'tot_active_user' =>count($value->active_user), 
+                'tot_destination' =>count($value->market_countries), 
+                'package'=>$trail, 
                 'apply_pref_status'=>'C'.' '.$apply_pref_status,  
                 'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
-                'sams_apply' => $value->franchise->name, 
-                'email'=> $agent->email,
-                'phone_no'=> $value->business_contact,
+                'sams_apply' => $value->franchise->name,  
+                'paid_amount' => $paid_amount
            ];
            
         }
@@ -597,15 +734,25 @@ class ExcelDownloadService
             ->rowsStyle($rows_style)
             ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; })
             ->download('incomplete-subscriber.xlsx', function ($row) {
-                                                                        
-            return [
-                'Client Information' => $row['company_info'],
-                'Email'=>$row['email'] ?? 'N/A',
-                'Phone No'=>$row['phone_no'] ?? 'N/A',
-                'Office Information' => $row['office_info'], 
-                'Package' => $row['package'], 
-                'Exp Date' => $row['expired_date'],  
-            ];
+
+
+                return [
+                    'Company Name'      => $row['company_name'],
+                    'Contact Name'      => $row['contact_name'],
+                    'Email Address'     => $row['contact_email'],
+                    'Phone Number'      => $row['contact_phone'], 
+                    'Country'           => $row['country'], 
+                    'City'              => $row['city'], 
+                    'Start Date'        => $row['start_date'], 
+                    'Status'            => $row['status'],  
+                    'Pacakage'          => $row['package'],  
+                    'Office'            => $row['tot_office'],  
+                    'Total User'        => $row['tot_user'],  
+                    'Active User'       => $row['tot_active_user'],  
+                    'Paid Amount'       => $row['paid_amount'],  
+                    'Destination'       => $row['tot_destination'],  
+                    'Exp Date'          => $row['expired_date'],  
+                ];
         });
     }
 
@@ -767,18 +914,63 @@ class ExcelDownloadService
 
             $agent= model('Agent')::where('company_id', $value->id)->where('primary', 1)->first();
 
+
+            $director_contacts = '';
+
+            if ($value->primary_user?->id) {
+                $director_contacts = model('AgentInformation')::where(
+                    'agent_id', $value->primary_user->id
+                )->first()->contact;
+            }
+
+            $trail = 'Trial';
+
+            if($value->is_trial ==1){
+                $trail = 'Trial';
+            }else{
+                $trail = cn($value,'package.name'); 
+            }
+
+            // Get the latest invoice for the company
+            $latestInvoice = model('SamsInvoice')::where('company_id', $value->id)
+            ->where('invoice_type','Package')
+            ->where('payment_status','Paid')
+            ->OrderBy('id', 'DESC')
+            ->first();
+
+            $paid_amount = 0;
+
+            if ($latestInvoice) {
+                $startDate = $latestInvoice->start_date; // Use the created_at or another date column
+
+                // Get the sum of 'total' from the selected start date
+                $paid_amount = model('SamsInvoice')::where('company_id', $value->id)
+                    ->where('start_date', '>=', $startDate)
+                    ->sum('grand_total');
+            }
+
             $data[]=[
+                'contact_name' => $value->primary_user?->name,
+                'contact_email' => $value->primary_user?->email,
+                'contact_phone' => $director_contacts,
                 'status'=>$value->priority,
-                'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
-                'office_info' =>'Office :'.count($value->offices)."\r\n".'Total Users :'.cn($value,'company_package_current.num_of_user',0)."\r\n".'Destination :'.count($value->market_countries), 
-                'package'=>'Paid', 
+                // 'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
+                'company_name' =>$value->name,
+                'country' => $country_name,
+                'capital' => $value->company_country?->capital,
+                'city' =>$value->city,
+                'start_date' =>$value->created_at->format('d M Y'),
+                // 'office_info' =>'Office :'.count($value->offices)."\r\n".'Total Users :'.count($value->agents)."\r\n".'Destination :'.count($value->market_countries), 
+                'tot_office' =>count($value->offices), 
+                'tot_user' =>count($value->agents), 
+                'tot_active_user' =>count($value->active_user), 
+                'tot_destination' =>count($value->market_countries), 
+                'package'=>$trail, 
                 'apply_pref_status'=>'C'.' '.$apply_pref_status,  
                 'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
-                'sams_apply' => $value->franchise->name, 
-                'email'=> $agent->email,
-                'phone_no'=> $value->business_contact,
+                'sams_apply' => $value->franchise->name,  
+                'paid_amount' => $paid_amount
            ];
-           
         }
 
         $members = collect($data);
@@ -794,14 +986,23 @@ class ExcelDownloadService
             ->rowsStyle($rows_style)
             ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; })
             ->download('expired-subscriber.xlsx', function ($row) {
-                                                                        
+                                                            
             return [
-                'Client Information' => $row['company_info'],
-                'Email'=>$row['email'] ?? 'N/A',
-                'Phone No'=>$row['phone_no'] ?? 'N/A',
-                'Office Information' => $row['office_info'], 
-                'Package' => $row['package'], 
-                'Exp Date' => $row['expired_date'],  
+                'Company Name'      => $row['company_name'],
+                'Contact Name'      => $row['contact_name'],
+                'Email Address'     => $row['contact_email'],
+                'Phone Number'      => $row['contact_phone'], 
+                'Country'           => $row['country'], 
+                'City'              => $row['city'], 
+                'Start Date'        => $row['start_date'], 
+                'Status'            => $row['status'],  
+                'Pacakage'          => $row['package'],  
+                'Office'            => $row['tot_office'],  
+                'Total User'        => $row['tot_user'],  
+                'Active User'       => $row['tot_active_user'],  
+                'Paid Amount'       => $row['paid_amount'],  
+                'Destination'       => $row['tot_destination'],  
+                'Exp Date'          => $row['expired_date'],  
             ];
         });
     }
@@ -960,16 +1161,61 @@ class ExcelDownloadService
 
             $agent= model('Agent')::where('company_id', $value->id)->where('primary', 1)->first();
 
+            $director_contacts = '';
+
+            if ($value->primary_user?->id) {
+                $director_contacts = model('AgentInformation')::where(
+                    'agent_id', $value->primary_user->id
+                )->first()->contact;
+            }
+
+            $trail = 'Trial';
+
+            if($value->is_trial ==1){
+                $trail = 'Trial';
+            }else{
+                $trail = cn($value,'package.name'); 
+            }
+
+            // Get the latest invoice for the company
+            $latestInvoice = model('SamsInvoice')::where('company_id', $value->id)
+            ->where('invoice_type','Package')
+            ->where('payment_status','Paid')
+            ->OrderBy('id', 'DESC')
+            ->first();
+
+            $paid_amount = 0;
+
+            if ($latestInvoice) {
+                $startDate = $latestInvoice->start_date; // Use the start_date or another date column
+
+                // Get the sum of 'total' from the selected start date
+                $paid_amount = model('SamsInvoice')::where('company_id', $value->id)
+                    ->where('start_date', '>=', $startDate)
+                    ->sum('grand_total');
+            }
+
             $data[]=[
+                'contact_name' => $value->primary_user?->name,
+                'contact_email' => $value->primary_user?->email,
+                'contact_phone' => $director_contacts,
                 'status'=>$value->priority,
-                'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
-                'office_info' =>'Office :'.count($value->offices)."\r\n".'Total Users :'.cn($value,'company_package_current.num_of_user',0)."\r\n".'Destination :'.count($value->market_countries), 
-                'package'=>'Paid', 
+                // 'company_info' =>$value->name ."\r\n". $setup_status ."\r\n".$has_training ."\r\n". $value->city .','.$country_name."\r\n".$value->created_at->format('d M Y')."\r\n".$value->company_paid_invoice_last->payment_status,
+                'company_name' =>$value->name,
+                'country' => $country_name,
+                'capital' => $value->company_country?->capital,
+                'city' =>$value->city,
+                'start_date' =>$value->created_at->format('d M Y'),
+                // 'office_info' =>'Office :'.count($value->offices)."\r\n".'Total Users :'.count($value->agents)."\r\n".'Destination :'.count($value->market_countries), 
+                'tot_office' =>count($value->offices), 
+                'tot_user' =>count($value->agents), 
+                'tot_active_user' =>count($value->active_user), 
+                'tot_destination' =>count($value->market_countries), 
+                'package'=>$trail, 
                 'apply_pref_status'=>'C'.' '.$apply_pref_status,  
                 'expired_date'=> date('d M Y', strtotime($value->expired_date)), 
-                'sams_apply' => $value->franchise->name, 
-                'email'=> $agent->email,
-                'phone_no'=> $value->business_contact,
+                'sams_apply' => $value->franchise->name,  
+                'paid_amount' => $paid_amount
            ];
            
         }
@@ -993,13 +1239,31 @@ class ExcelDownloadService
             ->configureOptionsUsing(function ($writer) { $writer->DEFAULT_COLUMN_WIDTH = 40; })
             ->download('all-subscriber.xlsx', function ($row) {
                                                                         
+            // return [
+            //     'Client Information' => $row['company_info'],
+            //     'Email'=>$row['email'] ?? 'N/A',
+            //     'Phone No'=>$row['phone_no'] ?? 'N/A',
+            //     'Office Information' => $row['office_info'], 
+            //     'Package' => $row['package'], 
+            //     'Exp Date' => $row['expired_date'],  
+            // ];
+
             return [
-                'Client Information' => $row['company_info'],
-                'Email'=>$row['email'] ?? 'N/A',
-                'Phone No'=>$row['phone_no'] ?? 'N/A',
-                'Office Information' => $row['office_info'], 
-                'Package' => $row['package'], 
-                'Exp Date' => $row['expired_date'],  
+                'Company Name'      => $row['company_name'],
+                'Contact Name'      => $row['contact_name'],
+                'Email Address'     => $row['contact_email'],
+                'Phone Number'      => $row['contact_phone'], 
+                'Country'           => $row['country'], 
+                'City'              => $row['city'], 
+                'Start Date'        => $row['start_date'], 
+                'Status'            => $row['status'],  
+                'Pacakage'          => $row['package'],  
+                'Office'            => $row['tot_office'],  
+                'Total User'        => $row['tot_user'],  
+                'Active User'       => $row['tot_active_user'],  
+                'Paid Amount'       => $row['paid_amount'],  
+                'Destination'       => $row['tot_destination'],  
+                'Exp Date'          => $row['expired_date'],  
             ];
         });
     }

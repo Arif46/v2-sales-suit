@@ -343,125 +343,109 @@
 
         <div class="print_body">
             <div class="container-fluid px-0">
-                @foreach($listData as $key => $row)
                 <div class="list_tbl_back mb-3">
-                    <div class="d-flex mb-2">
+                    {{-- <div class="d-flex mb-2">
                         <tr>
                             <td><span class="badge badge-pill badge-success mr-2">{{$row['month']}}</span></td>
                             <td><span class="badge badge-pill badge-info badge-sm mr-2">Expiring Clients: {{count($row['list'])}}</span></td>
                             <td><span class="badge badge-pill badge-info badge-sm mr-2">Total Expected Renewal Income: £<span id="total_amount{{$key}}">{{$row['total']}}</span></span></td>
                         </tr>
-                    </div>
+                    </div> --}}
                     <table class="table table-bordered list_table">
                         <thead>
-                            <tr style="width: 100%;">
-                                <th class="text-center" style="width: 3%;">SL</th>
+                            <tr>
+                                {{-- <th>SL</th> --}}
                                 <!-- <th class="text-center" style="width: 5%;">Status</th> -->
-                                <th style="width: 20%;">Client Information</th>
-                                <!-- <th class="text-center" style="width: 12%;">Office Information</th> -->
-
-                                <th class="text-center" style="width: 6%;">Activity</th>
-                                <th class="text-center" style="width: 6%;">Package</th>
-                                <th class="text-center" style="width: 6%;">New Invoice Created</th>
-                                <th class="text-center" style="width: 6%;">Remarks</th>
-                                <!-- <th class="text-center" style="width: 8%;">Apply Service</th> -->
-                                <th class="text-center" style="width: 8%;">Client Status</th>
-                                <!-- <th class="text-center" style="width: 8%;">Renewal Income (Without discont)</th> -->
-                                <th class="text-center" style="width: 8%;">Renewal Income (With/Without discount)</th>
-                                <th class="text-center" style="width: 9%;">Expire Date</th>
-                                <!-- <th class="text-center" style="width: 9%;">Include In Total</th>
-                                <th class="text-center" style="width: 6%;">Action</th> -->
+                                <th >Month</th>
+                                <th>Company Name</th>
+                                <th>Contact Name</th>
+                                <th >Email Address</th>
+                                <th >Phone Number</th>
+                                <th >Country </th>
+                                <th >City</th>
+                                <th >Start Date</th>
+                                <th >Status</th>
+                                <th >Package</th>
+                                <th >Office</th>
+                                <th >Total User</th>
+                                <th >Active User</th>
+                                <th >Paid Amount</th>
+                                <th >Destination</th>
+                                <th >Exp Date</th>
                             </tr>
                         </thead>
 
+                        @foreach($listData as $key => $row)
                         <tbody>
                             @if(count($row['list']) > 0)
+                                {{-- @php
+                                    $count = 0;
+                                @endphp --}}
                                 @foreach($row['list'] as $k => $item)
                                     <tr>
-                                        <td class="text-center">
-                                            {{ $k+1 }}
-                                        </td>
+                                        {{-- <td class="text-center">
+                                            {{ $count+1 }}
+                                        </td> --}}
+                                        <td> {{ $row['month'] }} </td>
+                                        <td> {{ $item->name }}   </td>
+                                      
+                                        @php
+                                            $director_contacts = '';
+
+                                            if ($item->primary_user?->id) {
+                                                $director_contacts = model('AgentInformation')::where(
+                                                    'agent_id', $item->primary_user->id
+                                                )->first()->contact;
+                                            }
+                                        @endphp
+
+                                        <td> {{ $item->primary_user?->name }} </td>
+                                        <td> {{ $item->primary_user?->email }} </td>
+                                        <td> {{ $director_contacts  }} </td>
+
+                                        <td> {{@$item->company_country->name}}   </td>
+                                        <td> {{$item->city}}    </td>
+
+
+                                        <td> {{$item->created_at->format('d M Y')}}   </td>
+
+                                        <td> {{ $item->priority }} </td>
+
                                         <td>
-                                            <strong class="text_bold"> {{ $item->name }} </strong>
-                                            @if(cn($item, 'setup_status.overall_setup_status', NULL)==NULL)
-                                            <i class="fa fa-warning text-danger tooltips" title="Setup not Finished" style="margin-left: 3px;"></i>
-                                            @endif
-                                            @if($item->primary_user)
-                                                @if($item->primary_user->verified==0)
-                                                    <i class="fa fa-envelope text-danger tooltips" title="Not Verified" style="color: #2e1153; margin-left: 3px;"></i>
-                                                @endif    
-                                            @endif
-
-                                            @if($item->has_training)
-                                            <i class="fa fa-check-circle tooltips" title="Training Conducted" style="color: #2e1153; margin-left: 3px;"></i>
-                                            @endif
-                                            <br>
-                                            <span style="font-size: 12px; color: #868e96;">{{$item->city}}</span>
-                                            @if(@$item->city && @$item->company_country->name),
-                                            <span style="font-size: 12px; color: #868e96;">{{@$item->company_country->name}}</span>
-                                            @endif
-                                            &bull;
-                                            <span class="tooltips" title="" style="color: #868e96; margin-top: 1px; display: inline-block;" data-original-title="Registration Date">
-                                                <i class="fa fa-calendar-plus-o" style="color: #908f8f;"></i>
-                                                {{$item->created_at->format('d M Y')}}
-                                            </span>
+                                            @php
+                                                $trail = 'Trial';
+                                                 if($item->is_trial ==1){
+                                                    $trail = 'Trial';
+                                                }else{
+                                                    $trail = cn($item,'package.name'); 
+                                                }
+                                            @endphp
+                                            {{ $trail }}
                                         </td>
-                                        <td class="divTableCell text-center">
-                                            <label class="label custom-label" style="font-size: 12px;color: rgb(61, 84, 71);background: rgb(219, 228, 234); font-weight: bold;">
-                                            
-                                            @if($item->apply_preference_status==2)
-                                            Apply
-                                                @elseif($item->apply_preference_status==1 || $item->apply_preference_status==3)
-                                                CRM
-                                                @else
-                                                N/A
-                                                @endif
-                                            </label>
+                                        <td> {{ count($item->offices) }}   </td>
+                                        <td> {{ count($item->agents) }}   </td>
+                                        <td> {{ count($item->active_user) }}   </td>
+                                        @php
+                                           // Get the latest invoice for the company
+                                            $latestInvoice = model('SamsInvoice')::where('company_id', $item->id)
+                                            ->where('invoice_type','Package')
+                                            ->where('payment_status','Paid')
+                                            ->OrderBy('id', 'DESC')
+                                            ->first();
+                                            $paid_amount = 0;
+                                            if ($latestInvoice) {
+                                                $startDate = $latestInvoice->start_date; // Use the created_at or another date column
 
-                                        </td>
-                                        <td class="text-center">
-                                            <div style="text-align: -webkit-center;display: flex; justify-content: center;">
-
-                                                @php
-                                                $apply_pref_status=cn($item, 'setup_status.apply_preference_setup_status', NULL);
-                                                @endphp
-
-                                            @if($apply_pref_status==3)
-
-                                                @if($item->apply_agreement)
-                                                @php
-                                                $end_date = now()->parse($item->apply_agreement->end_date);
-                                                @endphp
-                                                    @if($end_date >= now()->format('Y-m-d'))
-                                                    <div class="tooltips" title="Expired Date: {{ date('d M Y', strtotime($end_date)) }}" style="font-size: 12px;background: darkolivegreen;width: 17px;height: 17px;color: #fff;text-align: center;border-radius: 50%; line-height: 17px;">
-                                                    <span>A</span>
-                                                    </div>
-                                                    @else
-                                                    <span class="text-danger">No Agreement</span>
-                                                    @endif
-                                                @else
-                                                <span class="text-danger">No Agreement</span>
-                                                @endif
-                                            @endif
-
-                                            </div>
-                                            
-
-                                        </td>
-
-                                        <td class="text-center">
-                                            £{{$item['company_paid_invoice_last']['net_total'] ?? 00}}
-                                            <br>
-                                            £{{$item['company_paid_invoice_last']['net_total'] ?? 00}}
-                                        </td>
-
-                                        <td class="divTableCell text-center" style="font-size: 12px;color: rgb(98, 95, 139);font-weight: 700;">
-
-                                            @if($item->source=='apply')
-                                            --
-                                            @else
+                                                // Get the sum of 'total' from the selected start date
+                                                $paid_amount = model('SamsInvoice')::where('company_id', $item->id)
+                                                    ->where('start_date', '>=', $startDate)
+                                                    ->sum('grand_total');
+                                            }
+                                        @endphp
+                                        <td> {{ $paid_amount }}   </td>
+                                        <td> {{ count($item->market_countries) }}   </td>
+                                        <td>
                                             {{date('d M Y', strtotime($item->expired_date))}}
-                                            @endif
                                         </td>
                                     </tr>
                                 @endforeach
@@ -474,12 +458,12 @@
                             @endif
                             
                         </tbody>
+                        @endforeach
 
                     </table>
                     {{-- {{ $members->appends(request()->all())->links() }} --}}
                     
                 </div>
-                @endforeach
             </div>
         </div>
     </body>

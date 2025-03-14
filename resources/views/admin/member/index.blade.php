@@ -660,7 +660,12 @@
 
                                     <span class="office_info_counter_badge tooltips" title="Total User" style="@if(count($row->agents) > 0) background: #cbd5cb; @else background: #fdd8d8; @endif">
                                         <i class="fa fa-user" style="padding: 4px 5px;"></i>
-                                        <span style="color: black;">{{ cn($row,'company_package_current.num_of_user',0) }}</span>
+                                        <span style="color: black;">
+                                            {{-- {{ cn($row,'company_package_current.num_of_user',0) }} --}}
+                                            @if(sizeof($row->agents) > 0) {{ sizeof($row->agents) }}
+                                            @else 0
+                                            @endif
+                                        </span>
                                     </span>
                                     
                                     <span class="office_info_counter_badge tooltips" title="Active User" style="@if(count($row->agents) > 0) background: #cbd5cb; @else background: #fdd8d8; @endif">

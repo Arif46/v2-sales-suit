@@ -474,6 +474,7 @@ class MemberController extends Controller{
                 })->whereNull('deleted_at')
                     ->where('company_type',0)
                     ->orderBy('id','DESC');
+                    
             
             $franchise = model('FranchiseCompany')::where(
                     'status',1
@@ -616,6 +617,8 @@ class MemberController extends Controller{
         
         
         $list=$member_list->paginate(50);
+
+        // return $list;
 
         $tmp_data = [];
         $login_data = [];
@@ -2447,6 +2450,7 @@ class MemberController extends Controller{
 			'profile_id'=> $id,
             'company_details' => $company_details
 		];
+        // return $data;
         return view('admin.member.profile', $data);
     }
 
@@ -3404,9 +3408,16 @@ class MemberController extends Controller{
     public function download_upcoming_renewals(Request $req) {
         $user_type = Auth::guard('admin')->user()->type;
 
-        $member_list = model('Company')::whereNull('deleted_at')
+        // $member_list = model('Company')::whereNull('deleted_at')
+        //     ->where('company_type', 0)
+        //     ->whereIn('apply_preference_status', [2, 3, 6]);
+
+            $last_month_end_date = new \DateTime("last day of last month");
+            $member_list = model('Company')::whereNull('deleted_at')
             ->where('company_type', 0)
-            ->whereIn('apply_preference_status', [2, 3, 6]);
+            ->whereIn('apply_preference_status', [1, 3])
+            ->whereIn('package_id',[2,3,6])
+            ->whereDate('expired_date','>',$last_month_end_date);
 
         if ($user_type == 1 || $user_type == 5 || $user_type == 113 || $user_type == 99) {
 
@@ -3628,6 +3639,7 @@ class MemberController extends Controller{
 
         }
 
+
         $data = [
             'tmp_arr' => $tmp_arr,
             'countries' => model('Country')::orderBy(
@@ -3645,6 +3657,8 @@ class MemberController extends Controller{
             'lead_counter' => $tmp_data,
             'login_data' => $login_data
         ];
+
+        // return $tmp_arr;
 
         return Excel::download(new \App\Exports\UpcomingRenewalsExport($tmp_arr), "upcoming-renewals-".date("d-m-Y-H:i:s").'.xlsx');
     }
