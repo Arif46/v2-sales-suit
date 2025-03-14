@@ -433,14 +433,14 @@
                                             ->OrderBy('id', 'DESC')
                                             ->first();
                                             $paid_amount = 0;
-                                            // if ($latestInvoice) {
-                                            //     $startDate = $latestInvoice->start_date; // Use the created_at or another date column
+                                            if ($latestInvoice) {
+                                                $startDate = $latestInvoice->start_date; // Use the created_at or another date column
 
-                                            //     // Get the sum of 'total' from the selected start date
-                                            //     $paid_amount = model('SamsInvoice')::where('company_id', $item->id ?? NULL)
-                                            //         ->where('start_date', '>=', $startDate)
-                                            //         ->sum('grand_total');
-                                            // }
+                                                // Get the sum of 'total' from the selected start date
+                                                $paid_amount = model('SamsInvoice')::where('company_id', $item->id)
+                                                    // ->where('start_date', '>=', $startDate)
+                                                    ->sum('grand_total');
+                                            }
                                         @endphp
                                         <td> {{ $paid_amount }}</td>
                                         <td> {{ count($item->market_countries ?? []) }}</td>
