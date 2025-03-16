@@ -120,7 +120,7 @@ class AjaxController extends Controller{
 
           $cs_company_ids=model('InitialSetupStatus')::where(function($q){
             $q->whereNull('overall_setup_status')->orWhere('overall_setup_status', 0);
-          })->whereIn('apply_preference_status',[1,3])
+          })
           ->whereIn(
             'company_id', $company_ids
           )->pluck('company_id');
@@ -229,7 +229,7 @@ class AjaxController extends Controller{
 
                 $cs_company_ids=model('InitialSetupStatus')::where(function($q){
                     $q->whereNull('overall_setup_status')->orWhere('overall_setup_status', 0);
-                })->whereIn('apply_preference_status', [1, 3])
+                })
                 ->whereIn(
                     'company_id', $company_ids
                 )->pluck('company_id');
