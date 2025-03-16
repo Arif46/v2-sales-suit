@@ -189,13 +189,15 @@ class AjaxController extends Controller{
             $company_ids=model('Company')::where([
             'country_id'=>$req->country,
             'status'=>1
-            ])->pluck('id');
+            ])->whereIn('apply_preference_status', [1, 3])
+            ->pluck('id');
 
         }else{
 
             $company_ids=model('Company')::where([
             'status'=>1
-            ])->pluck('id');
+            ])->whereIn('apply_preference_status', [1, 3])
+            ->pluck('id');
 
         }
 
