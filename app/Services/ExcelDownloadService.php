@@ -159,7 +159,7 @@ class ExcelDownloadService
             
         } 
 
-        $list=$member_list->paginate(50);
+        $list=$member_list->get();
         
         $data = [];
 
@@ -370,7 +370,7 @@ class ExcelDownloadService
             
         } 
 
-        $list=$member_list->paginate(50);
+        $list=$member_list->get();
 
         $data=[]; 
 
@@ -633,7 +633,7 @@ class ExcelDownloadService
             
         } 
 
-        $list=$member_list->paginate(50);
+        $list=$member_list->get();
 
         $data=[]; 
 
@@ -887,7 +887,7 @@ class ExcelDownloadService
             
         } 
 
-        $list=$member_list->paginate(50);
+        $list=$member_list->get();
 
         $data=[]; 
 
@@ -1134,7 +1134,7 @@ class ExcelDownloadService
             
         } 
 
-        $list=$member_list->paginate(50);
+        $list=$member_list->get();
 
         $data=[]; 
 
@@ -1191,7 +1191,7 @@ class ExcelDownloadService
 
                 // Get the sum of 'total' from the selected start date
                 $paid_amount = model('SamsInvoice')::where('company_id', $value->id)
-                    ->where('start_date', '>=', $startDate)
+                    ->where('start_date', '>=', Carbon::parse($startDate)->toDateString())
                     ->sum('grand_total');
             }
 
