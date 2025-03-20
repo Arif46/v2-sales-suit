@@ -425,7 +425,7 @@
                                         <td> {{ count($item->offices) }}   </td>
                                         <td> {{ count($item->agents) }}   </td>
                                         <td> {{ count($item->active_user) }}   </td>
-                                        @php
+                                       @php
                                            // Get the latest invoice for the company
                                             $latestInvoice = model('SamsInvoice')::where('company_id', $item->id)
                                             ->where('invoice_type','Package')
@@ -435,15 +435,16 @@
                                             $paid_amount = 0;
                                             if ($latestInvoice) {
                                                 $startDate = $latestInvoice->start_date; // Use the created_at or another date column
-
-                                                // Get the sum of 'total' from the selected start date
-                                                $paid_amount = model('SamsInvoice')::where('company_id', $item->id)
-                                                    ->where('start_date', '>=', $startDate)
-                                                    ->sum('grand_total');
+                                                if(!empty($startDate)){
+                                                    // Get the sum of 'total' from the selected start date
+                                                    $paid_amount = model('SamsInvoice')::where('company_id', $item->id)
+                                                        ->where('start_date', '>=', \Carbon\Carbon::parse($startDate)->toDateTimeString())
+                                                        ->sum('grand_total');
+                                                }
                                             }
                                         @endphp
-                                        <td> {{ $paid_amount }}   </td>
-                                        <td> {{ count($item->market_countries) }}   </td>
+                                        <td> {{ $paid_amount }}</td>
+                                        <td> {{ count($item->market_countries ?? []) }}</td>
                                         <td>
                                             {{date('d M Y', strtotime($item->expired_date))}}
                                         </td>
