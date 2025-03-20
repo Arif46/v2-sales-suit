@@ -216,7 +216,7 @@ class ExcelDownloadService
 
                 // Get the sum of 'total' from the selected start date
                 $paid_amount = model('SamsInvoice')::where('company_id', $value->id)
-                    ->where('start_date', '>=', $startDate)
+                    ->where('start_date', '>=', Carbon::parse($startDate)->toDateString())
                     ->sum('grand_total');
              }
 
@@ -427,7 +427,7 @@ class ExcelDownloadService
 
                 // Get the sum of 'total' from the selected start date
                 $paid_amount = model('SamsInvoice')::where('company_id', $value->id)
-                    ->where('start_date', '>=', $startDate)
+                    ->where('start_date', '>=', Carbon::parse($startDate)->toDateString())
                     ->sum('grand_total');
              }
 
@@ -691,7 +691,7 @@ class ExcelDownloadService
 
                 // Get the sum of 'total' from the selected start date
                 $paid_amount = model('SamsInvoice')::where('company_id', $value->id)
-                    ->where('start_date', '>=', $startDate)
+                    ->where('start_date', '>=', Carbon::parse($startDate)->toDateString())
                     ->sum('grand_total');
             }
     
@@ -945,7 +945,7 @@ class ExcelDownloadService
 
                 // Get the sum of 'total' from the selected start date
                 $paid_amount = model('SamsInvoice')::where('company_id', $value->id)
-                    ->where('start_date', '>=', $startDate)
+                    ->where('start_date', '>=', Carbon::parse($startDate)->toDateString())
                     ->sum('grand_total');
             }
 
