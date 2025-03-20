@@ -459,9 +459,31 @@
                 $param ='';
                 }
                 @endphp --}}
-                <form action="{{ route('admin.members.upcoming-renewals-download', $param) }}" method="POST">
-                    <a class="p-2 badge badge-primary font-weight-bold text-uppercase" href="{{ route('admin.members.upcoming-renewals-download', $param) }}" style="background: none;"> <span class="btn btn-sm btn_excel"><i class="fa fa-cloud-download excel_icon" aria-hidden="true"></i><span style="text-transform: capitalize !important;"> Export</span></span></a>
-                </form>
+                @php
+                $params = [
+                    'expired_date' => request()->expired_date,
+                    'expired_date_to' => request()->expired_date_to,
+                    'preference' => request()->preference,
+                    'package' => request()->package,
+                    'email_verified' => request()->email_verified,
+                    'franchise' => request()->franchise,
+                    'country' => request()->country,
+                    'invoice' => request()->invoice,
+                    'client_name' => request()->client_name,
+                    'email' => request()->email,
+                    'expired_date_status' => request()->expired_date_status,
+                ];
+            @endphp
+            
+            <a class="p-2 badge badge-primary font-weight-bold text-uppercase"
+               href="{{ route('admin.members.upcoming-renewals-download', $params) }}"
+               style="background: none;">
+                <span class="btn btn-sm btn_excel">
+                    <i class="fa fa-cloud-download excel_icon" aria-hidden="true"></i>
+                    <span style="text-transform: capitalize !important;"> Export</span>
+                </span>
+            </a>
+            
             </div>
             <div class="col-md-12">
                 @foreach($tmp_arr as $key => $row)

@@ -3065,7 +3065,7 @@ class MemberController extends Controller{
 
 
     public function membersCrmExcelDownload(Request $req){
-        
+
         if($req->qstr == 'trial') return $this->excelDownloadService->download_trial($req);
         elseif($req->qstr == 'paid') return $this->excelDownloadService->download_paid($req);
         elseif($req->qstr == 'incomplete') return $this->excelDownloadService->download_incomplete($req);
@@ -3407,6 +3407,7 @@ class MemberController extends Controller{
 
     public function download_upcoming_renewals(Request $req) {
         $user_type = Auth::guard('admin')->user()->type;
+        // return $req->all();
 
         // $member_list = model('Company')::whereNull('deleted_at')
         //     ->where('company_type', 0)
@@ -3453,8 +3454,6 @@ class MemberController extends Controller{
                 'name'
             )->pluck('name', 'id');
         }
-        
-        $req->flash();
 
         if ($req->client_name) {
 

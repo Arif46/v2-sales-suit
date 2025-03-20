@@ -375,9 +375,27 @@
                             </tr>
                         </thead>
 
+                        @php
+                            // Check if all months have total = 0
+                            $allEmpty = true;
+                            foreach($listData as $row) {
+                                if ($row['total'] > 0) {
+                                    $allEmpty = false;
+                                    break;
+                                }
+                            }
+                        @endphp
+
                         @foreach($listData as $key => $row)
                         <tbody>
-                            @if(count($row['list']) > 0)
+                            @if($allEmpty)
+                            <tr>
+                                <td class="text-center" colspan="9">
+                                    <span class="text-danger">No Subscriber available.</span>
+                                </td>
+                            </tr>
+                            @else
+                            {{-- @if(count($row['list']) > 0) --}}
                                 {{-- @php
                                     $count = 0;
                                 @endphp --}}
@@ -450,12 +468,13 @@
                                         </td>
                                     </tr>
                                 @endforeach
-                            @elseif(count($row['list']) == 0)
+                            {{-- @elseif(count($row['total']) != 0)
                                 <tr>
                                     <td class="text-center" colspan="9">
                                         <span class="text-danger">No Subscriber available.</span>
                                     </td>   
                                 </tr>
+                            @endif --}}
                             @endif
                             
                         </tbody>
