@@ -1126,6 +1126,22 @@ Route::group([
 	Route::get('agent-acitivity-count','AdminController@agent_acivity_job');
 });
 
+// User Manual Routes
+Route::group(['prefix' => 'user_manual', 'as' => 'user_manual.'], function() {
+    // Existing routes
+    Route::get('list', 'Admin\UserManualController@index')->name('user_manual_list');
+    Route::get('create', 'Admin\UserManualController@create')->name('user_manual_create');
+    Route::post('store', 'Admin\UserManualController@store')->name('user_manual_store');
+    Route::get('edit/{id}', 'Admin\UserManualController@edit')->name('user_manual_edit');
+    Route::post('update/{id}', 'Admin\UserManualController@update')->name('user_manual_update');
+    
+    // New routes for chapter/subchapter operations
+    Route::post('add-chapter', 'Admin\UserManualController@addChapter')->name('add_chapter');
+    Route::post('add-sub-chapter', 'Admin\UserManualController@addSubChapter')->name('add_sub_chapter');
+    Route::get('get-chapters', 'Admin\UserManualController@getChapters')->name('get_chapters');
+    Route::get('get_sub_chapters', 'Admin\UserManualController@getSubChapters')->name('get_sub_chapters');
+});
+
 
 
  
