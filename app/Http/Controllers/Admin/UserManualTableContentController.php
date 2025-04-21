@@ -15,7 +15,7 @@ use App\Models\UserManualContent;
 use App\Models\UserManualChapter;
 use Illuminate\Support\Facades\Validator;
 
-class UserManualController extends Controller
+class UserManualTableContentController extends Controller
 {
     public function __construct()
     {
@@ -24,33 +24,32 @@ class UserManualController extends Controller
 
     public function index()
     {
-        $contents = UserManualContent::with('chapter')->get();
-        return view('admin.user_manual_contents.index', compact('contents'));
+        $chapters = UserManualChapter::get();
+        return view('admin.user_manual.table_contents.index', compact('chapters'));
     }
 
     public function create()
     {
         $chapters = UserManualChapter::where('chapter_id', '0')->get();
-        return view('admin.user_manual_contents.add', compact('chapters'));
+        return view('admin.user_manual.table_contents.add', compact('chapters'));
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'manual_chapter_id' => 'required|exists:user_manual_chapters,id',
-            'content' => 'required',
-            'remarks' => 'nullable',
+            'chapter_id' => 'required',
+            'name' => 'required'
         ]);
 
-        UserManualContent::create($request->all());
+        UserManualChapter::create($request->all());
 
-        return redirect()->route('admin.user_manual_contents.index')->with('success', 'Content created successfully.');
+        return redirect()->route('admin.table_content.table_content_list')->with('success', 'Content created successfully.');
     }
 
     public function edit(UserManualContent $userManualContent)
     {
         $chapters = UserManualChapter::all();
-        return view('admin.user_manual_contents.edit', compact('userManualContent', 'chapters'));
+        return view('admin.user_manual.table_contents.edit', compact('userManualContent', 'chapters'));
     }
 
     public function update(Request $request, UserManualContent $userManualContent)
@@ -63,13 +62,13 @@ class UserManualController extends Controller
 
         $userManualContent->update($request->all());
 
-        return redirect()->route('admin.user_manual_contents.index')->with('success', 'Content updated successfully.');
+        return redirect()->route('admin.table_content.index')->with('success', 'Content updated successfully.');
     }
 
     public function destroy(UserManualContent $userManualContent)
     {
         $userManualContent->delete();
-        return redirect()->route('admin.user_manual_contents.index')->with('success', 'Content deleted successfully.');
+        return redirect()->route('admin.table_content.index')->with('success', 'Content deleted successfully.');
     }
 
     // Add new chapter

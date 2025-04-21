@@ -1127,19 +1127,36 @@ Route::group([
 });
 
 // User Manual Routes
-Route::group(['prefix' => 'user_manual', 'as' => 'user_manual.'], function() {
+Route::group(['prefix' => 'table_content', 'as' => 'table_content.'], function() {
     // Existing routes
-    Route::get('list', 'Admin\UserManualController@index')->name('user_manual_list');
-    Route::get('create', 'Admin\UserManualController@create')->name('user_manual_create');
-    Route::post('store', 'Admin\UserManualController@store')->name('user_manual_store');
-    Route::get('edit/{id}', 'Admin\UserManualController@edit')->name('user_manual_edit');
-    Route::post('update/{id}', 'Admin\UserManualController@update')->name('user_manual_update');
+    Route::get('list', 'Admin\UserManualTableContentController@index')->name('table_content_list');
+    Route::get('create', 'Admin\UserManualTableContentController@create')->name('table_content_create');
+    Route::post('store', 'Admin\UserManualTableContentController@store')->name('table_content_store');
+    Route::get('edit/{id}', 'Admin\UserManualTableContentController@edit')->name('table_content_edit');
+    Route::post('update/{id}', 'Admin\UserManualTableContentController@update')->name('table_content_update');
     
     // New routes for chapter/subchapter operations
-    Route::post('add-chapter', 'Admin\UserManualController@addChapter')->name('add_chapter');
-    Route::post('add-sub-chapter', 'Admin\UserManualController@addSubChapter')->name('add_sub_chapter');
-    Route::get('get-chapters', 'Admin\UserManualController@getChapters')->name('get_chapters');
-    Route::get('get_sub_chapters', 'Admin\UserManualController@getSubChapters')->name('get_sub_chapters');
+    Route::post('add-chapter', 'Admin\UserManualTableContentController@addChapter')->name('add_chapter');
+    Route::post('add-sub-chapter', 'Admin\UserManualTableContentController@addSubChapter')->name('add_sub_chapter');
+    Route::get('get-chapters', 'Admin\UserManualTableContentController@getChapters')->name('get_chapters');
+    Route::get('get_sub_chapters', 'Admin\UserManualTableContentController@getSubChapters')->name('get_sub_chapters');
+});
+
+
+// User Manual Routes
+Route::group(['prefix' => 'content_upload', 'as' => 'content_upload.'], function() {
+    // Existing routes
+    Route::get('list', 'Admin\UserManualContentUploadController@index')->name('content_upload_list');
+    Route::get('create', 'Admin\UserManualContentUploadController@create')->name('content_upload_create');
+    Route::post('store', 'Admin\UserManualContentUploadController@store')->name('content_upload_store');
+    Route::get('edit/{id}', 'Admin\UserManualContentUploadController@edit')->name('content_upload_edit');
+    Route::post('update/{id}', 'Admin\UserManualContentUploadController@update')->name('content_upload_update');
+    
+    // New routes for chapter/subchapter operations
+    Route::post('add-chapter', 'Admin\UserManualContentUploadController@addChapter')->name('add_chapter');
+    Route::post('add-sub-chapter', 'Admin\UserManualContentUploadController@addSubChapter')->name('add_sub_chapter');
+    Route::get('get-chapters', 'Admin\UserManualContentUploadController@getChapters')->name('get_chapters');
+    Route::get('get_sub_chapters', 'Admin\UserManualContentUploadController@getSubChapters')->name('get_sub_chapters');
 });
 
 

@@ -197,6 +197,27 @@
             </ul>
           </div>
         </li>
+
+        <li class="sidebar-dropdown for_hover  {{ active([url('admin/user_manual/list'), url('admin/manage-tickets'),  url('admin/archived-tickets')], 'opened') }}">
+          <a href="#" class="buisness_nav_a">
+            <i class="fa fa-ticket"></i>
+            <span> User Manual</span>
+          </a>
+          <div class="sidebar-submenu">
+            <ul>
+              <li class="for_hover {{ active(url('admin/table_content/list'), 'active') }}">
+                <a href="{{ url('admin/table_content/list') }}" class="buisness_nav_a">
+                    <span class="lbl"> Table of Contents </span>
+                </a>
+            </li> 
+            <li class="for_hover {{ active(url('admin/content_upload/list'), 'active') }}">
+              <a href="{{ url('admin/content_upload/list') }}" class="buisness_nav_a">
+                  <span class="lbl">Content Upload</span>
+              </a>
+            </li>
+            </ul>
+          </div>
+        </li>
           
           <!-- <li class="red {{ active(route('admin.slstes.list')) }}">
               <a href="{{ route('admin.slstes.list') }}" class="buisness_nav_a">

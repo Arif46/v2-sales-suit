@@ -1,0 +1,147 @@
+@extends('admin.layouts.admin')
+
+@section('content')
+@push('css-head')
+<link rel="stylesheet" href="{{ asset('/assets/css/lib/bootstrap-sweetalert/sweetalert.css') }}">
+
+
+<link rel="stylesheet" href="{{ asset('/assets/custom/select2/css/select2.css') }}">
+
+@endpush
+<div class="page-content pr-3" style="padding-top: 90px;">
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12 text-right">
+                <div class="top_btn_part">
+                    <a href="{{ url('admin/content_upload/create') }}" class="btn btn-inline btn-secondary pull-right">
+                        <i class="fa fa-plus"></i>
+                        Create New
+                     </a>
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <div class="list_tbl_back">
+                    <table class="table table-bordered list_table">
+                    <thead>
+                        <tr style="width: 100%;">
+                            <th class="text-center">SL</th>
+                            <th class="text-center">Chapter Name</th>
+                            <th class="text-center">Sub Chapter Name </th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                       
+                    </tbody>
+                </table>
+
+                {{-- {{$contents->appends(request()->all())->links('pagination::default')}} --}}
+
+                </div>
+            </div>
+        </div>
+
+    </div><!--.container-fluid-->
+</div><!--.page-content-->
+
+
+
+@push('scripts')
+<script src="{{ asset('/assets/js/lib/bootstrap-sweetalert/sweetalert.min.js') }}"></script>
+<script src="{{ asset('/assets/custom/select2/js/select2.full.min.js') }}"></script>
+
+
+<script type="text/javascript">
+$(document).ready(function(){
+    $('[data-toggle="tooltip"]').tooltip();
+});
+</script>
+<script type="text/javascript">
+$(function(){
+
+    // $('#filterBtn').click(function(){
+    //     //alert('ok');
+    //   if ($('input[value=""]').length > 0) {
+    //     //console.log('some fields are empty!')
+    //     pop_up_msg('some fields are empty!');
+    //     return false; 
+    //   }
+    // });
+
+    $('.payment_method').on('click', function(e){ 
+
+              var self =$(this); 
+              var id =$(this).data('id'); 
+              var change_method =$(this).data('sval');
+
+              var form_data={
+                _token:"{{ csrf_token() }}",
+                'id':id, 
+                'payment_method':change_method, 
+             }  
+             swal({
+                  title: "Are you sure?", 
+                  text: "Do you want to change method of payment ?",
+                  type: "warning",
+                  showCancelButton: true,
+                  confirmButtonClass: "btn btn-md btn-danger",
+                  cancelButtonClass: 'btn btn-md btn-light',
+                  confirmButtonText: "Yes"
+                }, function(isConfirm){
+
+                     if(isConfirm) {
+                         $.post("{{ route('admin.ajax-post', ['name'=>'payment_method'])}}" ,form_data).done(function(res){ 
+
+                              pop_up_msg(res.msg);
+                              window.location.reload();
+
+                        }).fail(function(error){
+
+                              let msg='Sorry!, form submission failed try again later.';
+
+                              if(error.responseJSON.msg){
+                                  msg=error.responseJSON.msg;
+                              }
+
+                              pop_up_msg(msg, 'error');  
+                        }); 
+                     } 
+                }); 
+        });
+
+    $(".date").flatpickr({
+        maxDate : "today",
+        dateFormat:"d M Y",
+    });
+
+    $("#invoice_date,#expire_date,#payment_date,#renewal_date").flatpickr({
+        // maxDate : "today",
+        dateFormat:"d M Y",
+        mode: "range"
+    });
+
+    
+
+    // var expired_date_to=$("#date_to").flatpickr({
+    //     maxDate : "today",
+    //     dateFormat:"d M Y"
+    // });
+
+    // $("#date_from").flatpickr({
+    //   dateFormat: "d M Y",
+    //   maxDate: "today",
+    //   onChange:function(selectedDates, dateStr, instance){
+    //     expired_date_to.config.minDate=dateStr;
+    //     // $(".expired_date_to").flatpickr({
+    //     //     dateFormat: "d M Y",
+    //     //     minDate: dateStr
+    //     // });
+    //   }
+    // });
+
+});
+</script>
+@endpush
+@endsection

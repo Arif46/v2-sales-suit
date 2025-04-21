@@ -14,9 +14,9 @@
         <div class="row">
             <div class="col-md-12 text-right">
                 <div class="top_btn_part">
-                    <a href="{{ url('admin/user_manual/create') }}" class="btn btn-inline btn-secondary pull-right">
+                    <a href="{{ url('admin/table_content/create') }}" class="btn btn-inline btn-secondary pull-right">
                         <i class="fa fa-plus"></i>
-                         Entry User Manual
+                         Create New
                      </a>
                     {{-- <button class="btn open_modal_page submit_button ml-2" data-title="Create New User Manual" data-url="{{ route('admin.modal-get', ['name'=>'create_billing_invoice']) }}">
                        Create New
@@ -36,7 +36,31 @@
                         </tr>
                     </thead>
                     <tbody>
-                       
+
+                        @if($chapters->count() > 0)
+                            @foreach($chapters as $key => $content)
+                                <tr style="width: 100%;">
+                                    <td class="text-center">{{ $key + 1 }}</td>
+                                    <td class="text-center">{{ $content->name }}</td>
+                                    <td class="text-center">{{ $content->name }}</td>
+                                    <td class="text-center">
+                                        <a href="{{ url('admin/table_content/'.$content->id.'/edit') }}" class="btn btn-inline btn-primary" data-toggle="tooltip" title="Edit">
+                                            <i class="fa fa-edit"></i>
+                                        </a>
+                                        <a href="{{ url('admin/table_content/'.$content->id) }}" class="btn btn-inline btn-info" data-toggle="tooltip" title="View">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                        <a href="javascript:void(0)" class="btn btn-inline btn-danger delete_btn" data-toggle="tooltip" title="Delete" data-id="{{ $content->id }}" data-url="{{ url('admin/table_content/'.$content->id) }}" data-method="DELETE">
+                                            <i class="fa fa-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        @else
+                            <tr style="width: 100%;">
+                                <td colspan="4" class="text-center">No data found</td>
+                            </tr>
+                        @endif
                     </tbody>
                 </table>
 

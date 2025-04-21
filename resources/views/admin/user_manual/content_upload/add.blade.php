@@ -13,7 +13,7 @@
                         <h3>User Manual Entry</h3>
                         <ol class="breadcrumb breadcrumb-simple">
                             <li>
-                                <a href="{{ url('admin/user_manual/list') }}">User Manual List</a>
+                                <a href="{{ url('admin/content_upload/list') }}">User Manual List</a>
                             </li>
                             <li class="active">Create New</li>
                         </ol>
@@ -36,7 +36,7 @@
                     </ul>
                 </div>
             @endif
-            {!!Form::open(array('route'=>'admin.user_manual.user_manual_store','method'=>'POST', 'id'=>'manualForm'))!!}
+            {!!Form::open(array('route'=>'admin.content_upload.content_upload_store','method'=>'POST', 'id'=>'manualForm'))!!}
                 <div class="row">
                     <div class="col-lg-6">
                         <fieldset class="form-group">
@@ -83,7 +83,7 @@
                 
                 <div class="row">
                     <div class="col-lg-12">
-                        <a href="{{ url('admin/user_manual/create') }}" class="btn btn-inline btn-secondary pull-left">
+                        <a href="{{ url('admin/content_upload/create') }}" class="btn btn-inline btn-secondary pull-left">
                             <span class="btn-icon"> 
                                 <i class="fa fa-refresh"></i>
                             </span>
@@ -136,7 +136,7 @@
             subChapterSelect.append('<option value="">Loading sub-chapters...</option>');
             
             $.ajax({
-                url: "{{ route('admin.user_manual.get_sub_chapters') }}",
+                url: "{{ route('admin.content_upload.get_sub_chapters') }}",
                 type: "GET",
                 data: {
                     chapter_id: chapterId
