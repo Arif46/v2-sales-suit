@@ -102,34 +102,11 @@
     </div><!--.container-fluid-->
 </div><!--.page-content-->
 
+
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js"></script>
 <script>
     $(document).ready(function() {
-        // Show/hide new chapter input
-        $('#chapter_id').change(function() {
-            if ($(this).val() == '0') {
-                $('#new_chapter_div').show();
-                $('#new_chapter').prop('required', true);
-            } else {
-                $('#new_chapter_div').hide();
-                $('#new_chapter').prop('required', false);
-                // Load subchapters when chapter is selected
-                loadSubChapters($(this).val());
-            }
-        });
-        
-        // Show/hide new sub chapter input
-        $('#sub_chapter_id').change(function() {
-            if ($(this).val() == '0') {
-                $('#new_sub_chapter_div').show();
-                $('#new_sub_chapter').prop('required', true);
-            } else {
-                $('#new_sub_chapter_div').hide();
-                $('#new_sub_chapter').prop('required', false);
-            }
-        });
-        
         // Initialize summernote editor
         $('.summernote').summernote({
             height: 300,
@@ -150,14 +127,21 @@
         function loadSubChapters(chapterId) {
             if (!chapterId) return;
             
+            // Get the sub-chapter select element
+            let subChapterSelect = $('#sub_chapter_id');
+            
+            // Show loading state
+            subChapterSelect.empty();
+            subChapterSelect.prop('disabled', true);
+            subChapterSelect.append('<option value="">Loading sub-chapters...</option>');
+            
             $.ajax({
-                url: "{{ route('admin.user_manual.get_sub_chapters') }}", // get_sub_chapters route
+                url: "{{ route('admin.user_manual.get_sub_chapters') }}",
                 type: "GET",
                 data: {
                     chapter_id: chapterId
                 },
                 success: function(response) {
-                    let subChapterSelect = $('#sub_chapter_id');
                     subChapterSelect.empty();
                     subChapterSelect.append('<option value="">Select Sub Chapter</option>');
                     
@@ -168,10 +152,28 @@
                     }
                 },
                 error: function(xhr) {
+                    subChapterSelect.empty();
+                    subChapterSelect.append('<option value="">Error loading sub-chapters</option>');
                     console.error('Error loading sub chapters');
+                },
+                complete: function() {
+                    subChapterSelect.prop('disabled', false);
                 }
             });
         }
+        
+        // Load sub-chapters when chapter is selected
+        $('#chapter_id').change(function() {
+            var chapterId = $(this).val();
+            if (chapterId && chapterId !== '0') {
+                loadSubChapters(chapterId);
+            } else {
+                // Clear sub-chapter dropdown if no chapter is selected
+                let subChapterSelect = $('#sub_chapter_id');
+                subChapterSelect.empty();
+                subChapterSelect.append('<option value="">Select Sub Chapter</option>');
+            }
+        });
     });
 </script>
 @endpush
