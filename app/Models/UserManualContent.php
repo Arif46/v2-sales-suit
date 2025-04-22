@@ -10,4 +10,9 @@ class UserManualContent extends Model
 
     protected $guarded = ['id'];
 
+    public function chapter()
+    {
+        return $this->belongsTo(UserManualChapter::class, 'manual_chapter_id', 'id');
+    }
+
 }

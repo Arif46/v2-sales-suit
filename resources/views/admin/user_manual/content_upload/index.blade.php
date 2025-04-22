@@ -33,7 +33,32 @@
                         </tr>
                     </thead>
                     <tbody>
-                       
+                        @if($contents->count() > 0)
+                            @foreach($contents as $key => $content)
+                                <tr style="width: 100%;">
+                                    <td class="text-center">{{ $key + 1 }}</td>
+                                    <td class="text-center">{{ $content->chapter?->name }}</td>
+                                    <td class="text-center">{{ $content->chapter?->name }}</td>
+                                    <td class="text-center">
+                                        <a href="{{ url('admin/table_content/edit/'.$content->id) }}" class="btn btn-inline btn-primary" data-toggle="tooltip" title="Edit">
+                                            <i class="fa fa-edit"></i>
+                                        </a>
+                                      
+                                        <a href="javascript:void(0);" class="btn btn-inline btn-danger delete-button" 
+                                            data-id="{{ $content->id }}" 
+                                            data-url="{{ url('admin/table_content/delete/'.$content->id) }}" 
+                                            data-toggle="tooltip" 
+                                            title="Delete">
+                                            <i class="fa fa-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        @else
+                            <tr style="width: 100%;">
+                                <td colspan="4" class="text-center">No data found</td>
+                            </tr>
+                        @endif
                     </tbody>
                 </table>
 

@@ -37,14 +37,21 @@ class UserManualContentUploadController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'manual_chapter_id' => 'required|exists:user_manual_chapters,id',
+            'chapter_id' => 'required|exists:user_manual_chapters,id',
             'content' => 'required',
             'remarks' => 'nullable',
         ]);
 
-        UserManualContent::create($request->all());
+        // UserManualContent::create($request->all());
+        $userManualContent = new UserManualContent();
+        $userManualContent->manual_chapter_id = $request->chapter_id;
+        $userManualContent->content = $request->content;
+        // $userManualContent->created_by = Auth::id();
+        // $userManualContent->created_at = Carbon::now();
 
-        return redirect()->route('admin.user_manual.content_upload.index')->with('success', 'Content created successfully.');
+        $userManualContent->save();
+
+        return redirect()->route('admin.content_upload.content_upload_list')->with('success', 'Content created successfully.');
     }
 
     public function edit(UserManualContent $userManualContent)
