@@ -90,82 +90,17 @@ class UserManualTableContentController extends Controller
         return redirect()->route('admin.table_content.table_content_list')->with('success', 'Content update successfully.');
     }
 
-    public function destroy(UserManualContent $userManualContent)
+    public function destroy($id)
     {
+        $userManualContent = UserManualChapter::find($id);
+        if (!$userManualContent) {
+            return redirect()->route('admin.table_content.index')->with('error', 'Content not found.');
+        }
+
+        // delete the content
         $userManualContent->delete();
-        return redirect()->route('admin.table_content.index')->with('success', 'Content deleted successfully.');
-    }
 
-    // Add new chapter
-    public function addChapter(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:255|unique:user_manual_chapters,name'
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'success' => false,
-                'message' => $validator->errors()->first()
-            ], 422);
-        }
-
-        try {
-            $chapter = UserManualChapter::create([
-                'chapter_id' => '0', // 0 indicates it's a main chapter
-                'name' => $request->name
-            ]);
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Chapter added successfully',
-                'data' => $chapter
-            ]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Failed to add chapter: ' . $e->getMessage()
-            ], 500);
-        }
-    }
-
-     // Add new sub-chapter
-     public function addSubChapter(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'chapter_id' => 'required|exists:user_manual_chapters,id',
-            'name' => 'required|string|max:255|unique:user_manual_chapters,name'
-        ]);
- 
-        if ($validator->fails()) {
-            return response()->json([
-                'success' => false,
-                'message' => $validator->errors()->first()
-            ], 422);
-        }
- 
-        try 
-        {
-            // Generate a unique chapter_id for sub-chapter
-            $parentChapter = UserManualChapter::find($request->chapter_id);
-            $chapterId = $parentChapter->id . '-' . time();
-
-            $subChapter = UserManualChapter::create([
-                'chapter_id' => $chapterId,
-                'name' => $request->name
-            ]);
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Sub-chapter added successfully',
-                'data' => $subChapter
-            ]);
-        } catch (\Exception $e) {
-              return response()->json([
-                  'success' => false,
-                  'message' => 'Failed to add sub-chapter: ' . $e->getMessage()
-              ], 500);
-          }
+        return redirect()->route('admin.table_content.table_content_list')->with('success', 'Content deleted successfully.');
     }
 
 

@@ -9,6 +9,24 @@
 
 @endpush
 <div class="page-content pr-3" style="padding-top: 90px;">
+    @if ($message = Session::get('success'))
+    <div class="row mb-1">
+        <div class="col-md-12">
+            <div class="alert alert-success" style="font-size: small; border-color: #e0f3e1 !important;padding: 10px;">
+              {{@$message}}
+            </div>
+        </div>
+    </div>
+    @endif
+    @if ($message = Session::get('error'))
+        <div class="row mb-1">
+            <div class="col-md-12">
+                <div class="alert alert-danger" style="font-size: small; border-color: #158a1b !important;padding: 10px;">
+                {{@$message}}
+                </div>
+            </div>
+        </div>
+    @endif
 
     <div class="container-fluid">
         <div class="row">
@@ -50,9 +68,9 @@
                                         {{-- <a href="{{ url('admin/table_content/'.$content->id) }}" class="btn btn-inline btn-info" data-toggle="tooltip" title="View">
                                             <i class="fa fa-eye"></i>
                                         </a> --}}
-                                        {{-- <a href="javascript:void(0)" class="btn btn-inline btn-danger delete_btn" data-toggle="tooltip" title="Delete" data-id="{{ $content->id }}" data-url="{{ url('admin/table_content/'.$content->id) }}" data-method="DELETE">
+                                        <a href="{{ url('admin/table_content/delete/'.$content->id) }}" class="btn btn-inline btn-primary" data-toggle="tooltip" title="Delete">
                                             <i class="fa fa-trash"></i>
-                                        </a> --}}
+                                        </a>
                                     </td>
                                 </tr>
                             @endforeach
@@ -84,6 +102,7 @@
 $(document).ready(function(){
     $('[data-toggle="tooltip"]').tooltip();
 });
+
 </script>
 <script type="text/javascript">
 $(function(){
