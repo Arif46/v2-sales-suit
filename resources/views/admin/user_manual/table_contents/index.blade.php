@@ -42,17 +42,17 @@
                                 <tr style="width: 100%;">
                                     <td class="text-center">{{ $key + 1 }}</td>
                                     <td class="text-center">{{ $content->name }}</td>
-                                    <td class="text-center">{{ $content->name }}</td>
+                                    <td class="text-center">{{ $content->parent_name }}</td>
                                     <td class="text-center">
-                                        <a href="{{ url('admin/table_content/'.$content->id.'/edit') }}" class="btn btn-inline btn-primary" data-toggle="tooltip" title="Edit">
+                                        <a href="{{ url('admin/table_content/edit/'.$content->id) }}" class="btn btn-inline btn-primary" data-toggle="tooltip" title="Edit">
                                             <i class="fa fa-edit"></i>
                                         </a>
-                                        <a href="{{ url('admin/table_content/'.$content->id) }}" class="btn btn-inline btn-info" data-toggle="tooltip" title="View">
+                                        {{-- <a href="{{ url('admin/table_content/'.$content->id) }}" class="btn btn-inline btn-info" data-toggle="tooltip" title="View">
                                             <i class="fa fa-eye"></i>
-                                        </a>
-                                        <a href="javascript:void(0)" class="btn btn-inline btn-danger delete_btn" data-toggle="tooltip" title="Delete" data-id="{{ $content->id }}" data-url="{{ url('admin/table_content/'.$content->id) }}" data-method="DELETE">
+                                        </a> --}}
+                                        {{-- <a href="javascript:void(0)" class="btn btn-inline btn-danger delete_btn" data-toggle="tooltip" title="Delete" data-id="{{ $content->id }}" data-url="{{ url('admin/table_content/'.$content->id) }}" data-method="DELETE">
                                             <i class="fa fa-trash"></i>
-                                        </a>
+                                        </a> --}}
                                     </td>
                                 </tr>
                             @endforeach

@@ -25,6 +25,18 @@ class UserManualTableContentController extends Controller
     public function index()
     {
         $chapters = UserManualChapter::get();
+
+        $chapters->map(function ($chapter) {
+            if ($chapter->chapter_id > 0) {
+                $parentChapter = UserManualChapter::where('id', $chapter->chapter_id)->first();
+                $chapter->parent_name = $parentChapter ? $parentChapter->name : 'Parent';
+            } else {
+                $chapter->parent_name = 'Parent';
+            }
+        });
+
+        // return $chapters;
+
         return view('admin.user_manual.table_contents.index', compact('chapters'));
     }
 
@@ -46,23 +58,36 @@ class UserManualTableContentController extends Controller
         return redirect()->route('admin.table_content.table_content_list')->with('success', 'Content created successfully.');
     }
 
-    public function edit(UserManualContent $userManualContent)
+    public function edit($id)
     {
-        $chapters = UserManualChapter::all();
-        return view('admin.user_manual.table_contents.edit', compact('userManualContent', 'chapters'));
+        $tableContent = UserManualChapter::where('id', $id)->first();
+
+        $chapters = UserManualChapter::get();
+
+        // return $tableContent;
+        return view('admin.user_manual.table_contents.edit', compact('chapters', 'tableContent'));
     }
 
-    public function update(Request $request, UserManualContent $userManualContent)
+    public function update(Request $request, $id)
     {
         $request->validate([
-            'manual_chapter_id' => 'required|exists:user_manual_chapters,id',
-            'content' => 'required',
-            'remarks' => 'nullable',
+            'chapter_id' => 'required',
+            'name' => 'required'
         ]);
 
-        $userManualContent->update($request->all());
+        $userManualContent = UserManualChapter::find($id);
 
-        return redirect()->route('admin.table_content.index')->with('success', 'Content updated successfully.');
+        if (!$userManualContent) {
+            return redirect()->route('admin.table_content.table_content_list')->with('error', 'Content not found.');
+        }
+
+        // update the content
+        $userManualContent->chapter_id = $request->chapter_id;
+        $userManualContent->name = $request->name;
+        $userManualContent->save();
+
+         
+        return redirect()->route('admin.table_content.table_content_list')->with('success', 'Content update successfully.');
     }
 
     public function destroy(UserManualContent $userManualContent)

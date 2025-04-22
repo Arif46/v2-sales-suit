@@ -1133,7 +1133,7 @@ Route::group(['prefix' => 'table_content', 'as' => 'table_content.'], function()
     Route::get('create', 'Admin\UserManualTableContentController@create')->name('table_content_create');
     Route::post('store', 'Admin\UserManualTableContentController@store')->name('table_content_store');
     Route::get('edit/{id}', 'Admin\UserManualTableContentController@edit')->name('table_content_edit');
-    Route::post('update/{id}', 'Admin\UserManualTableContentController@update')->name('table_content_update');
+    Route::put('update/{id}', 'Admin\UserManualTableContentController@update')->name('table_content_update');
     
     // New routes for chapter/subchapter operations
     Route::post('add-chapter', 'Admin\UserManualTableContentController@addChapter')->name('add_chapter');
