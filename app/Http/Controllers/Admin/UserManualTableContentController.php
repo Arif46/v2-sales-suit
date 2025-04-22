@@ -35,8 +35,6 @@ class UserManualTableContentController extends Controller
             }
         });
 
-        // return $chapters;
-
         return view('admin.user_manual.table_contents.index', compact('chapters'));
     }
 
@@ -64,7 +62,6 @@ class UserManualTableContentController extends Controller
 
         $chapters = UserManualChapter::get();
 
-        // return $tableContent;
         return view('admin.user_manual.table_contents.edit', compact('chapters', 'tableContent'));
     }
 
@@ -102,39 +99,5 @@ class UserManualTableContentController extends Controller
 
         return redirect()->route('admin.table_content.table_content_list')->with('success', 'Content deleted successfully.');
     }
-
-
-     // Get sub-chapters for a chapter
-    public function getSubChapters(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'chapter_id' => 'required|exists:user_manual_chapters,id'
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'success' => false,
-                'message' => $validator->errors()->first()
-            ], 422);
-        }
- 
-        try {
-            // Sub-chapters have chapter_id starting with parent chapter's id
-            $subChapters = UserManualChapter::where('chapter_id', $request->chapter_id)
-                ->get();
-
-                return response()->json([
-                'success' => true,
-                'message' => 'Sub-chapters retrieved successfully',
-                'data' => $subChapters
-            ]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Failed to get sub-chapters: ' . $e->getMessage()
-            ], 500);
-        }
-    }
-
 
 }

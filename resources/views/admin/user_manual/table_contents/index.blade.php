@@ -36,9 +36,6 @@
                         <i class="fa fa-plus"></i>
                          Create New
                      </a>
-                    {{-- <button class="btn open_modal_page submit_button ml-2" data-title="Create New User Manual" data-url="{{ route('admin.modal-get', ['name'=>'create_billing_invoice']) }}">
-                       Create New
-                    </button> --}}
                 </div>
             </div>
 
@@ -65,10 +62,12 @@
                                         <a href="{{ url('admin/table_content/edit/'.$content->id) }}" class="btn btn-inline btn-primary" data-toggle="tooltip" title="Edit">
                                             <i class="fa fa-edit"></i>
                                         </a>
-                                        {{-- <a href="{{ url('admin/table_content/'.$content->id) }}" class="btn btn-inline btn-info" data-toggle="tooltip" title="View">
-                                            <i class="fa fa-eye"></i>
-                                        </a> --}}
-                                        <a href="{{ url('admin/table_content/delete/'.$content->id) }}" class="btn btn-inline btn-primary" data-toggle="tooltip" title="Delete">
+                                      
+                                        <a href="javascript:void(0);" class="btn btn-inline btn-danger delete-button" 
+                                            data-id="{{ $content->id }}" 
+                                            data-url="{{ url('admin/table_content/delete/'.$content->id) }}" 
+                                            data-toggle="tooltip" 
+                                            title="Delete">
                                             <i class="fa fa-trash"></i>
                                         </a>
                                     </td>
@@ -82,7 +81,7 @@
                     </tbody>
                 </table>
 
-                {{-- {{$contents->appends(request()->all())->links('pagination::default')}} --}}
+                {{$chapters->appends(request()->all())->links('pagination::default')}}
 
                 </div>
             </div>
@@ -97,97 +96,32 @@
 <script src="{{ asset('/assets/js/lib/bootstrap-sweetalert/sweetalert.min.js') }}"></script>
 <script src="{{ asset('/assets/custom/select2/js/select2.full.min.js') }}"></script>
 
-
 <script type="text/javascript">
-$(document).ready(function(){
-    $('[data-toggle="tooltip"]').tooltip();
-});
 
-</script>
-<script type="text/javascript">
-$(function(){
+    $(document).ready(function () {
+        $('.delete-button').click(function (e) {
+            e.preventDefault();
+            var url = $(this).data('url');
+            var id = $(this).data('id');
 
-    // $('#filterBtn').click(function(){
-    //     //alert('ok');
-    //   if ($('input[value=""]').length > 0) {
-    //     //console.log('some fields are empty!')
-    //     pop_up_msg('some fields are empty!');
-    //     return false; 
-    //   }
-    // });
-
-    $('.payment_method').on('click', function(e){ 
-
-              var self =$(this); 
-              var id =$(this).data('id'); 
-              var change_method =$(this).data('sval');
-
-              var form_data={
-                _token:"{{ csrf_token() }}",
-                'id':id, 
-                'payment_method':change_method, 
-             }  
-             swal({
-                  title: "Are you sure?", 
-                  text: "Do you want to change method of payment ?",
-                  type: "warning",
-                  showCancelButton: true,
-                  confirmButtonClass: "btn btn-md btn-danger",
-                  cancelButtonClass: 'btn btn-md btn-light',
-                  confirmButtonText: "Yes"
-                }, function(isConfirm){
-
-                     if(isConfirm) {
-                         $.post("{{ route('admin.ajax-post', ['name'=>'payment_method'])}}" ,form_data).done(function(res){ 
-
-                              pop_up_msg(res.msg);
-                              window.location.reload();
-
-                        }).fail(function(error){
-
-                              let msg='Sorry!, form submission failed try again later.';
-
-                              if(error.responseJSON.msg){
-                                  msg=error.responseJSON.msg;
-                              }
-
-                              pop_up_msg(msg, 'error');  
-                        }); 
-                     } 
-                }); 
+            swal({
+                title: "Are you sure?",
+                text: "This action cannot be undone. Do you want to delete this entry?",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn btn-md btn-danger",
+                cancelButtonClass: "btn btn-md btn-light",
+                confirmButtonText: "Yes, delete it!",
+                closeOnConfirm: false,
+            }, function (isConfirm) {
+                if (isConfirm) {
+                    window.location.href = url;
+                }
+            });
         });
-
-    $(".date").flatpickr({
-        maxDate : "today",
-        dateFormat:"d M Y",
     });
 
-    $("#invoice_date,#expire_date,#payment_date,#renewal_date").flatpickr({
-        // maxDate : "today",
-        dateFormat:"d M Y",
-        mode: "range"
-    });
-
-    
-
-    // var expired_date_to=$("#date_to").flatpickr({
-    //     maxDate : "today",
-    //     dateFormat:"d M Y"
-    // });
-
-    // $("#date_from").flatpickr({
-    //   dateFormat: "d M Y",
-    //   maxDate: "today",
-    //   onChange:function(selectedDates, dateStr, instance){
-    //     expired_date_to.config.minDate=dateStr;
-    //     // $(".expired_date_to").flatpickr({
-    //     //     dateFormat: "d M Y",
-    //     //     minDate: dateStr
-    //     // });
-    //   }
-    // });
-
-});
 </script>
+
 @endpush
 @endsection
