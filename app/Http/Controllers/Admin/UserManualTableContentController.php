@@ -53,7 +53,17 @@ class UserManualTableContentController extends Controller
             'name' => 'required'
         ]);
 
-        UserManualChapter::create($request->all());
+        // UserManualChapter::create($request->all());
+        $admin = auth_user('admin');
+
+        $userManualContent = new UserManualChapter();
+
+        $userManualContent->chapter_id = $request->chapter_id;
+        $userManualContent->name = $request->name;
+        $userManualContent->added_by = $admin->id;
+        $userManualContent->created_at = Carbon::now();
+
+        $userManualContent->save();
 
         return redirect()->route('admin.table_content.table_content_list')->with('success', 'Content created successfully.');
     }
@@ -83,6 +93,9 @@ class UserManualTableContentController extends Controller
         // update the content
         $userManualContent->chapter_id = $request->chapter_id;
         $userManualContent->name = $request->name;
+        $userManualContent->updated_by = auth_user('admin')->id;
+        $userManualContent->updated_at = Carbon::now();
+
         $userManualContent->save();
 
          
@@ -92,6 +105,7 @@ class UserManualTableContentController extends Controller
     public function destroy($id)
     {
         $userManualContent = UserManualChapter::find($id);
+
         if (!$userManualContent) {
             return redirect()->route('admin.table_content.index')->with('error', 'Content not found.');
         }

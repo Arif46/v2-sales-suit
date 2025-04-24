@@ -24,7 +24,18 @@ class UserManualContentUploadController extends Controller
 
     public function index()
     {
-    $contents = UserManualContent::with('chapter')->paginate(10); // Change 10 as needed
+        $contents = UserManualContent::with('chapter')->paginate(10); // Change 10 as needed
+
+        $contents->getCollection()->transform(function ($content) {
+            if ($content->manual_chapter_id > 0) {
+                $parentChapter = UserManualChapter::find($content->manual_chapter_id);
+                $content->parent_name = $parentChapter ? $parentChapter->name : 'Parent';
+            } else {
+                $content->parent_name = 'Parent';
+            }
+            return $content;
+        });
+
         return view('admin.user_manual.content_upload.index', compact('contents'));
     }
 
@@ -37,17 +48,21 @@ class UserManualContentUploadController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'chapter_id' => 'required|exists:user_manual_chapters,id',
+            'chapter_id' => 'required',
+            'sub_chapter_id' => 'nullable',
             'content' => 'required',
             'remarks' => 'nullable',
         ]);
 
-        // UserManualContent::create($request->all());
+        $admin=auth_user('admin');
+
         $userManualContent = new UserManualContent();
-        $userManualContent->manual_chapter_id = $request->chapter_id;
-        $userManualContent->content = $request->content;
-        // $userManualContent->created_by = Auth::id();
-        // $userManualContent->created_at = Carbon::now();
+
+        $userManualContent->chapter_id      = $request->chapter_id;
+        $userManualContent->sub_chapter_id  = $request->sub_chapter_id;
+        $userManualContent->content         = $request->content;
+        $userManualContent->added_by        = $admin->id;
+        $userManualContent->created_at      = Carbon::now();
 
         $userManualContent->save();
 
@@ -63,12 +78,18 @@ class UserManualContentUploadController extends Controller
     public function update(Request $request, UserManualContent $userManualContent)
     {
         $request->validate([
-            'manual_chapter_id' => 'required|exists:user_manual_chapters,id',
+            'chapter_id' => 'required',
             'content' => 'required',
             'remarks' => 'nullable',
         ]);
 
-        $userManualContent->update($request->all());
+        $userManualContent->chapter_id      = $request->chapter_id;
+        $userManualContent->sub_chapter_id  = $request->sub_chapter_id;
+        $userManualContent->content         = $request->content;
+        $userManualContent->updated_at      = Carbon::now();
+        $userManualContent->updated_by      = auth_user('admin')->id;
+
+        $userManualContent->save();
 
         return redirect()->route('admin.user_manual.content_upload.index')->with('success', 'Content updated successfully.');
     }
@@ -79,77 +100,7 @@ class UserManualContentUploadController extends Controller
         return redirect()->route('admin.user_manual.content_upload.index')->with('success', 'Content deleted successfully.');
     }
 
-    // Add new chapter
-    public function addChapter(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:255|unique:user_manual_chapters,name'
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'success' => false,
-                'message' => $validator->errors()->first()
-            ], 422);
-        }
-
-        try {
-            $chapter = UserManualChapter::create([
-                'chapter_id' => '0', // 0 indicates it's a main chapter
-                'name' => $request->name
-            ]);
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Chapter added successfully',
-                'data' => $chapter
-            ]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Failed to add chapter: ' . $e->getMessage()
-            ], 500);
-        }
-    }
-
-     // Add new sub-chapter
-     public function addSubChapter(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'chapter_id' => 'required|exists:user_manual_chapters,id',
-            'name' => 'required|string|max:255|unique:user_manual_chapters,name'
-        ]);
- 
-        if ($validator->fails()) {
-            return response()->json([
-                'success' => false,
-                'message' => $validator->errors()->first()
-            ], 422);
-        }
- 
-        try 
-        {
-            // Generate a unique chapter_id for sub-chapter
-            $parentChapter = UserManualChapter::find($request->chapter_id);
-            $chapterId = $parentChapter->id . '-' . time();
-
-            $subChapter = UserManualChapter::create([
-                'chapter_id' => $chapterId,
-                'name' => $request->name
-            ]);
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Sub-chapter added successfully',
-                'data' => $subChapter
-            ]);
-        } catch (\Exception $e) {
-              return response()->json([
-                  'success' => false,
-                  'message' => 'Failed to add sub-chapter: ' . $e->getMessage()
-              ], 500);
-          }
-    }
+    
 
 
      // Get sub-chapters for a chapter
@@ -171,7 +122,7 @@ class UserManualContentUploadController extends Controller
             $subChapters = UserManualChapter::where('chapter_id', $request->chapter_id)
                 ->get();
 
-                return response()->json([
+            return response()->json([
                 'success' => true,
                 'message' => 'Sub-chapters retrieved successfully',
                 'data' => $subChapters

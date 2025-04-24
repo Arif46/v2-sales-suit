@@ -27,8 +27,8 @@
                     <thead>
                         <tr style="width: 100%;">
                             <th class="text-center">SL</th>
-                            <th class="text-center">Chapter Name</th>
-                            <th class="text-center">Sub Chapter Name </th>
+                            <th class="text-center">Name</th>
+                            <th class="text-center">Chapter Name </th>
                             <th class="text-center">Action</th>
                         </tr>
                     </thead>
@@ -38,7 +38,7 @@
                                 <tr style="width: 100%;">
                                     <td class="text-center">{{ $key + 1 }}</td>
                                     <td class="text-center">{{ $content->chapter?->name }}</td>
-                                    <td class="text-center">{{ $content->chapter?->name }}</td>
+                                    <td class="text-center">{{ $content->chapter?->parent_name }}</td>
                                     <td class="text-center">
                                         <a href="{{ url('admin/table_content/edit/'.$content->id) }}" class="btn btn-inline btn-primary" data-toggle="tooltip" title="Edit">
                                             <i class="fa fa-edit"></i>
