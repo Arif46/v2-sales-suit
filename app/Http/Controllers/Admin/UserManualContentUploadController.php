@@ -21,16 +21,23 @@ class UserManualContentUploadController extends Controller
     {
         $contents = UserManualContent::with('chapter')->paginate(10); // Change 10 as needed
 
+
         $contents->getCollection()->transform(function ($content) {
-            if ($content->manual_chapter_id > 0) {
-                $parentChapter = UserManualChapter::find($content->manual_chapter_id);
-                $content->parent_name = $parentChapter ? $parentChapter->name : 'Parent';
+            if ($content->sub_chapter_id > 0) {
+                $subChapter = UserManualChapter::find($content->sub_chapter_id);
+                $content->sub_chapter_name = $subChapter ? $subChapter->name : 'Parent';
             } else {
-                $content->parent_name = 'Parent';
+                $content->sub_chapter_name = 'Parent';
             }
+
+            $chapter = UserManualChapter::find($content->chapter_id);
+            $content->chapter_name = $chapter ? $chapter->name : '';
+    
+
             return $content;
         });
-
+        
+        
         return view('admin.user_manual.content_upload.index', compact('contents'));
     }
 
