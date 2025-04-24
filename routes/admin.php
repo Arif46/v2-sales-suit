@@ -1145,13 +1145,11 @@ Route::group(['prefix' => 'content_upload', 'as' => 'content_upload.'], function
     Route::get('create', 'Admin\UserManualContentUploadController@create')->name('content_upload_create');
     Route::post('store', 'Admin\UserManualContentUploadController@store')->name('content_upload_store');
     Route::get('edit/{id}', 'Admin\UserManualContentUploadController@edit')->name('content_upload_edit');
-    Route::post('update/{id}', 'Admin\UserManualContentUploadController@update')->name('content_upload_update');
+    Route::put('update/{id}', 'Admin\UserManualContentUploadController@update')->name('content_upload_update');
     
     // New routes for chapter/subchapter operations
-    Route::post('add-chapter', 'Admin\UserManualContentUploadController@addChapter')->name('add_chapter');
-    Route::post('add-sub-chapter', 'Admin\UserManualContentUploadController@addSubChapter')->name('add_sub_chapter');
-    Route::get('get-chapters', 'Admin\UserManualContentUploadController@getChapters')->name('get_chapters');
     Route::get('get_sub_chapters', 'Admin\UserManualContentUploadController@getSubChapters')->name('get_sub_chapters');
+    Route::get('get_sub_chapter_content', 'Admin\UserManualContentUploadController@getSubChapterContent')->name('get_sub_chapter_content');
 });
 
 

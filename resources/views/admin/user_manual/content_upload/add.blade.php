@@ -150,6 +150,12 @@
                             subChapterSelect.append(`<option value="${subChapter.id}">${subChapter.name}</option>`);
                         });
                     }
+                    $('.summernote').summernote('code', '');
+                    if (response.user_manual_content) {
+                        $('.summernote').summernote('code', response.user_manual_content['content']);
+                    } else {
+                        $('.summernote').summernote('code', '');
+                    }
                 },
                 error: function(xhr) {
                     subChapterSelect.empty();
@@ -174,6 +180,38 @@
                 subChapterSelect.append('<option value="">Select Sub Chapter</option>');
             }
         });
+
+        // When sub chapter is selected
+        $('#sub_chapter_id').change(function() {
+            var chapterId = $('#chapter_id').val();
+            var subChapterId = $(this).val();
+
+            if (!chapterId || !subChapterId) {
+                $('.summernote').summernote('code', '');
+                return;
+            }
+
+            $.ajax({
+                url: "{{ route('admin.content_upload.get_sub_chapter_content') }}",
+                type: "GET",
+                data: {
+                    chapter_id: chapterId,
+                    sub_chapter_id: subChapterId
+                },
+                success: function(response) {
+                    if (response.user_manual_content) {
+                        $('.summernote').summernote('code', response.user_manual_content['content']);
+                    } else {
+                        $('.summernote').summernote('code', '');
+                    }
+                },
+                error: function(xhr) {
+                    console.error('Error fetching sub-chapter content');
+                    $('.summernote').summernote('code', '');
+                }
+            });
+        });
+
     });
 </script>
 @endpush

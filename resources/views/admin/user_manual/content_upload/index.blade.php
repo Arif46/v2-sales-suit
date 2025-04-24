@@ -10,6 +10,25 @@
 @endpush
 <div class="page-content pr-3" style="padding-top: 90px;">
 
+    @if ($message = Session::get('success'))
+    <div class="row mb-1">
+        <div class="col-md-12">
+            <div class="alert alert-success" style="font-size: small; border-color: #e0f3e1 !important;padding: 10px;">
+              {{@$message}}
+            </div>
+        </div>
+    </div>
+    @endif
+    @if ($message = Session::get('error'))
+        <div class="row mb-1">
+            <div class="col-md-12">
+                <div class="alert alert-danger" style="font-size: small; border-color: #158a1b !important;padding: 10px;">
+                {{@$message}}
+                </div>
+            </div>
+        </div>
+    @endif
+
     <div class="container-fluid">
         <div class="row">
             <div class="col-md-12 text-right">
@@ -40,13 +59,13 @@
                                     <td class="text-center">{{ $content->chapter_name }}</td>
                                     <td class="text-center">{{ $content->sub_chapter_name }}</td>
                                     <td class="text-center">
-                                        <a href="{{ url('admin/table_content/edit/'.$content->id) }}" class="btn btn-inline btn-primary" data-toggle="tooltip" title="Edit">
+                                        <a href="{{ url('admin/content_upload/edit/'.$content->id) }}" class="btn btn-inline btn-primary" data-toggle="tooltip" title="Edit">
                                             <i class="fa fa-edit"></i>
                                         </a>
                                       
                                         <a href="javascript:void(0);" class="btn btn-inline btn-danger delete-button" 
                                             data-id="{{ $content->id }}" 
-                                            data-url="{{ url('admin/table_content/delete/'.$content->id) }}" 
+                                            data-url="{{ url('admin/content_upload/delete/'.$content->id) }}" 
                                             data-toggle="tooltip" 
                                             title="Delete">
                                             <i class="fa fa-trash"></i>

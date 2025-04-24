@@ -58,29 +58,62 @@ class UserManualContentUploadController extends Controller
 
         $admin=auth_user('admin');
 
-        $userManualContent = new UserManualContent();
+        $conditions = ['chapter_id' => $request->chapter_id];
 
-        $userManualContent->chapter_id      = $request->chapter_id;
-        $userManualContent->sub_chapter_id  = $request->sub_chapter_id;
-        $userManualContent->content         = $request->content;
-        $userManualContent->added_by        = $admin->id;
-        $userManualContent->created_at      = Carbon::now();
+        if ($request->filled('sub_chapter_id')) {
+            $conditions['sub_chapter_id'] = $request->sub_chapter_id;
+        } else {
+            $conditions['sub_chapter_id'] = null;
+        }
 
-        $userManualContent->save();
+        $existingContent = UserManualContent::firstWhere($conditions);
+
+        if ($existingContent) {
+            $this->updateManualContent($existingContent, $request->content, $admin->id);
+            return redirect()->route('admin.content_upload.content_upload_list')->with('success', 'Content updated successfully.');
+        }         
+
+        UserManualContent::create([
+            'chapter_id'     => $request->chapter_id,
+            'sub_chapter_id' => $request->sub_chapter_id,
+            'content'        => $request->content,
+            'added_by'       => $admin->id,
+            'created_at'     => now(),
+        ]);
 
         return redirect()->route('admin.content_upload.content_upload_list')->with('success', 'Content created successfully.');
     }
 
-    public function edit(UserManualContent $userManualContent)
+    public function edit($id)
     {
-        $chapters = UserManualChapter::all();
-        return view('admin.user_manual.content_upload.edit', compact('userManualContent', 'chapters'));
+        $userManualContent = UserManualContent::where('id', $id)->first();
+
+        if (!$userManualContent) {
+            return redirect()->route('admin.user_manual.content_upload.index')->with('error', 'Content not found.');
+        }
+
+        $chapters = UserManualChapter::where('chapter_id', '0')->get();
+        // $subChapters = UserManualChapter::where('chapter_id', '>' , 0)->get();
+
+        $selectedSubChapter = null;
+        if ($userManualContent->sub_chapter_id) {
+            $selectedSubChapter = UserManualChapter::find($userManualContent->sub_chapter_id);
+        }
+
+        return view('admin.user_manual.content_upload.edit', compact('userManualContent', 'chapters', 'selectedSubChapter'));
     }
 
-    public function update(Request $request, UserManualContent $userManualContent)
+    public function update(Request $request, $id)
     {
+        $userManualContent = UserManualContent::find($id);
+
+        if (!$userManualContent) {
+            return redirect()->route('admin.user_manual.content_upload.content_upload_list')->with('error', 'Content not found.');
+        }
+
         $request->validate([
             'chapter_id' => 'required',
+            'sub_chapter_id' => 'nullable',
             'content' => 'required',
             'remarks' => 'nullable',
         ]);
@@ -88,18 +121,18 @@ class UserManualContentUploadController extends Controller
         $userManualContent->chapter_id      = $request->chapter_id;
         $userManualContent->sub_chapter_id  = $request->sub_chapter_id;
         $userManualContent->content         = $request->content;
-        $userManualContent->updated_at      = Carbon::now();
         $userManualContent->updated_by      = auth_user('admin')->id;
+        $userManualContent->updated_at      = Carbon::now();
 
         $userManualContent->save();
 
-        return redirect()->route('admin.user_manual.content_upload.index')->with('success', 'Content updated successfully.');
+        return redirect()->route('admin.content_upload.content_upload_list')->with('success', 'Content updated successfully.');
     }
 
     public function destroy(UserManualContent $userManualContent)
     {
         $userManualContent->delete();
-        return redirect()->route('admin.user_manual.content_upload.index')->with('success', 'Content deleted successfully.');
+        return redirect()->route('admin.content_upload.index')->with('success', 'Content deleted successfully.');
     }
 
     
@@ -124,10 +157,23 @@ class UserManualContentUploadController extends Controller
             $subChapters = UserManualChapter::where('chapter_id', $request->chapter_id)
                 ->get();
 
+            // count the number of sub-chapters
+            $subChaptersCount = $subChapters->count();
+
+            if ($subChaptersCount == 0) {
+                
+                $userManualContent = UserManualContent::where('chapter_id', $request->chapter_id)
+                    ->where('sub_chapter_id', null)
+                    ->first();
+
+            }
+
             return response()->json([
                 'success' => true,
                 'message' => 'Sub-chapters retrieved successfully',
-                'data' => $subChapters
+                'data' => $subChapters,
+                'sub_chapters_count' => $subChaptersCount,
+                'user_manual_content' => isset($userManualContent) ? $userManualContent : null
             ]);
         } catch (\Exception $e) {
             return response()->json([
@@ -135,6 +181,49 @@ class UserManualContentUploadController extends Controller
                 'message' => 'Failed to get sub-chapters: ' . $e->getMessage()
             ], 500);
         }
+    }
+
+
+     // Get sub-chapters for a chapter
+    public function getSubChapterContent(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+        'chapter_id' => 'required',
+        'sub_chapter_id' => 'required',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'message' => $validator->errors()->first()
+            ], 422);
+        }
+
+        try {
+        $userManualContent = UserManualContent::where('chapter_id', $request->chapter_id)
+            ->where('sub_chapter_id', $request->sub_chapter_id)
+            ->first();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Sub-chapter Content retrieved successfully',
+                'user_manual_content' => isset($userManualContent) ? $userManualContent : null
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to get sub-chapters: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+
+    private function updateManualContent($contentModel, $content, $adminId)
+    {
+        $contentModel->content = $content;
+        $contentModel->updated_by = $adminId;
+        $contentModel->updated_at = Carbon::now();
+        $contentModel->save();
     }
 
 
