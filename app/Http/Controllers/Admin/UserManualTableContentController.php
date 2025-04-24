@@ -24,19 +24,21 @@ class UserManualTableContentController extends Controller
 
     public function index()
     {
-        $chapters = UserManualChapter::get();
-
-        $chapters->map(function ($chapter) {
+        $chapters = UserManualChapter::paginate(50); // Change 10 to any number per page
+    
+        $chapters->getCollection()->transform(function ($chapter) {
             if ($chapter->chapter_id > 0) {
-                $parentChapter = UserManualChapter::where('id', $chapter->chapter_id)->first();
+                $parentChapter = UserManualChapter::find($chapter->chapter_id);
                 $chapter->parent_name = $parentChapter ? $parentChapter->name : 'Parent';
             } else {
                 $chapter->parent_name = 'Parent';
             }
+            return $chapter;
         });
-
+    
         return view('admin.user_manual.table_contents.index', compact('chapters'));
     }
+    
 
     public function create()
     {

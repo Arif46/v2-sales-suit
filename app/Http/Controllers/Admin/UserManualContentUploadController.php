@@ -24,7 +24,7 @@ class UserManualContentUploadController extends Controller
 
     public function index()
     {
-        $contents = UserManualContent::with('chapter')->get();
+        $contents = UserManualContent::with('chapter')->paginate(50); // Change 10 as needed
         return view('admin.user_manual.content_upload.index', compact('contents'));
     }
 

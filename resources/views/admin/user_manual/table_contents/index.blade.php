@@ -7,6 +7,36 @@
 
 <link rel="stylesheet" href="{{ asset('/assets/custom/select2/css/select2.css') }}">
 
+<style type="text/css">
+    table.table-bordered.dataTable tbody th, table.table-bordered.dataTable tbody td{
+        padding: 2px 10px;
+    }
+
+    .pagination{
+        display: flex;
+        margin: 20px 0px 10px;
+    }
+    .pagination li {
+        padding: 3px 7px;
+    }
+    ul.pagination li {
+        display: inline;
+        font-size: 13px;
+        font-weight: 600;
+    }
+    ul.pagination li.active{
+        border-radius: unset;
+        margin: unset;
+        padding: 3px 11px;
+        background: #00a8ff;
+        color: #ffffff;
+    }
+    ul.pagination li a{
+        color: black;
+    }
+    
+</style>
+
 @endpush
 <div class="page-content pr-3" style="padding-top: 90px;">
     @if ($message = Session::get('success'))
