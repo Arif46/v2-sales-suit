@@ -2,15 +2,10 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Exports\InvoicePdf;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Auth;
-use Session;
 use Carbon\Carbon;
-use Rap2hpoutre\FastExcel\FastExcel;
-use Maatwebsite\Excel\Facades\Excel;
-use PDF;
 use App\Models\UserManualContent;
 use App\Models\UserManualChapter;
 use Illuminate\Support\Facades\Validator;
