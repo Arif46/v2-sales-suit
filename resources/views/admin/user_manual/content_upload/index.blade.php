@@ -62,7 +62,7 @@
                     </tbody>
                 </table>
 
-                {{-- {{$contents->appends(request()->all())->links('pagination::default')}} --}}
+                {{$contents->appends(request()->all())->links('pagination::default')}}
 
                 </div>
             </div>
