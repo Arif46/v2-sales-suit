@@ -59,14 +59,12 @@
                                     <td class="text-center">{{ $key + 1 }}</td>
                                     <td class="text-center">{{ $content->chapter_name }}</td>
                                     <td class="text-center">{{ $content->sub_chapter_name }}</td>
-                                    {{-- <td class="text-center">{{ $content->content }}</td> --}}
-                                    {{-- <td class="text-center">{{ \Illuminate\Support\Str::limit($content->content, 100) }}</td> --}}
                                     @php
                                         $words = explode(' ', strip_tags($content->content));
                                         $limitedWords = implode(' ', array_slice($words, 0, 20));
                                     @endphp
 
-                                    <td class="text-center" style="text-align: left;">{{ $limitedWords }}{{ count($words) > 20 ? '...' : '' }}</td>
+                                    <td class="text-left" style="text-align: left;">{{ $limitedWords }}{{ count($words) > 20 ? '...' : '' }}</td>
 
 
                                     <td class="text-center">
