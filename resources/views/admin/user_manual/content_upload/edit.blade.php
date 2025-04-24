@@ -49,18 +49,12 @@
                     <div class="col-lg-6">
                         <fieldset class="form-group">
                             <label class="form-label semibold">Sub Chapter</label>
-                            {{-- <select class="form-control" name="sub_chapter_id" id="sub_chapter_id">
-                                <option value="">Select Sub Chapter</option>
-                                @if($userManualContent->sub_chapter_id)
-                                    <option value="{{ $userManualContent->sub_chapter_id }}" selected>Selected Sub Chapter</option>
-                                @endif
-                            </select> --}}
                             <select class="form-control" name="sub_chapter_id" id="sub_chapter_id">
                                 <option value="">Select Sub Chapter</option>
-                                @if($selectedSubChapter)
-                                    <option value="{{ $selectedSubChapter->id }}" selected>{{ $selectedSubChapter->name }}</option>
-                                @endif
-                            </select>
+                                @foreach($subChapters as $chapter)
+                                    <option value="{{ $chapter->id }}" {{ $chapter->chapter_id == $userManualContent->chapter_id ? 'selected' : '' }}>{{ $chapter->name }}</option>
+                                @endforeach
+                            </select>                            
                         </fieldset>
                     </div>
                 </div>
@@ -98,22 +92,26 @@
         $('.summernote').summernote({ height: 300 });
 
         $('#chapter_id').change(function () {
+            alert('shahin');
             var chapterId = $(this).val();
             let subChapterSelect = $('#sub_chapter_id');
+            var subchapter_id = $('#sub_chapter_id').val();
             subChapterSelect.empty().append('<option value="">Loading...</option>').prop('disabled', true);
 
             if (chapterId) {
                 $.ajax({
                     url: "{{ route('admin.content_upload.get_sub_chapters') }}",
                     type: 'GET',
-                    data: { chapter_id: chapterId },
+                    data: { 
+                        chapter_id: chapterId,
+                        sub_chapter_id: subchapter_id // Pass the selected sub chapter ID
+                     },
                     success: function (response) {
                         subChapterSelect.empty().append('<option value="">Select Sub Chapter</option>');
                         response.data.forEach(function (item) {
                             subChapterSelect.append(`<option value="${item.id}">${item.name}</option>`);
                         });
                         // response.user_manual_content if exists then set to textarea
-                        // $('.summernote').summernote('code', '');
                         if (response.user_manual_content) {
                             $('.summernote').summernote('code', response.user_manual_content['content']);
                         } else {
@@ -131,43 +129,90 @@
         });
 
         // Optional: Preload sub chapters if a sub_chapter_id already exists
-        @if($userManualContent->sub_chapter_id)
-            $('#chapter_id').trigger('change');
-        @endif
+        // @if($userManualContent->sub_chapter_id)
+        //     $('#chapter_id').trigger('change');
+        // @endif
     });
 
-    $(document).ready(function () {
-        const selectedSubChapterId = "{{ $userManualContent->sub_chapter_id }}";
-        console.log(selectedSubChapterId);
-        const chapterId = $('#chapter_id').val();
+    // $(document).ready(function () {
+    //     const selectedSubChapterId = "{{ $userManualContent->sub_chapter_id }}";
+    //     console.log(selectedSubChapterId);
+    //     const chapterId = $('#chapter_id').val();
+    //     var subchapter_id = $('#sub_chapter_id').val();
+
+    //     if (chapterId) {
+    //         $.ajax({
+    //             url: "{{ route('admin.content_upload.get_sub_chapters') }}",
+    //             type: 'GET',
+    //             data: { 
+    //                 chapter_id: chapterId,
+    //                 sub_chapter_id: 6 // Pass the selected sub chapter ID
+    //             },
+    //             success: function (response) {
+    //                 let subChapterSelect = $('#sub_chapter_id');
+    //                 subChapterSelect.empty().append('<option value="">Select Sub Chapter</option>');
+    //                 response.data.forEach(function (item) {
+    //                     const isSelected = item.id == selectedSubChapterId ? 'selected' : '';
+    //                     subChapterSelect.append(`<option value="${item.id}" ${isSelected}>${item.name}</option>`);
+    //                 });
+
+    //                 // $('.summernote').summernote('code', '');
+    //                 if (response.user_manual_content) {
+    //                     $('.summernote').summernote('code', response.user_manual_content['content']);
+    //                 } else {
+    //                     $('.summernote').summernote('code', '');
+    //                 }
+    //             }
+    //         });
+    //     }
+    // });
+
+    
+</script>
+
+<script type="text/javascript">
+    $('#chapter_id').change(function () {
+        $('.summernote').summernote({ height: 300 });
+
+        var chapterId = $(this).val();
+        let subChapterSelect = $('#sub_chapter_id');
+        var subchapter_id = $('#sub_chapter_id').val();
+        subChapterSelect.empty().append('<option value="">Loading...</option>').prop('disabled', true);
 
         if (chapterId) {
             $.ajax({
                 url: "{{ route('admin.content_upload.get_sub_chapters') }}",
                 type: 'GET',
-                data: { chapter_id: chapterId },
+                data: { 
+                    chapter_id: chapterId,
+                    sub_chapter_id: subchapter_id // Pass the selected sub chapter ID
+                    },
                 success: function (response) {
-                    let subChapterSelect = $('#sub_chapter_id');
                     subChapterSelect.empty().append('<option value="">Select Sub Chapter</option>');
                     response.data.forEach(function (item) {
-                        const isSelected = item.id == selectedSubChapterId ? 'selected' : '';
-                        subChapterSelect.append(`<option value="${item.id}" ${isSelected}>${item.name}</option>`);
+                        subChapterSelect.append(`<option value="${item.id}">${item.name}</option>`);
                     });
-
-                    // $('.summernote').summernote('code', '');
+                    // response.user_manual_content if exists then set to textarea
                     if (response.user_manual_content) {
                         $('.summernote').summernote('code', response.user_manual_content['content']);
                     } else {
                         $('.summernote').summernote('code', '');
                     }
+                },
+                complete: function () {
+                    subChapterSelect.prop('disabled', false);
+                },
+                error: function () {
+                    subChapterSelect.empty().append('<option value="">Error loading</option>');
                 }
             });
         }
     });
 
+
      // When sub chapter is selected
      $('#sub_chapter_id').change(function() {
-            alert('Sub Chapter ID changed');
+        $('.summernote').summernote({ height: 300 });
             var chapterId = $('#chapter_id').val();
             var subChapterId = $(this).val();
 
@@ -175,6 +220,7 @@
                 $('.summernote').summernote('code', '');
                 return;
             }
+            // alert('shahin');
 
             $.ajax({
                 url: "{{ route('admin.content_upload.get_sub_chapter_content') }}",
@@ -196,7 +242,12 @@
                 }
             });
         });
+
+
 </script>
+
+
+
 @endpush
 
 @endsection

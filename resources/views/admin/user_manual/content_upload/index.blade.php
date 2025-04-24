@@ -46,8 +46,9 @@
                     <thead>
                         <tr style="width: 100%;">
                             <th class="text-center">SL</th>
-                            <th class="text-center">Name</th>
-                            <th class="text-center">Chapter Name </th>
+                            <th class="text-center">Chapter Name</th>
+                            <th class="text-center">Sub Chapter Name </th>
+                            <th class="text-center">Content </th>
                             <th class="text-center">Action</th>
                         </tr>
                     </thead>
@@ -58,6 +59,9 @@
                                     <td class="text-center">{{ $key + 1 }}</td>
                                     <td class="text-center">{{ $content->chapter_name }}</td>
                                     <td class="text-center">{{ $content->sub_chapter_name }}</td>
+                                    {{-- <td class="text-center">{{ $content->content }}</td> --}}
+                                    <td class="text-center">{{ \Illuminate\Support\Str::limit($content->content, 100) }}</td>
+
                                     <td class="text-center">
                                         <a href="{{ url('admin/content_upload/edit/'.$content->id) }}" class="btn btn-inline btn-primary" data-toggle="tooltip" title="Edit">
                                             <i class="fa fa-edit"></i>
