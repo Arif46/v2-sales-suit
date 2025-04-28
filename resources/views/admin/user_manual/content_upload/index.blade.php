@@ -35,7 +35,7 @@
                 <div class="top_btn_part">
                     <a href="{{ url('admin/content_upload/create') }}" class="btn btn-inline btn-secondary pull-right">
                         <i class="fa fa-plus"></i>
-                        Create New
+                        Add Content
                      </a>
                 </div>
             </div>

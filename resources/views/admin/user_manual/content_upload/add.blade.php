@@ -10,7 +10,7 @@
             <div class="tbl">
                 <div class="tbl-row">
                     <div class="tbl-cell">
-                        <h3>User Manual Entry</h3>
+                        <h3>User Manual Management</h3>
                         <ol class="breadcrumb breadcrumb-simple">
                             <li>
                                 <a href="{{ url('admin/content_upload/list') }}">User Manual List</a>

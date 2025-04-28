@@ -11,7 +11,7 @@
             <div class="tbl">
                 <div class="tbl-row">
                     <div class="tbl-cell">
-                        <h3>Edit User Manual</h3>
+                        <h3>User Manual Management</h3>
                         <ol class="breadcrumb breadcrumb-simple">
                             <li><a href="{{ route('admin.content_upload.content_upload_list') }}">User Manual List</a></li>
                             <li class="active">Edit Manual</li>
