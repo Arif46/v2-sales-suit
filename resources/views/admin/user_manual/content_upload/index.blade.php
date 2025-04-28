@@ -1,9 +1,105 @@
 @extends('admin.layouts.admin')
 
 @section('content')
+
 @push('css-head')
 <link rel="stylesheet" href="{{ asset('/assets/css/lib/bootstrap-sweetalert/sweetalert.css') }}">
+<style type="text/css">
+   
+    .search_filter_box {
+        width: 100%;
+        float: left;
+        padding: 15px 15px 15px 15px;
+        background: #fbfbfb !important;
+        margin-bottom: 15px;
+        border-radius: 5px;
+    }
+    .search_filter_box .form-group {
+        margin-right: 8px;
+        margin-bottom: 0px;
+    }
 
+    .form-control {
+        font-size: 13px;
+    }
+    select.form-control:not([size]):not([multiple]){
+        height: 33px !important;
+    }
+   
+     .filter_top_part {
+        background: #dedbf1;
+        border-radius: 0.25rem;
+        padding: 10px 10px 15px;
+    }
+
+    .filter_top_part .form-label {
+        color: #5d5d5d !important;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .filter_top_part .form-group {
+        margin-bottom: 0;
+    }
+
+    .box-white{
+     float: unset;
+    }
+
+
+      .cancel_button {
+          background-color: #ffc107;
+          border-width: 1px;
+          border-color: #ffc107;
+          color: #fff;
+          border-radius: 30px;
+          padding: 0 15px;
+          height: 28px;
+          font-size: .9rem;
+          margin-right: 8px !important;
+      }
+
+
+      .top_btn_part{
+        display: flex;
+        margin-left: auto;
+        width: fit-content;
+        top: -12px;
+        position: relative;
+      }
+      .dateNicon input{
+        background: #fff !important;
+        border-right: none;
+    }
+    .list_table .round_btn_groups {
+        display: flex;
+        justify-content: center;
+    }
+    .list_table .round_btn_groups .action_dropdown {
+        margin: 0 4px;
+    }
+    
+    .pagination li {
+        min-width: 20px;
+        min-height: 20px;
+        padding: 3px 10px;
+        text-align: center;
+        font-size: 14px;
+        margin: 0 4px;
+        background: #dedbf1;
+    }
+    .pagination li.active{
+        background: #2e1153;
+        color: #fff;
+    }
+    .pagination li:first-child, .pagination li:last-child{
+        background: #f5f4fd;
+    }
+    .pagination{
+        display: flex;
+        margin: 20px 0 10px !important;
+    }
+</style>
 
 <link rel="stylesheet" href="{{ asset('/assets/custom/select2/css/select2.css') }}">
 
@@ -31,6 +127,68 @@
 
     <div class="container-fluid">
         <div class="row">
+
+            <div class="col-md-12">
+                <form action="{{ url()->current() }}" method="GET" id="filterBtn">
+                    <div class="box-white" style="margin-bottom: 25px; border-radius: 4px; padding: 0px;">
+                        <div class="filter_top_part" style="border-bottom-left-radius: 0; border-bottom-right-radius: 0;">
+                        <input type="hidden" name="search" value="search" class="d-none">
+                        
+                        <div class="form-row mt-2">
+                            
+                            <div class="col-md-3 form-group">
+                                <label class="form-label">  Chapter Name  </label>
+                                <select id="chapter_id" name="chapter_id" class="form-control">
+                                    <option value="" disabled="" selected="">Select Chapter</option>
+                                    @foreach($chapters as $id=>$item)
+                                    <option value="{{$item->id}}"  {{ old('chapter_id', request()->chapter_id) == $item->id ? 'selected' : '' }}>{{$item->name}}</option>
+                                    @endforeach                                      
+                                </select>
+                            </div>
+
+                            <div class="col-md-3 form-group">
+                                <label class="form-label">   Sub Chapter Name  </label>
+                                <select id="sub_chapter_id" name="sub_chapter_id" class="form-control"> 
+                                    <option selected="" value="">Select Sub Chapter</option>
+                                    @if(old('chapter_id', request()->chapter_id)) 
+                                    @foreach($subChapters as $subChapter)
+                                        <option value="{{ $subChapter->id }}" {{ old('sub_chapter_id', request()->sub_chapter_id) == $subChapter->id ? 'selected' : '' }}>
+                                            {{ $subChapter->name }}
+                                        </option>
+                                    @endforeach
+                                @endif
+                                </select>
+                            </div>
+
+                            <div class="col-md-3 form-group mt-4 ml-2">
+                                <div class="left text-left">
+                                    <button type="submit" class="btn submit_button mr-1">Search</button>
+                                    <a href="{{ url()->current() }}" class="btn cancel_button tooltips" title="" data-original-title="Refresh" aria-describedby="tooltip113250">
+                                      <i class="fa fa-refresh" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                              
+                          </div>
+                         
+
+                        {{-- <hr class="m-0 mb-2">   
+                        <div class="counter_part my-1 px-2 pb-2">
+                          <div class="left">
+                             
+                          </div>
+                          <div class="right text-right">
+                              <button type="submit" class="btn submit_button mr-1">Search</button>
+                              <a href="{{ url()->current() }}" class="btn cancel_button tooltips" title="" data-original-title="Refresh" aria-describedby="tooltip113250">
+                                <i class="fa fa-refresh" aria-hidden="true"></i>
+                              </a>
+                          </div>
+                        </div> --}}
+                    </div>
+                </form> 
+            </div>
+
+
             <div class="col-md-12 text-right">
                 <div class="top_btn_part">
                     <a href="{{ url('admin/content_upload/create') }}" class="btn btn-inline btn-secondary pull-right">
@@ -135,94 +293,71 @@
 <script src="{{ asset('/assets/js/lib/bootstrap-sweetalert/sweetalert.min.js') }}"></script>
 <script src="{{ asset('/assets/custom/select2/js/select2.full.min.js') }}"></script>
 
-
-<script type="text/javascript">
-$(document).ready(function(){
-    $('[data-toggle="tooltip"]').tooltip();
-});
+<script>
+    let oldChapterId = @json(old('chapter_id', request()->chapter_id));
+    let oldSubChapterId = @json(old('sub_chapter_id', request()->sub_chapter_id));
 </script>
+
 <script type="text/javascript">
 $(function(){
 
-    // $('#filterBtn').click(function(){
-    //     //alert('ok');
-    //   if ($('input[value=""]').length > 0) {
-    //     //console.log('some fields are empty!')
-    //     pop_up_msg('some fields are empty!');
-    //     return false; 
-    //   }
-    // });
+    function loadSubChapters(chapterId) 
+    {
+        if (!chapterId) return;
 
-    $('.payment_method').on('click', function(e){ 
+        let subChapterSelect = $('#sub_chapter_id');
 
-              var self =$(this); 
-              var id =$(this).data('id'); 
-              var change_method =$(this).data('sval');
+        // Show loading state
+        subChapterSelect.empty();
+        subChapterSelect.prop('disabled', true);
+        subChapterSelect.append('<option value="">Loading sub-chapters...</option>');
 
-              var form_data={
-                _token:"{{ csrf_token() }}",
-                'id':id, 
-                'payment_method':change_method, 
-             }  
-             swal({
-                  title: "Are you sure?", 
-                  text: "Do you want to change method of payment ?",
-                  type: "warning",
-                  showCancelButton: true,
-                  confirmButtonClass: "btn btn-md btn-danger",
-                  cancelButtonClass: 'btn btn-md btn-light',
-                  confirmButtonText: "Yes"
-                }, function(isConfirm){
+        $.ajax({
+            url: "{{ route('admin.content_upload.get_sub_chapters') }}",
+            type: "GET",
+            data: { chapter_id: chapterId },
+            success: function(response) {
+                subChapterSelect.empty();
+                subChapterSelect.append('<option value="">Select Sub Chapter</option>');
 
-                     if(isConfirm) {
-                         $.post("{{ route('admin.ajax-post', ['name'=>'payment_method'])}}" ,form_data).done(function(res){ 
-
-                              pop_up_msg(res.msg);
-                              window.location.reload();
-
-                        }).fail(function(error){
-
-                              let msg='Sorry!, form submission failed try again later.';
-
-                              if(error.responseJSON.msg){
-                                  msg=error.responseJSON.msg;
-                              }
-
-                              pop_up_msg(msg, 'error');  
-                        }); 
-                     } 
-                }); 
+                if (response.data && response.data.length > 0) {
+                    response.data.forEach(function(subChapter) {
+                        console.log(oldSubChapterId);
+                        let selected = subChapter.id == oldSubChapterId ? 'selected' : '';
+                        subChapterSelect.append(`<option value="${subChapter.id}" ${selected}>${subChapter.name}</option>`);
+                    });
+                }
+            },
+            error: function(xhr) {
+                subChapterSelect.empty();
+                subChapterSelect.append('<option value="">Error loading sub-chapters</option>');
+                console.error('Error loading sub-chapters');
+            },
+            complete: function() {
+                subChapterSelect.prop('disabled', false);
+            }
         });
+    }
 
-    $(".date").flatpickr({
-        maxDate : "today",
-        dateFormat:"d M Y",
+    $(document).ready(function() {
+        let chapterId = $('#chapter_id').val();
+        if (chapterId && chapterId !== '0') {
+            loadSubChapters(chapterId);
+        }
     });
 
-    $("#invoice_date,#expire_date,#payment_date,#renewal_date").flatpickr({
-        // maxDate : "today",
-        dateFormat:"d M Y",
-        mode: "range"
+    $('#chapter_id').change(function() {
+        var chapterId = $(this).val();
+        if (chapterId && chapterId !== '0') {
+            loadSubChapters(chapterId);
+        } else {
+            // Clear sub-chapter dropdown if no chapter is selected
+            let subChapterSelect = $('#sub_chapter_id');
+            subChapterSelect.empty();
+            subChapterSelect.append('<option value="">Select Sub Chapter</option>');
+        }
     });
 
-    
-
-    // var expired_date_to=$("#date_to").flatpickr({
-    //     maxDate : "today",
-    //     dateFormat:"d M Y"
-    // });
-
-    // $("#date_from").flatpickr({
-    //   dateFormat: "d M Y",
-    //   maxDate: "today",
-    //   onChange:function(selectedDates, dateStr, instance){
-    //     expired_date_to.config.minDate=dateStr;
-    //     // $(".expired_date_to").flatpickr({
-    //     //     dateFormat: "d M Y",
-    //     //     minDate: dateStr
-    //     // });
-    //   }
-    // });
 
 });
 </script>

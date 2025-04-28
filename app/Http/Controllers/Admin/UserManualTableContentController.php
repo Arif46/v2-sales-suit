@@ -17,10 +17,31 @@ class UserManualTableContentController extends Controller
         $this->middleware('admin');
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $chapters = UserManualChapter::paginate(50); // Change 10 to any number per page
+        // $chapters = UserManualChapter::paginate(50); // Change 10 to any number per page
+
+        // Capture the search parameters
+        $chapterId = $request->get('chapter_id');
+        $subChapterId = $request->get('sub_chapter_id');
+
+        // Start the query for UserManualContent
+        $query = UserManualChapter::query();
+
     
+        // Apply chapter_id filter
+        if ($chapterId) {
+            $query->where('chapter_id', $chapterId);
+        }
+
+         // Apply sub_chapter_id filter
+        if ($subChapterId) {
+            $query->where('id', $subChapterId);
+        }
+
+        // Paginate the results (adjust pagination as needed)
+        $chapters = $query->paginate(30);
+   
         $chapters->getCollection()->transform(function ($chapter) {
             if ($chapter->chapter_id > 0) {
                 $parentChapter = UserManualChapter::find($chapter->chapter_id);
@@ -30,8 +51,10 @@ class UserManualTableContentController extends Controller
             }
             return $chapter;
         });
+
+        $chapterList = UserManualChapter::where('chapter_id', '0')->get();
     
-        return view('admin.user_manual.table_contents.index', compact('chapters'));
+        return view('admin.user_manual.table_contents.index', compact('chapters', 'chapterList'));
     }
     
 

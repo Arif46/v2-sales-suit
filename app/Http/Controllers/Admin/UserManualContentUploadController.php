@@ -17,10 +17,30 @@ class UserManualContentUploadController extends Controller
         $this->middleware('admin');
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $contents = UserManualContent::with('chapter')->paginate(10); // Change 10 as needed
+        // $contents = UserManualContent::with('chapter')->paginate(10); // Change 10 as needed
 
+        // Capture the search parameters
+        $chapterId = $request->get('chapter_id');
+        $subChapterId = $request->get('sub_chapter_id');
+
+        // Start the query for UserManualContent
+        $query = UserManualContent::with('chapter');
+
+    
+        // Apply chapter_id filter
+        if ($chapterId) {
+            $query->where('chapter_id', $chapterId);
+        }
+
+         // Apply sub_chapter_id filter
+        if ($subChapterId) {
+            $query->where('sub_chapter_id', $subChapterId);
+        }
+
+        // Paginate the results (adjust pagination as needed)
+        $contents = $query->paginate(30);
 
         $contents->getCollection()->transform(function ($content) {
             if ($content->sub_chapter_id > 0) {
@@ -33,20 +53,18 @@ class UserManualContentUploadController extends Controller
             $chapter = UserManualChapter::find($content->chapter_id);
             $content->chapter_name = $chapter ? $chapter->name : '';
 
-            // Get the 'created_by' and 'updated_by' names from the Admins table
             $createdBy = $content->created_by ? \App\Models\Admin::find($content->created_by) : null;
             $updatedBy = $content->updated_by ? \App\Models\Admin::find($content->updated_by) : null;
 
             $content->created_by_name = $createdBy ? $createdBy->name : 'N/A';
             $content->updated_by_name = $updatedBy ? $updatedBy->name : 'N/A';
 
-    
-
             return $content;
         });
+
+        $chapters = UserManualChapter::where('chapter_id', '0')->get();
         
-        
-        return view('admin.user_manual.content_upload.index', compact('contents'));
+        return view('admin.user_manual.content_upload.index', compact('contents', 'chapters'));
     }
 
     public function create()
