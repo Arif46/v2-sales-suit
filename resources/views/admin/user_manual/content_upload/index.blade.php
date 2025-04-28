@@ -43,51 +43,70 @@
             <div class="col-md-12">
                 <div class="list_tbl_back">
                     <table class="table table-bordered list_table">
-                    <thead>
-                        <tr style="width: 100%;">
-                            <th class="text-center">SL</th>
-                            <th class="text-center">Chapter Name</th>
-                            <th class="text-center">Sub Chapter Name </th>
-                            <th class="text-center">Content </th>
-                            <th class="text-center">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @if($contents->count() > 0)
-                            @foreach($contents as $key => $content)
-                                <tr style="width: 100%;">
-                                    <td class="text-center">{{ $key + 1 }}</td>
-                                    <td class="text-center">{{ $content->chapter_name }}</td>
-                                    <td class="text-center">{{ $content->sub_chapter_name }}</td>
-                                    @php
-                                        $words = explode(' ', strip_tags($content->content));
-                                        $limitedWords = implode(' ', array_slice($words, 0, 20));
-                                    @endphp
-
-                                    <td class="text-left" style="text-align: left;">{{ $limitedWords }}{{ count($words) > 20 ? '...' : '' }}</td>
-
-
-                                    <td class="text-center">
-                                        <a href="{{ url('admin/content_upload/edit/'.$content->id) }}" class="btn btn-inline btn-primary" data-toggle="tooltip" title="Edit">
-                                            <i class="fa fa-edit"></i>
-                                        </a>
-                                      
-                                        <a href="javascript:void(0);" class="btn btn-inline btn-danger delete-button" 
-                                            data-id="{{ $content->id }}" 
-                                            data-url="{{ url('admin/content_upload/delete/'.$content->id) }}" 
-                                            data-toggle="tooltip" 
-                                            title="Delete">
-                                            <i class="fa fa-trash"></i>
-                                        </a>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        @else
+                        <thead class="thead-dark">
                             <tr style="width: 100%;">
-                                <td colspan="4" class="text-center">No data found</td>
+                                <th class="text-center">SL</th>
+                                <th class="text-center">Chapter Name</th>
+                                <th class="text-center">Sub Chapter Name</th>
+                                <th class="text-center">Content</th>
+                                <th class="text-center">Added/Updated By</th>
+                                <th class="text-center">Added/Updated Time</th>
+                                <th class="text-center">Action</th>
                             </tr>
-                        @endif
-                    </tbody>
+                        </thead>
+                        <tbody>
+                            @if($contents->count() > 0)
+                                @foreach($contents as $key => $content)
+                                    <tr style="width: 100%;">
+                                        <td class="text-center">{{ $key + 1 }}</td>
+                                        <td class="text-center">{{ $content->chapter_name }}</td>
+                                        <td class="text-center">{{ $content->sub_chapter_name }}</td>
+                    
+                                        @php
+                                            $words = explode(' ', strip_tags($content->content));
+                                            $limitedWords = implode(' ', array_slice($words, 0, 20));
+                                        @endphp
+                                        <td class="text-left" style="text-align: left;">
+                                            {{ $limitedWords }}{{ count($words) > 20 ? '...' : '' }}
+                                        </td>
+                    
+                                        <td class="text-center">
+                                            {{ $content->updated_by ?? $content->created_by ?? 'N/A' }}
+                                        </td>
+                    
+                                        <td class="text-center">
+                                            @if($content->updated_at)
+                                                {{ $content->updated_at->format('d M Y, h:i A') }}
+                                            @elseif($content->created_at)
+                                                {{ $content->created_at->format('d M Y, h:i A') }}
+                                            @else
+                                                N/A
+                                            @endif
+                                        </td>
+                    
+                                        <td class="text-center">
+                                            <a href="{{ url('admin/content_upload/edit/'.$content->id) }}" class="btn btn-sm btn-primary" data-toggle="tooltip" title="Edit">
+                                                <i class="fa fa-edit"></i>
+                                            </a>
+                    
+                                            <a href="javascript:void(0);" class="btn btn-sm btn-danger delete-button" 
+                                                data-id="{{ $content->id }}" 
+                                                data-url="{{ url('admin/content_upload/delete/'.$content->id) }}" 
+                                                data-toggle="tooltip" 
+                                                title="Delete">
+                                                <i class="fa fa-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            @else
+                                <tr style="width: 100%;">
+                                    <td colspan="7" class="text-center">No data found</td>
+                                </tr>
+                            @endif
+                        </tbody>
+                    </table>
+                    
                 </table>
 
                 {{$contents->appends(request()->all())->links('pagination::default')}}
