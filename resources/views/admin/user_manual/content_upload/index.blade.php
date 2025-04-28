@@ -46,11 +46,10 @@
                         <thead class="thead-dark">
                             <tr style="width: 100%;">
                                 <th class="text-center">SL</th>
-                                <th class="text-center">Chapter Name</th>
-                                <th class="text-center">Sub Chapter Name</th>
+                                <th class="text-center">Name</th>
+                                {{-- <th class="text-center">Sub Chapter Name</th> --}}
                                 <th class="text-center">Content</th>
-                                <th class="text-center">Added/Updated By</th>
-                                <th class="text-center">Added/Updated Time</th>
+                                <th class="text-center">Updated Info</th>
                                 <th class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -59,26 +58,38 @@
                                 @foreach($contents as $key => $content)
                                     <tr style="width: 100%;">
                                         <td class="text-center">{{ $key + 1 }}</td>
-                                        <td class="text-center">{{ $content->chapter_name }}</td>
-                                        <td class="text-center">{{ $content->sub_chapter_name }}</td>
+                                        <td class="text-center">
+                                            @if($content->sub_chapter_id)
+                                                <span class="chapter-name" style="font-weight: bold;" title="chapter name">{{ $content->chapter_name }}</span>
+                                                &gt;&gt;&gt; 
+                                                <span class="sub-chapter-name" style="font-style: italic; color: #555;" title="sub chapter name">{{ $content->sub_chapter_name }}</span>
+                                            @else
+                                                <span class="chapter-name" style="font-weight: bold;" title="chapter name">{{ $content->chapter_name }}</span>
+                                            @endif
+                                        </td>
+                                        
                     
                                         @php
                                             $words = explode(' ', strip_tags($content->content));
-                                            $limitedWords = implode(' ', array_slice($words, 0, 20));
+                                            $limitedWords = implode(' ', array_slice($words, 0, 30));
                                         @endphp
                                         <td class="text-left" style="text-align: left;">
-                                            {{ $limitedWords }}{{ count($words) > 20 ? '...' : '' }}
+                                            {{ $limitedWords }}{{ count($words) > 30 ? '...' : '' }}
                                         </td>
                     
                                         <td class="text-center">
-                                            {{ $content->updated_by ?? $content->created_by ?? 'N/A' }}
-                                        </td>
-                    
-                                        <td class="text-center">
-                                            @if($content->updated_at)
-                                                {{ $content->updated_at->format('d M Y, h:i A') }}
-                                            @elseif($content->created_at)
-                                                {{ $content->created_at->format('d M Y, h:i A') }}
+                                            @if($content->updated_by || $content->created_by)
+                                                {{-- <strong>Updated By:</strong>  --}}
+                                                 <strong> {{ $content->updated_by_name ?? $content->created_by_name ?? 'N/A' }} </strong>
+                                                <br>
+                                                {{-- <strong>Added/Updated Time:</strong> --}}
+                                                @if($content->updated_at)
+                                                    {{ $content->updated_at->format('d M Y, h:i A') }}
+                                                @elseif($content->created_at)
+                                                    {{ $content->created_at->format('d M Y, h:i A') }}
+                                                @else
+                                                    N/A
+                                                @endif
                                             @else
                                                 N/A
                                             @endif

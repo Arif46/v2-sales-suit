@@ -32,6 +32,14 @@ class UserManualContentUploadController extends Controller
 
             $chapter = UserManualChapter::find($content->chapter_id);
             $content->chapter_name = $chapter ? $chapter->name : '';
+
+            // Get the 'created_by' and 'updated_by' names from the Admins table
+            $createdBy = $content->created_by ? \App\Models\Admin::find($content->created_by) : null;
+            $updatedBy = $content->updated_by ? \App\Models\Admin::find($content->updated_by) : null;
+
+            $content->created_by_name = $createdBy ? $createdBy->name : 'N/A';
+            $content->updated_by_name = $updatedBy ? $updatedBy->name : 'N/A';
+
     
 
             return $content;
