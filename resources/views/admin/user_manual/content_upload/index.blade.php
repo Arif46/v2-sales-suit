@@ -212,7 +212,7 @@
                                 <th class="text-center">Name</th>
                                 {{-- <th class="text-center">Sub Chapter Name</th> --}}
                                 <th class="text-center">Content</th>
-                                <th class="text-center">Updated Info</th>
+                                <th class="text-center">Last Modify</th>
                                 <th class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -221,7 +221,7 @@
                                 @foreach($contents as $key => $content)
                                     <tr style="width: 100%;">
                                         <td class="text-center">{{ $key + 1 }}</td>
-                                        <td class="text-center">
+                                        <td class="text-left">
                                             @if($content->sub_chapter_id)
                                                 <span class="chapter-name" style="font-weight: bold;" title="chapter name">{{ $content->chapter_name }}</span>
                                                 &gt;&gt;&gt; 
@@ -234,16 +234,24 @@
                     
                                         @php
                                             $words = explode(' ', strip_tags($content->content));
-                                            $limitedWords = implode(' ', array_slice($words, 0, 30));
+                                            $limitedWords = implode(' ', array_slice($words, 0, 15));
                                         @endphp
                                         <td class="text-left" style="text-align: left;">
-                                            {{ $limitedWords }}{{ count($words) > 30 ? '...' : '' }}
+                                            {{ $limitedWords }}{{ count($words) > 15 ? '...' : '' }}
                                         </td>
                     
                                         <td class="text-center">
-                                            @if($content->updated_by || $content->created_by)
+                                            @if($content->updated_by || $content->added_by)
                                                 {{-- <strong>Updated By:</strong>  --}}
-                                                 <strong> {{ $content->updated_by_name ?? $content->created_by_name ?? 'N/A' }} </strong>
+                                                <strong> 
+                                                    @if($content->updated_by_name)
+                                                    {{ $content->updated_by_name }}
+                                                    @elseif($content->created_by_name)
+                                                        {{ $content->created_by_name }}
+                                                    @else
+                                                        N/A
+                                                    @endif
+                                                </strong>
                                                 <br>
                                                 {{-- <strong>Added/Updated Time:</strong> --}}
                                                 @if($content->updated_at)
@@ -301,6 +309,33 @@
 <script>
     let oldChapterId = @json(old('chapter_id', request()->chapter_id));
     let oldSubChapterId = @json(old('sub_chapter_id', request()->sub_chapter_id));
+</script>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        $('.delete-button').click(function (e) {
+            e.preventDefault();
+            var url = $(this).data('url');
+            var id = $(this).data('id');
+
+            swal({
+                title: "Are you sure?",
+                text: "This action cannot be undone. Do you want to delete this entry?",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn btn-md btn-danger",
+                cancelButtonClass: "btn btn-md btn-light",
+                confirmButtonText: "Yes, delete it!",
+                closeOnConfirm: false,
+            }, function (isConfirm) {
+                if (isConfirm) {
+                    window.location.href = url;
+                }
+            });
+        });
+    });
+
 </script>
 
 <script type="text/javascript">

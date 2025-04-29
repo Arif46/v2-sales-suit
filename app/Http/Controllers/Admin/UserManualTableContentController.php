@@ -19,8 +19,6 @@ class UserManualTableContentController extends Controller
 
     public function index(Request $request)
     {
-        // $chapters = UserManualChapter::paginate(50); // Change 10 to any number per page
-
         // Capture the search parameters
         $chapterId = $request->get('chapter_id');
         $subChapterId = $request->get('sub_chapter_id');
@@ -83,10 +81,10 @@ class UserManualTableContentController extends Controller
 
         $userManualContent = new UserManualChapter();
 
-        $userManualContent->chapter_id = $request->chapter_id;
-        $userManualContent->name = $request->name;
-        $userManualContent->added_by = $admin->id;
-        $userManualContent->created_at = Carbon::now();
+        $userManualContent->chapter_id  = $request->chapter_id;
+        $userManualContent->name        = $request->name;
+        $userManualContent->added_by    = $admin->id;
+        $userManualContent->created_at  = Carbon::now();
 
         $userManualContent->save();
 
@@ -105,8 +103,8 @@ class UserManualTableContentController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'chapter_id' => 'required',
-            'name' => 'required'
+            'chapter_id'    => 'required',
+            'name'          => 'required'
         ]);
 
         $userManualContent = UserManualChapter::find($id);
@@ -116,10 +114,10 @@ class UserManualTableContentController extends Controller
         }
 
         // update the content
-        $userManualContent->chapter_id = $request->chapter_id;
-        $userManualContent->name = $request->name;
-        $userManualContent->updated_by = auth_user('admin')->id;
-        $userManualContent->updated_at = Carbon::now();
+        $userManualContent->chapter_id  = $request->chapter_id;
+        $userManualContent->name        = $request->name;
+        $userManualContent->updated_by  = auth_user('admin')->id;
+        $userManualContent->updated_at  = Carbon::now();
 
         $userManualContent->save();
 
@@ -139,6 +137,26 @@ class UserManualTableContentController extends Controller
         $userManualContent->delete();
 
         return redirect()->route('admin.table_content.table_content_list')->with('success', 'Content deleted successfully.');
+    }
+
+    public function toggleStatus(Request $request) 
+    {
+        $request->validate([
+            'id' => 'required|exists:user_manual_chapters,id',
+            'status' => 'required|in:0,1'
+        ]);       
+
+        $chapter = UserManualChapter::find($request->id);
+
+        $chapter->status = $request->status;
+        
+        $chapter->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Status updated successfully.'
+        ]);
+
     }
 
 }

@@ -1134,7 +1134,8 @@ Route::group(['prefix' => 'table_content', 'as' => 'table_content.'], function()
     Route::post('store', 'Admin\UserManualTableContentController@store')->name('table_content_store');
     Route::get('edit/{id}', 'Admin\UserManualTableContentController@edit')->name('table_content_edit');
     Route::put('update/{id}', 'Admin\UserManualTableContentController@update')->name('table_content_update');
-	Route::get('delete/{id}', 'Admin\UserManualTableContentController@destroy')->name('table_content_delete');    
+	Route::get('delete/{id}', 'Admin\UserManualTableContentController@destroy')->name('table_content_delete');
+	Route::post('status', 'Admin\UserManualTableContentController@toggleStatus')->name('table_content_status_update');    
 });
 
 
@@ -1146,6 +1147,8 @@ Route::group(['prefix' => 'content_upload', 'as' => 'content_upload.'], function
     Route::post('store', 'Admin\UserManualContentUploadController@store')->name('content_upload_store');
     Route::get('edit/{id}', 'Admin\UserManualContentUploadController@edit')->name('content_upload_edit');
     Route::put('update/{id}', 'Admin\UserManualContentUploadController@update')->name('content_upload_update');
+	Route::get('delete/{id}', 'Admin\UserManualContentUploadController@destroy')->name('content_upload_delete');
+	Route::post('status', 'Admin\UserManualContentUploadController@toggleStatus')->name('content_upload_status_update');
     
     // New routes for chapter/subchapter operations
     Route::get('get_sub_chapters', 'Admin\UserManualContentUploadController@getSubChapters')->name('get_sub_chapters');
