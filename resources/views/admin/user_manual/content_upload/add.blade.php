@@ -3,6 +3,7 @@
 @section('content')
 @push('css-head')
 <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css">
 @endpush
 <div class="page-content">
     <div class="container-fluid">
@@ -81,8 +82,6 @@
                     </div>
                 </div><!--.row-->
 
-                {{-- <input name="tags" id="tags" placeholder="Enter tags" class="form-control"> --}}
-
                 <div class="row">
                     <div class="col-lg-12">
                         <fieldset class="form-group">
@@ -119,8 +118,6 @@
 
 
 @push('scripts')
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css">
 <script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js"></script>
@@ -179,6 +176,24 @@
                         $('.summernote').summernote('code', response.user_manual_content['content']);
                     } else {
                         $('.summernote').summernote('code', '');
+                    }
+                    if (response.tags && response.tags.length > 0) {
+                        // Extract tag names from the tags array
+                        const tagNames = response.tags.map(tag => tag.tag);
+                        $('#tags').val(tagNames.join(','));
+                        
+                        // If you're using Tagify, you need to update it like this:
+                        const tagify = $('#tags')[0].tagify;
+                        if (tagify) {
+                            tagify.removeAllTags(); // Clear existing tags
+                            tagify.addTags(tagNames); // Add new tags
+                        }
+                    } else {
+                        $('#tags').val('');
+                        const tagify = $('#tags')[0].tagify;
+                        if (tagify) {
+                            tagify.removeAllTags();
+                        }
                     }
                 },
                 error: function(xhr) {

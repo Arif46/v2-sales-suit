@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use App\Models\UserManualContent;
 use App\Models\UserManualChapter;
 use Illuminate\Support\Facades\Validator;
+use App\Models\UserManualTag;
 
 class UserManualContentUploadController extends Controller
 {
@@ -95,6 +96,19 @@ class UserManualContentUploadController extends Controller
             'remarks'           => 'nullable',
         ]);
 
+        // Decode tags if provided (expects JSON array like: [{"value":"tag1"},{"value":"tag2"}])
+        $tags = [];
+        if ($request->filled('tags')) {
+            $decodedTags = json_decode($request->tags, true);
+            if (is_array($decodedTags)) {
+                foreach ($decodedTags as $item) {
+                    if (isset($item['value']) && !empty($item['value'])) {
+                        $tags[] = trim($item['value']);
+                    }
+                }
+            }
+        }
+
         $admin=auth_user('admin');
 
         $conditions = ['chapter_id' => $request->chapter_id];
@@ -110,16 +124,38 @@ class UserManualContentUploadController extends Controller
         if ($existingContent) {
             $this->updateManualContent($existingContent, $request->content, $admin->id);
 
+            // Delete old tags and insert new ones if provided
+            if (!empty($tags)) {
+                UserManualTag::where('content_id', $existingContent->id)->delete();
+
+                foreach ($tags as $tag) {
+                    UserManualTag::create([
+                        'content_id' => $existingContent->id,
+                        'tag'        => $tag,
+                    ]);
+                }
+            }
+
             return redirect()->route('admin.content_upload.content_upload_list')->with('success', 'Content updated successfully.');
         }         
 
-        UserManualContent::create([
+        $newContent = UserManualContent::create([
             'chapter_id'     => $request->chapter_id,
             'sub_chapter_id' => $request->sub_chapter_id,
             'content'        => $request->content,
             'added_by'       => $admin->id,
             'created_at'     => now(),
         ]);
+
+        // Insert tags if available
+        if (!empty($tags)) {
+            foreach ($tags as $tag) {
+                UserManualTag::create([
+                    'content_id' => $newContent->id,
+                    'tag'        => $tag,
+                ]);
+            }
+        }
 
         return redirect()->route('admin.content_upload.content_upload_list')->with('success', 'Content created successfully.');
     }
@@ -149,6 +185,19 @@ class UserManualContentUploadController extends Controller
             'remarks'           => 'nullable',
         ]);
 
+         // Decode tags if provided (expects JSON array like: [{"value":"tag1"},{"value":"tag2"}])
+         $tags = [];
+         if ($request->filled('tags')) {
+             $decodedTags = json_decode($request->tags, true);
+             if (is_array($decodedTags)) {
+                 foreach ($decodedTags as $item) {
+                     if (isset($item['value']) && !empty($item['value'])) {
+                         $tags[] = trim($item['value']);
+                     }
+                 }
+             }
+         }
+
         $admin  =   auth_user('admin');
 
         $conditions = ['chapter_id' => $request->chapter_id];
@@ -164,16 +213,39 @@ class UserManualContentUploadController extends Controller
         if ($existingContent) {
             $this->updateManualContent($existingContent, $request->content, $admin->id);
 
+
+            // Delete old tags and insert new ones if provided
+            if (!empty($tags)) {
+                UserManualTag::where('content_id', $existingContent->id)->delete();
+
+                foreach ($tags as $tag) {
+                    UserManualTag::create([
+                        'content_id' => $existingContent->id,
+                        'tag'        => $tag,
+                    ]);
+                }
+            }
+
             return redirect()->route('admin.content_upload.content_upload_list')->with('success', 'Content updated successfully.');
         }
 
-        UserManualContent::create([
+        $newContent =  UserManualContent::create([
             'chapter_id'     => $request->chapter_id,
             'sub_chapter_id' => $request->sub_chapter_id,
             'content'        => $request->content,
             'added_by'       => $admin->id,
             'created_at'     => now(),
         ]);
+
+         // Insert tags if available
+         if (!empty($tags)) {
+            foreach ($tags as $tag) {
+                UserManualTag::create([
+                    'content_id' => $newContent->id,
+                    'tag'        => $tag,
+                ]);
+            }
+        }
 
         return redirect()->route('admin.content_upload.content_upload_list')->with('success', 'Content created successfully.');
 
@@ -239,12 +311,17 @@ class UserManualContentUploadController extends Controller
                 ->where('sub_chapter_id', null)
                 ->first();
 
+            if ($userManualContent) {
+                $tags = UserManualTag::where('content_id', $userManualContent->id)->get();
+            }
+
             return response()->json([
                 'success' => true,
                 'message' => 'Sub-chapters retrieved successfully',
                 'data' => $subChapters,
                 'sub_chapters_count' => $subChaptersCount,
-                'user_manual_content' => isset($userManualContent) ? $userManualContent : null
+                'user_manual_content' => isset($userManualContent) ? $userManualContent : null,
+                'tags' => isset($tags) ? $tags : null
             ]);
         } catch (\Exception $e) {
             return response()->json([
@@ -271,14 +348,19 @@ class UserManualContentUploadController extends Controller
         }
 
         try {
-        $userManualContent = UserManualContent::where('chapter_id', $request->chapter_id)
-            ->where('sub_chapter_id', $request->sub_chapter_id)
-            ->first();
+            $userManualContent = UserManualContent::where('chapter_id', $request->chapter_id)
+                ->where('sub_chapter_id', $request->sub_chapter_id)
+                ->first();
+            
+            if ($userManualContent) {
+                $tags = UserManualTag::where('content_id', $userManualContent->id)->get();
+            }
 
             return response()->json([
                 'success' => true,
                 'message' => 'Sub-chapter Content retrieved successfully',
-                'user_manual_content' => isset($userManualContent) ? $userManualContent : null
+                'user_manual_content' => isset($userManualContent) ? $userManualContent : null,
+                'tags' => isset($tags) ? $tags : null
             ]);
         } catch (\Exception $e) {
             return response()->json([
