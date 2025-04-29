@@ -43,7 +43,7 @@
                                 Name
                                 <span class="color-red">*</span>
                             </label>
-                            <input type="text" class="form-control" name="name" id="name" value="" placeholder="Chapter Name" required>
+                            <input type="text" class="form-control" name="name" id="name" value="" placeholder="Name" required>
                         </fieldset>
                     </div>
 
