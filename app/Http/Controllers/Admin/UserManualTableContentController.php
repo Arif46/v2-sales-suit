@@ -24,6 +24,7 @@ class UserManualTableContentController extends Controller
         // Capture the search parameters
         $chapterId = $request->get('chapter_id');
         $subChapterId = $request->get('sub_chapter_id');
+        $name = $request->get('name');
 
         // Start the query for UserManualContent
         $query = UserManualChapter::query();
@@ -38,6 +39,12 @@ class UserManualTableContentController extends Controller
         if ($subChapterId) {
             $query->where('id', $subChapterId);
         }
+
+        // name search filter
+        if ($name) {
+            $query->where('name', 'LIKE', '%' . $name . '%');
+        }
+
 
         // Paginate the results (adjust pagination as needed)
         $chapters = $query->paginate(30);

@@ -158,7 +158,12 @@
                             </select>
                         </div>
 
-                        <div class="col-md-3 form-group mt-4 ml-2">
+                        <div class="col-md-3 form-group">
+                            <label class="form-label"> Name  </label>
+                            <input type="text" name="name" class="form-control" value="{{ old('name', request()->name) }}" placeholder="chapter name or sub chapter name">                            
+                        </div>
+
+                        <div class="col-md-3 form-group mt-4 pl-4">
                             <div class="left text-left">
                                 <button type="submit" class="btn submit_button mr-1">Search</button>
                                 <a href="{{ url()->current() }}" class="btn cancel_button tooltips" title="" data-original-title="Refresh" aria-describedby="tooltip113250">

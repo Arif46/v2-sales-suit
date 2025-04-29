@@ -24,9 +24,10 @@ class UserManualContentUploadController extends Controller
         // Capture the search parameters
         $chapterId = $request->get('chapter_id');
         $subChapterId = $request->get('sub_chapter_id');
+        $name = $request->get('name');
 
         // Start the query for UserManualContent
-        $query = UserManualContent::with('chapter');
+        $query = UserManualContent::query();
 
     
         // Apply chapter_id filter
@@ -38,7 +39,7 @@ class UserManualContentUploadController extends Controller
         if ($subChapterId) {
             $query->where('sub_chapter_id', $subChapterId);
         }
-
+        
         // Paginate the results (adjust pagination as needed)
         $contents = $query->paginate(30);
 
@@ -62,7 +63,18 @@ class UserManualContentUploadController extends Controller
             return $content;
         });
 
-        $chapters = UserManualChapter::where('chapter_id', '0')->get();
+        // Now search by chapter name or sub-chapter name in collection
+        if ($name) {
+            $filtered = $contents->getCollection()->filter(function ($content) use ($name) {
+                return stripos($content->chapter_name, $name) !== false 
+                    || stripos($content->sub_chapter_name, $name) !== false;
+            });
+
+            // Replace the paginated items with the filtered ones
+            $contents->setCollection($filtered->values());
+        }
+
+        $chapters = UserManualChapter::where('chapter_id', '0')->get(); // for dropdown
         
         return view('admin.user_manual.content_upload.index', compact('contents', 'chapters'));
     }
