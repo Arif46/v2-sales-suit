@@ -60,6 +60,12 @@ class UserManualContentUploadController extends Controller
             $content->created_by_name = $createdBy ? $createdBy->name : '';
             $content->updated_by_name = $updatedBy ? $updatedBy->name : '';
 
+            // tag name
+              // Get tags and convert to array of tag names
+            $tags = UserManualTag::where('content_id', $content->id)->pluck('tag')->toArray();
+            $content->tag_names = $tags;
+            $content->tags_string = implode(', ', $tags); // For display purposes
+
             return $content;
         });
 
@@ -69,7 +75,8 @@ class UserManualContentUploadController extends Controller
         if ($name) {
             $filtered = $contents->getCollection()->filter(function ($content) use ($name) {
                 return stripos($content->chapter_name, $name) !== false 
-                    || stripos($content->sub_chapter_name, $name) !== false;
+                    || stripos($content->sub_chapter_name, $name) !== false
+                    || in_array(strtolower($name), array_map('strtolower', $content->tag_names));
             });
 
             // Replace the paginated items with the filtered ones

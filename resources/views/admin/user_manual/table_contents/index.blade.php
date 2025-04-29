@@ -159,7 +159,7 @@
                         </div>
 
                         <div class="col-md-3 form-group">
-                            <label class="form-label"> Name  </label>
+                            <label class="form-label"> Search  </label>
                             <input type="text" name="name" class="form-control" value="{{ old('name', request()->name) }}" placeholder="chapter name or sub chapter name">                            
                         </div>
 
