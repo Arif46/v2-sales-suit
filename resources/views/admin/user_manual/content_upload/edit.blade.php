@@ -3,6 +3,7 @@
 @section('content')
 @push('css-head')
 <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css">
 @endpush
 
 <div class="page-content">
@@ -70,6 +71,18 @@
 
                 <div class="row">
                     <div class="col-lg-12">
+                        <fieldset class="form-group">
+                            <label class="form-label semibold d-flex align-items-center" for="tags">
+                                <span>Tags </span>
+                                <small class="text-muted ms-2 pl-1"> (use commas or press Enter to separate)</small>
+                            </label>
+                            <input type="text" class="form-control" name="tags" id="tags" placeholder="e.g. leads, account, report" value="{{ implode(',', old('tags', $userManualContent->tags ?? [])) }}">
+                        </fieldset>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
                         <a href="{{ route('admin.content_upload.content_upload_list') }}" class="btn btn-inline btn-secondary pull-left">
                             <i class="fa fa-arrow-left"></i> Back
                         </a>
@@ -84,11 +97,17 @@
 </div>
 
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify"></script>
 <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js"></script>
+
 <script type="text/javascript">
 
 
     $(document).ready(function () {
+
+        var input = document.querySelector('#tags');
+        new Tagify(input);
+
         $('.summernote').summernote({ height: 300 });
 
         $('#chapter_id').change(function () {
@@ -160,6 +179,27 @@
                         $('.summernote').summernote('code', response.user_manual_content['content']);
                     } else {
                         $('.summernote').summernote('code', '');
+                    }                    
+
+                    if (response.tags && response.tags.length > 0) {                       
+                        // Extract tag names from the tags array
+                        // console.log(response.tags);
+                        const tagNames = response.tags.map(tag => tag.tag);
+                        $('#tags').val(tagNames.join(','));
+                        
+                        // If you're using Tagify, you need to update it like this:
+                        const tagify = $('#tags')[0].tagify;
+                        if (tagify) {
+                            tagify.removeAllTags(); // Clear existing tags
+                            tagify.addTags(tagNames); // Add new tags
+                        }
+                    } else {
+                        // alert('No tags found for this sub chapter.');
+                        $('#tags').val('');
+                        const tagify = $('#tags')[0].tagify;
+                        if (tagify) {
+                            tagify.removeAllTags();
+                        }
                     }
                 },
                 complete: function () {
@@ -196,6 +236,27 @@
                     $('.summernote').summernote('code', response.user_manual_content['content']);
                 } else {
                     $('.summernote').summernote('code', '');
+                }
+
+                if (response.tags && response.tags.length > 0) {                       
+                    // Extract tag names from the tags array
+                    // console.log(response.tags);
+                    const tagNames = response.tags.map(tag => tag.tag);
+                    $('#tags').val(tagNames.join(','));
+                    
+                    // If you're using Tagify, you need to update it like this:
+                    const tagify = $('#tags')[0].tagify;
+                    if (tagify) {
+                        tagify.removeAllTags(); // Clear existing tags
+                        tagify.addTags(tagNames); // Add new tags
+                    }
+                } else {
+                    // alert('No tags found for this sub chapter.');
+                    $('#tags').val('');
+                    const tagify = $('#tags')[0].tagify;
+                    if (tagify) {
+                        tagify.removeAllTags();
+                    }
                 }
             },
             error: function(xhr) {

@@ -134,6 +134,9 @@ class UserManualContentUploadController extends Controller
                         'tag'        => $tag,
                     ]);
                 }
+            } else {
+                // If no tags are provided, delete existing tags
+                UserManualTag::where('content_id', $existingContent->id)->delete();
             }
 
             return redirect()->route('admin.content_upload.content_upload_list')->with('success', 'Content updated successfully.');
@@ -171,7 +174,13 @@ class UserManualContentUploadController extends Controller
         $chapters = UserManualChapter::where('chapter_id', '0')->get(); // for dropdown
         $subChapters = UserManualChapter::where('chapter_id', $userManualContent->chapter_id)->get();   // for sub-chapter dropdown
 
+        $tags = UserManualTag::where('content_id', $userManualContent->id)->get();
+        $userManualContent->tags = $tags->pluck('tag')->toArray(); // Convert tags to array for easy access in the view
 
+
+        // return  $userManualContent->tags;
+
+    
         return view('admin.user_manual.content_upload.edit', compact('userManualContent', 'chapters', 'subChapters'));
     }
 
@@ -224,6 +233,9 @@ class UserManualContentUploadController extends Controller
                         'tag'        => $tag,
                     ]);
                 }
+            } else {
+                // If no tags are provided, delete existing tags
+                UserManualTag::where('content_id', $existingContent->id)->delete();
             }
 
             return redirect()->route('admin.content_upload.content_upload_list')->with('success', 'Content updated successfully.');
@@ -321,7 +333,7 @@ class UserManualContentUploadController extends Controller
                 'data' => $subChapters,
                 'sub_chapters_count' => $subChaptersCount,
                 'user_manual_content' => isset($userManualContent) ? $userManualContent : null,
-                'tags' => isset($tags) ? $tags : null
+                'tags' => isset($tags) ? $tags : []
             ]);
         } catch (\Exception $e) {
             return response()->json([
@@ -360,7 +372,7 @@ class UserManualContentUploadController extends Controller
                 'success' => true,
                 'message' => 'Sub-chapter Content retrieved successfully',
                 'user_manual_content' => isset($userManualContent) ? $userManualContent : null,
-                'tags' => isset($tags) ? $tags : null
+                'tags' => isset($tags) ? $tags : []
             ]);
         } catch (\Exception $e) {
             return response()->json([

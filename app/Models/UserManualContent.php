@@ -13,4 +13,10 @@ class UserManualContent extends Model
 
     protected $guarded = ['id'];
 
+    // has many relationship with UserManualTag
+    public function tags()
+    {
+        return $this->hasMany(UserManualTag::class, 'user_manual_content_id', 'id');
+    }
+
 }

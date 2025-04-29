@@ -243,6 +243,27 @@
                     } else {
                         $('.summernote').summernote('code', '');
                     }
+
+                    if (response.tags && response.tags.length > 0) {                       
+                        // Extract tag names from the tags array
+                        // console.log(response.tags);
+                        const tagNames = response.tags.map(tag => tag.tag);
+                        $('#tags').val(tagNames.join(','));
+                        
+                        // If you're using Tagify, you need to update it like this:
+                        const tagify = $('#tags')[0].tagify;
+                        if (tagify) {
+                            tagify.removeAllTags(); // Clear existing tags
+                            tagify.addTags(tagNames); // Add new tags
+                        }
+                    } else {
+                        // alert('No tags found for this sub chapter.');
+                        $('#tags').val('');
+                        const tagify = $('#tags')[0].tagify;
+                        if (tagify) {
+                            tagify.removeAllTags();
+                        }
+                    }
                 },
                 error: function(xhr) {
                     console.error('Error fetching sub-chapter content');
