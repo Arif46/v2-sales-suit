@@ -80,6 +80,21 @@
                         </fieldset>
                     </div>
                 </div><!--.row-->
+
+                {{-- <input name="tags" id="tags" placeholder="Enter tags" class="form-control"> --}}
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <fieldset class="form-group">
+                            <label class="form-label semibold d-flex align-items-center" for="tags">
+                                <span>Tags </span>
+                                <small class="text-muted ms-2 pl-1"> (use commas or press Enter to separate)</small>
+                            </label>
+                            <input type="text" class="form-control" name="tags" id="tags" placeholder="e.g. leads, account, report">
+                        </fieldset>
+                    </div>
+                </div>
+
                 
                 <div class="row">
                     <div class="col-lg-12">
@@ -104,9 +119,18 @@
 
 
 @push('scripts')
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css">
+<script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify"></script>
+
 <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js"></script>
 <script>
+    
     $(document).ready(function() {
+
+        var input = document.querySelector('#tags');
+        new Tagify(input);
+
         // Initialize summernote editor
         $('.summernote').summernote({
             height: 300,
