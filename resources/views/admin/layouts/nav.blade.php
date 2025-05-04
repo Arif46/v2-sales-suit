@@ -222,7 +222,7 @@
             </li>
             <li class="for_hover {{ active(url('admin/manual-note-structure'), 'active') }}">
               <a href="{{ url('admin/manual-note-structure') }}" class="buisness_nav_a">
-                  <span class="lbl">Note Preview</span>
+                  <span class="lbl">Content Note Preview</span>
               </a>
             </li>
             </ul>
