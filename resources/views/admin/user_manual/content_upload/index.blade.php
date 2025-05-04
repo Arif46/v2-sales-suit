@@ -193,108 +193,115 @@
                 </form> 
             </div>
 
-
-            <div class="col-md-12 text-right">
-                <div class="top_btn_part">
-                    <a href="{{ url('admin/content_upload/create') }}" class="btn btn-inline btn-secondary pull-right">
-                        <i class="fa fa-plus"></i>
-                        Add Content
-                     </a>
+            <div class="row">
+                <div class="col-md-6">
+                    <h2 style="font-size: 1rem;color: rgb(98, 95, 139);"><strong>Content List</strong></h2>
                 </div>
-            </div>
 
-            <div class="col-md-12">
-                <div class="list_tbl_back">
-                    <table class="table table-bordered list_table">
-                        <thead class="thead-dark">
-                            <tr style="width: 100%;">
-                                <th class="text-center">SL</th>
-                                <th class="text-center">Name</th>
-                                {{-- <th class="text-center">Sub Chapter Name</th> --}}
-                                <th class="text-center">Content</th>
-                                <th class="text-center">Last Modify</th>
-                                <th class="text-center">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @if($contents->count() > 0)
-                                @foreach($contents as $key => $content)
-                                    <tr style="width: 100%;">
-                                        <td class="text-center">{{ $key + 1 }}</td>
-                                        <td class="text-left">
-                                            @if($content->sub_chapter_id)
-                                                <span class="chapter-name" style="font-weight: bold;" title="chapter name">{{ $content->chapter_name }}</span>
-                                                &gt;&gt;&gt; 
-                                                <span class="sub-chapter-name" style="font-style: italic; color: #555;" title="sub chapter name">{{ $content->sub_chapter_name }}</span>
-                                            @else
-                                                <span class="chapter-name" style="font-weight: bold;" title="chapter name">{{ $content->chapter_name }}</span>
-                                            @endif
-                                        </td>
-                                        
-                    
-                                        @php
-                                            $words = explode(' ', strip_tags($content->content));
-                                            $limitedWords = implode(' ', array_slice($words, 0, 15));
-                                        @endphp
-                                        <td class="text-left" style="text-align: left;">
-                                            {{ $limitedWords }}{{ count($words) > 15 ? '...' : '' }}
-                                        </td>
-                    
-                                        <td class="text-center">
-                                            @if($content->updated_by || $content->added_by)
-                                                {{-- <strong>Updated By:</strong>  --}}
-                                                <strong> 
-                                                    @if($content->updated_by_name)
-                                                    {{ $content->updated_by_name }}
-                                                    @elseif($content->created_by_name)
-                                                        {{ $content->created_by_name }}
+                <div class="col-md-6 text-right">
+                    <div class="top_btn_part">
+                        <a href="{{ url('admin/content_upload/create') }}" class="btn btn-inline btn-secondary pull-right">
+                            <i class="fa fa-plus"></i>
+                            Add Content
+                        </a>
+                    </div>
+                </div>
+            </div><!--.row-->
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="list_tbl_back">
+                        <table class="table table-bordered list_table">
+                            <thead class="thead-dark">
+                                <tr style="width: 100%;">
+                                    <th class="text-center">SL</th>
+                                    <th class="text-center">Name</th>
+                                    {{-- <th class="text-center">Sub Chapter Name</th> --}}
+                                    <th class="text-center">Content</th>
+                                    <th class="text-center">Last Modify</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if($contents->count() > 0)
+                                    @foreach($contents as $key => $content)
+                                        <tr style="width: 100%;">
+                                            <td class="text-center">{{ $key + 1 }}</td>
+                                            <td class="text-left">
+                                                @if($content->sub_chapter_id)
+                                                    <span class="chapter-name" style="font-weight: bold;" title="chapter name">{{ $content->chapter_name }}</span>
+                                                    &gt;&gt;&gt; 
+                                                    <span class="sub-chapter-name" style="font-style: italic; color: #555;" title="sub chapter name">{{ $content->sub_chapter_name }}</span>
+                                                @else
+                                                    <span class="chapter-name" style="font-weight: bold;" title="chapter name">{{ $content->chapter_name }}</span>
+                                                @endif
+                                            </td>
+                                            
+                        
+                                            @php
+                                                $words = explode(' ', strip_tags($content->content));
+                                                $limitedWords = implode(' ', array_slice($words, 0, 15));
+                                            @endphp
+                                            <td class="text-left" style="text-align: left;">
+                                                {{ $limitedWords }}{{ count($words) > 15 ? '...' : '' }}
+                                            </td>
+                        
+                                            <td class="text-center">
+                                                @if($content->updated_by || $content->added_by)
+                                                    {{-- <strong>Updated By:</strong>  --}}
+                                                    <strong> 
+                                                        @if($content->updated_by_name)
+                                                        {{ $content->updated_by_name }}
+                                                        @elseif($content->created_by_name)
+                                                            {{ $content->created_by_name }}
+                                                        @else
+                                                            N/A
+                                                        @endif
+                                                    </strong>
+                                                    <br>
+                                                    {{-- <strong>Added/Updated Time:</strong> --}}
+                                                    @if($content->updated_at)
+                                                        {{ $content->updated_at->format('d M Y, h:i A') }}
+                                                    @elseif($content->created_at)
+                                                        {{ $content->created_at->format('d M Y, h:i A') }}
                                                     @else
                                                         N/A
                                                     @endif
-                                                </strong>
-                                                <br>
-                                                {{-- <strong>Added/Updated Time:</strong> --}}
-                                                @if($content->updated_at)
-                                                    {{ $content->updated_at->format('d M Y, h:i A') }}
-                                                @elseif($content->created_at)
-                                                    {{ $content->created_at->format('d M Y, h:i A') }}
                                                 @else
                                                     N/A
                                                 @endif
-                                            @else
-                                                N/A
-                                            @endif
-                                        </td>
-                    
-                                        <td class="text-center">
-                                            <a href="{{ url('admin/content_upload/edit/'.$content->id) }}" class="btn btn-sm btn-primary" data-toggle="tooltip" title="Edit">
-                                                <i class="fa fa-edit"></i>
-                                            </a>
-                    
-                                            <a href="javascript:void(0);" class="btn btn-sm btn-danger delete-button" 
-                                                data-id="{{ $content->id }}" 
-                                                data-url="{{ url('admin/content_upload/delete/'.$content->id) }}" 
-                                                data-toggle="tooltip" 
-                                                title="Delete">
-                                                <i class="fa fa-trash"></i>
-                                            </a>
-                                        </td>
+                                            </td>
+                        
+                                            <td class="text-center">
+                                                <a href="{{ url('admin/content_upload/edit/'.$content->id) }}" class="btn btn-sm btn-primary" data-toggle="tooltip" title="Edit">
+                                                    <i class="fa fa-edit"></i>
+                                                </a>
+                        
+                                                <a href="javascript:void(0);" class="btn btn-sm btn-danger delete-button" 
+                                                    data-id="{{ $content->id }}" 
+                                                    data-url="{{ url('admin/content_upload/delete/'.$content->id) }}" 
+                                                    data-toggle="tooltip" 
+                                                    title="Delete">
+                                                    <i class="fa fa-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                @else
+                                    <tr style="width: 100%;">
+                                        <td colspan="7" class="text-center">No data found</td>
                                     </tr>
-                                @endforeach
-                            @else
-                                <tr style="width: 100%;">
-                                    <td colspan="7" class="text-center">No data found</td>
-                                </tr>
-                            @endif
-                        </tbody>
+                                @endif
+                            </tbody>
+                        </table>
+                        
                     </table>
-                    
-                </table>
 
-                {{$contents->appends(request()->all())->links('pagination::default')}}
+                    {{$contents->appends(request()->all())->links('pagination::default')}}
 
+                    </div>
                 </div>
-            </div>
+            </div><!--.row-->
         </div>
 
     </div><!--.container-fluid-->

@@ -1155,6 +1155,21 @@ Route::group(['prefix' => 'content_upload', 'as' => 'content_upload.'], function
     Route::get('get_sub_chapter_content', 'Admin\UserManualContentUploadController@getSubChapterContent')->name('get_sub_chapter_content');
 });
 
+// User Manual note Routes
+Route::group(['prefix' => 'user_manual_note', 'as' => 'user_manual_note.'], function() {
+	// Existing routes
+	Route::get('list', 'Admin\UserManualNoteController@index')->name('user_manual_note_list');
+	Route::get('create', 'Admin\UserManualNoteController@create')->name('user_manual_note_create');
+	Route::post('store', 'Admin\UserManualNoteController@store')->name('user_manual_note_store');
+	Route::get('edit/{id}', 'Admin\UserManualNoteController@edit')->name('user_manual_note_edit');
+	Route::put('update/{id}', 'Admin\UserManualNoteController@update')->name('user_manual_note_update');
+	Route::get('delete/{id}', 'Admin\UserManualNoteController@destroy')->name('user_manual_note_delete');
+	Route::post('status', 'Admin\UserManualNoteController@toggleStatus')->name('user_manual_note_status_update');    
+
+	Route::get('get_sub_chapters', 'Admin\UserManualNoteController@getSubChapters')->name('get_sub_chapters');
+    Route::get('get_sub_chapter_content', 'Admin\UserManualNoteController@getSubChapterContent')->name('get_sub_chapter_content');
+});
+
 
 
  

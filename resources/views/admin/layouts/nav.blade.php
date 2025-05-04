@@ -215,6 +215,16 @@
                   <span class="lbl">Content Upload</span>
               </a>
             </li>
+            <li class="for_hover {{ active(url('admin/user_manual_note/list'), 'active') }}">
+              <a href="{{ url('admin/user_manual_note/list') }}" class="buisness_nav_a">
+                  <span class="lbl">Add Notes</span>
+              </a>
+            </li>
+            <li class="for_hover {{ active(url('admin/note_preview/list'), 'active') }}">
+              <a href="{{ url('admin/content_upload/list') }}" class="buisness_nav_a">
+                  <span class="lbl">Note Preview</span>
+              </a>
+            </li>
             </ul>
           </div>
         </li>

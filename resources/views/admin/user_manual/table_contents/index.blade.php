@@ -192,7 +192,12 @@
         </div>
 
         <div class="row">
-            <div class="col-md-12 text-right">
+
+            <div class="col-md-6">
+                <h2 style="font-size: 1rem;color: rgb(98, 95, 139);"><strong>Table of Content</strong></h2>
+            </div>
+            
+            <div class="col-md-6 text-right">
                 <div class="top_btn_part">
                     <a href="{{ url('admin/table_content/create') }}" class="btn btn-inline btn-secondary pull-right">
                         <i class="fa fa-plus"></i>
