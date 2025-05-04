@@ -1170,6 +1170,10 @@ Route::group(['prefix' => 'user_manual_note', 'as' => 'user_manual_note.'], func
     Route::get('get_sub_chapter_content', 'Admin\UserManualNoteController@getSubChapterContent')->name('get_sub_chapter_content');
 });
 
+Route::get('manual-note-structure', 'Admin\UserManualNoteController@user_guideline');
+
+Route::get('manual-note', 'Admin\UserManualNoteController@getManualNote');
+
 
 
  

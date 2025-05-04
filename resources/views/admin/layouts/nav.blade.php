@@ -198,7 +198,7 @@
           </div>
         </li>
 
-        <li class="sidebar-dropdown for_hover  {{ active([url('admin/user_manual/list'), url('admin/manage-tickets'),  url('admin/archived-tickets')], 'opened') }}">
+        <li class="sidebar-dropdown for_hover  {{ active([url('admin/table_content/list'), url('admin/content_upload/list'),  url('admin/user_manual_note/list'), url('admin/content-note')], 'opened') }}">
           <a href="#" class="buisness_nav_a">
             <i class="fa fa-ticket"></i>
             <span> User Manual</span>
@@ -217,11 +217,11 @@
             </li>
             <li class="for_hover {{ active(url('admin/user_manual_note/list'), 'active') }}">
               <a href="{{ url('admin/user_manual_note/list') }}" class="buisness_nav_a">
-                  <span class="lbl">Add Notes</span>
+                  <span class="lbl">Content Note</span>
               </a>
             </li>
-            <li class="for_hover {{ active(url('admin/note_preview/list'), 'active') }}">
-              <a href="{{ url('admin/content_upload/list') }}" class="buisness_nav_a">
+            <li class="for_hover {{ active(url('admin/manual-note-structure'), 'active') }}">
+              <a href="{{ url('admin/manual-note-structure') }}" class="buisness_nav_a">
                   <span class="lbl">Note Preview</span>
               </a>
             </li>

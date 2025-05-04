@@ -299,4 +299,70 @@ class UserManualNoteController extends Controller
     }
 
 
+    public function user_guideline(){
+
+        $chapters = UserManualNote::select('chapter_id', 'sub_chapter_id')->get(); // Change 10 as needed
+
+
+        $chapters->transform(function ($content) {
+            if ($content->sub_chapter_id > 0) {
+                $subChapter = UserManualChapter::find($content->sub_chapter_id);
+                $content->sub_chapter_name = $subChapter ? $subChapter->name : 'Parent';
+            } else {
+                $content->sub_chapter_name = 'Parent';
+            }
+
+            $chapter = UserManualChapter::find($content->chapter_id);
+            $content->chapter_name = $chapter ? $chapter->name : '';
+    
+
+            return $content;
+        });
+
+        // return  $contents;
+
+
+        return view('user_guideline', compact('chapters'));
+    }
+
+
+    public function getManualNote(Request $request)
+    {
+        // return $request->all();
+
+        $chapterId = $request->chapter_id;
+        $subChapterId = $request->sub_chapter_id;
+
+        $query = UserManualNote::query();
+
+        $query->where('chapter_id', $chapterId);
+
+        if ($subChapterId != 'null' && $subChapterId != null) {
+            $query->where('sub_chapter_id', $subChapterId);
+        } else {
+            $query->whereNull('sub_chapter_id')->orWhere('sub_chapter_id', 0);
+        }
+
+        $contents = $query->get();
+        
+
+        if ($contents->isEmpty()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No data found'
+            ]);
+        }
+
+        $response = [
+            'success' => true,
+            'data' => [
+                'title' => $contents->first()->title ?? 'No Title',
+                'contents' => $contents->pluck('content')->toArray()
+            ]
+        ];
+
+        return response()->json($response);
+    }     
+
+
 }
