@@ -37,7 +37,7 @@
             {!!Form::open(array('route'=>'admin.table_content.table_content_store','method'=>'POST', 'id'=>'manualForm'))!!}
                 <div class="row">
 
-                    <div class="col-lg-6">
+                    <div class="col-lg-4">
                         <fieldset class="form-group">
                             <label class="form-label semibold" for="name">
                                 Name
@@ -47,7 +47,7 @@
                         </fieldset>
                     </div>
 
-                    <div class="col-lg-6">
+                    <div class="col-lg-4">
                         <fieldset class="form-group">
                             <label class="form-label semibold" for="chapter_id">
                                 Chapter
@@ -59,6 +59,16 @@
                                     <option value="{{ $chapter->id }}">{{ $chapter->name }}</option>
                                 @endforeach
                             </select>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <fieldset class="form-group">
+                            <label class="form-label semibold" for="serial_number">
+                                Serial Number
+                                <span class="color-red">*</span>
+                            </label>
+                            <input type="text" class="form-control" name="serial_number" id="serial_number" placeholder="e.g. 1.1, 2.3.4" value="{{ $latestSerial }}" required>
                         </fieldset>
                     </div>
                 </div><!--.row-->

@@ -92,7 +92,19 @@
                             <input type="text" class="form-control" name="tags" id="tags" placeholder="e.g. leads, account, report">
                         </fieldset>
                     </div>
+
+                    {{-- serial number input --}}
+                    {{-- <div class="col-lg-6">
+                        <fieldset class="form-group">
+                            <label class="form-label semibold" for="serial_number">
+                                Serial Number
+                                <span class="color-red">*</span>
+                            </label>
+                            <input type="text" class="form-control" name="serial_number" id="serial_number" placeholder="e.g. 1.1, 2.3.4" required>
+                        </fieldset>
+                    </div> --}}
                 </div>
+                
 
                 
                 <div class="row">
@@ -177,6 +189,14 @@
                     } else {
                         $('.summernote').summernote('code', '');
                     }
+
+                    // set serial number
+                    if (response.user_manual_content) {
+                        $('#serial_number').val(response.user_manual_content['serial']);
+                    } else {
+                        $('#serial_number').val('');
+                    }
+
                     if (response.tags && response.tags.length > 0) {
                         // Extract tag names from the tags array
                         const tagNames = response.tags.map(tag => tag.tag);
@@ -242,6 +262,12 @@
                         $('.summernote').summernote('code', response.user_manual_content['content']);
                     } else {
                         $('.summernote').summernote('code', '');
+                    }
+
+                    if (response.user_manual_content) {
+                        $('#serial_number').val(response.user_manual_content['serial']);
+                    } else {
+                        $('#serial_number').val('');
                     }
 
                     if (response.tags && response.tags.length > 0) {                       
