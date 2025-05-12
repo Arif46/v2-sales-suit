@@ -211,7 +211,8 @@
                     <table class="table table-bordered list_table">
                     <thead>
                         <tr style="width: 100%;">
-                            <th class="text-center">SL</th>
+                            <th class="text-center">Serial Number</th>
+                            {{-- <th class="text-center">SL</th> --}}
                             <th class="text-center">Name</th>
                             <th class="text-center">Chapter Name </th>
                             <th class="text-center">Action</th>
@@ -222,7 +223,8 @@
                         @if($chapters->count() > 0)
                             @foreach($chapters as $key => $content)
                                 <tr style="width: 100%;">
-                                    <td class="text-center">{{ $key + 1 }}</td>
+                                    <td class="text-center">{{ $content->serial }}</td>
+                                    {{-- <td class="text-center">{{ $key + 1 }}</td> --}}
                                     <td class="text-center">{{ $content->name }}</td>
                                     <td class="text-center">{{ $content->parent_name }}</td>
                                     <td class="text-center">
