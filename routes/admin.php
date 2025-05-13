@@ -1148,7 +1148,9 @@ Route::group(['prefix' => 'content_upload', 'as' => 'content_upload.'], function
     Route::get('edit/{id}', 'Admin\UserManualContentUploadController@edit')->name('content_upload_edit');
     Route::put('update/{id}', 'Admin\UserManualContentUploadController@update')->name('content_upload_update');
 	Route::get('delete/{id}', 'Admin\UserManualContentUploadController@destroy')->name('content_upload_delete');
-	Route::post('status', 'Admin\UserManualContentUploadController@toggleStatus')->name('content_upload_status_update');
+	// Route::get('status', 'Admin\UserManualContentUploadController@toggleStatus');
+
+	Route::get('status/{id}', 'Admin\UserManualContentUploadController@toggleStatus');
     
     // New routes for chapter/subchapter operations
     Route::get('get_sub_chapters', 'Admin\UserManualContentUploadController@getSubChapters')->name('get_sub_chapters');
@@ -1164,7 +1166,7 @@ Route::group(['prefix' => 'user_manual_note', 'as' => 'user_manual_note.'], func
 	Route::get('edit/{id}', 'Admin\UserManualNoteController@edit')->name('user_manual_note_edit');
 	Route::put('update/{id}', 'Admin\UserManualNoteController@update')->name('user_manual_note_update');
 	Route::get('delete/{id}', 'Admin\UserManualNoteController@destroy')->name('user_manual_note_delete');
-	Route::post('status', 'Admin\UserManualNoteController@toggleStatus')->name('user_manual_note_status_update');    
+	Route::get('status', 'Admin\UserManualNoteController@toggleStatus')->name('user_manual_note_status_update');    
 
 	Route::get('get_sub_chapters', 'Admin\UserManualNoteController@getSubChapters')->name('get_sub_chapters');
     Route::get('get_sub_chapter_content', 'Admin\UserManualNoteController@getSubChapterContent')->name('get_sub_chapter_content');

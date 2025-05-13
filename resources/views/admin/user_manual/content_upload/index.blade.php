@@ -3,7 +3,9 @@
 @section('content')
 
 @push('css-head')
+ <link rel="stylesheet" href="{{ asset('/assets/custom/switch/rcswitcher.css') }}">
 <link rel="stylesheet" href="{{ asset('/assets/css/lib/bootstrap-sweetalert/sweetalert.css') }}">
+ <link rel="stylesheet" href="{{ asset('/assets/css/separate/vendor/pnotify.min.css') }}">
 <style type="text/css">
    
     .search_filter_box {
@@ -273,10 +275,13 @@
                                             </td>
                         
                                             <td class="text-center">
+
                                                 <a href="{{ url('admin/content_upload/edit/'.$content->id) }}" class="btn btn-sm btn-primary" data-toggle="tooltip" title="Edit">
                                                     <i class="fa fa-edit"></i>
                                                 </a>
-                        
+
+                                                
+                                                
                                                 <a href="javascript:void(0);" class="btn btn-sm btn-danger delete-button" 
                                                     data-id="{{ $content->id }}" 
                                                     data-url="{{ url('admin/content_upload/delete/'.$content->id) }}" 
@@ -284,6 +289,9 @@
                                                     title="Delete">
                                                     <i class="fa fa-trash"></i>
                                                 </a>
+
+                                                <input type="checkbox" name="status{{ $content->id }}" @if($content->status == 1) {{ 'checked' }} @endif data-id="{{ $content->id }}">
+                                                
                                             </td>
                                         </tr>
                                     @endforeach
@@ -311,7 +319,11 @@
 
 @push('scripts')
 <script src="{{ asset('/assets/js/lib/bootstrap-sweetalert/sweetalert.min.js') }}"></script>
+    <script src="{{ asset('/assets/custom/switch/rcswitcher.js') }}"></script>
 <script src="{{ asset('/assets/custom/select2/js/select2.full.min.js') }}"></script>
+
+   <script src="{{ asset('/assets/js/lib/pnotify/pnotify.js') }}"></script>
+    <script src="{{ asset('/assets/custom/js/notify.js') }}"></script>
 
 <script>
     let oldChapterId = @json(old('chapter_id', request()->chapter_id));
@@ -319,6 +331,24 @@
 </script>
 
 <script type="text/javascript">
+
+        $("input[type='checkbox']").rcSwitcher().on({'toggle.rcSwitcher': function( e, dataObj, changeType ){
+                var id = $(this).data('id');
+ //               var urll="{{ url('admin/content_upload/status') }}/"+id;
+                var urll = "{{ url('admin/content_upload/status') }}/" + id;
+                var msg_success = 'Status Updated Successfully.';
+                var msg_error = 'Something went wrong!';
+                $.ajax({
+                    url:urll,
+                    success: function(data){
+                       notify('success',msg_success);
+                    },
+                    error: function (data) {
+                        notify('error',msg_error);
+                    }
+                });
+            },
+        });
 
     $(document).ready(function () {
         $('.delete-button').click(function (e) {

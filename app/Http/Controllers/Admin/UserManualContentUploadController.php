@@ -284,15 +284,13 @@ class UserManualContentUploadController extends Controller
         return redirect()->route('admin.content_upload.content_upload_list')->with('success', 'Content deleted successfully.');
     }
 
-    public function toggleStatus(Request $request)
+    public function toggleStatus($id)
     {
-        $request->validate([
-            'id' => 'required|exists:user_manual_contents,id',
-            'status' => 'required|in:0,1'
-        ]);
+        \Log::info('Toggle status called with ID: ' . $id);
+       
 
-        $userManualContent = UserManualContent::find($request->id);
-        $userManualContent->status = $request->status;
+        $userManualContent = UserManualContent::find($id);
+        $userManualContent->status = $userManualContent->status == 1 ? 0 : 1;
         $userManualContent->save();
 
         return response()->json([
