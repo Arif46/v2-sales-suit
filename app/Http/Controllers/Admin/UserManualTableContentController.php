@@ -30,7 +30,8 @@ class UserManualTableContentController extends Controller
     
         // Apply chapter_id filter
         if ($chapterId) {
-            $query->where('chapter_id', $chapterId);
+            $query->where('chapter_id', 0);
+            $query->where('id', $chapterId);
         }
 
          // Apply sub_chapter_id filter
