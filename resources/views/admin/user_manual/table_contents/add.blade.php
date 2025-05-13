@@ -68,7 +68,7 @@
                                 Serial Number
                                 <span class="color-red">*</span>
                             </label>
-                            <input type="text" class="form-control" name="serial_number" id="serial_number" placeholder="e.g. 1.1, 2.3.4" value="{{ $latestSerial }}" required>
+                            <input type="text" class="form-control" name="serial_number" id="serial_number" placeholder="e.g. 1,2" value="{{ $latestSerial }}" required>
                         </fieldset>
                     </div>
                 </div><!--.row-->
