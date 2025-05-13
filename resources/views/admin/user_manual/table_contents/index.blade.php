@@ -232,13 +232,13 @@
                                             <i class="fa fa-edit"></i>
                                         </a>
                                       
-                                        <a href="javascript:void(0);" class="btn btn-inline btn-danger delete-button" 
+                                        {{-- <a href="javascript:void(0);" class="btn btn-inline btn-danger delete-button" 
                                             data-id="{{ $content->id }}" 
                                             data-url="{{ url('admin/table_content/delete/'.$content->id) }}" 
                                             data-toggle="tooltip" 
                                             title="Delete">
                                             <i class="fa fa-trash"></i>
-                                        </a>
+                                        </a> --}}
                                     </td>
                                 </tr>
                             @endforeach
