@@ -70,7 +70,7 @@
                                 Serial Number
                                 <span class="color-red">*</span>
                             </label>
-                            <input type="text" class="form-control" name="serial_number" id="serial_number" placeholder="e.g. 1.1, 2.3.4" value="{{ old('serial', $tableContent->serial) }}" required>
+                            <input type="text" class="form-control" name="serial_number" id="serial_number" placeholder="e.g. 1, 2" value="{{ old('serial', $tableContent->serial) }}" required>
                         </fieldset>
                     </div>
                 </div><!--.row-->
