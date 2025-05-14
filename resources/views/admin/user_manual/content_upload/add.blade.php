@@ -23,6 +23,26 @@
             </div>
         </header>
 
+
+         @if ($message = Session::get('success'))
+            <div class="row mb-1">
+                <div class="col-md-12">
+                    <div class="alert alert-success" style="font-size: small; border-color: #e0f3e1 !important;padding: 10px;">
+                    {{@$message}}
+                    </div>
+                </div>
+            </div>
+            @endif
+            @if ($message = Session::get('error'))
+                <div class="row mb-1">
+                    <div class="col-md-12">
+                        <div class="alert alert-danger" style="font-size: small; border-color: #158a1b !important;padding: 10px;">
+                        {{@$message}}
+                        </div>
+                    </div>
+                </div>
+            @endif
+
         <div class="box-typical box-typical-padding">
             @if (count($errors) > 0)
                 <div class="alert alert-danger alert-no-border alert-txt-colored alert-close alert-dismissible fade show" role="alert">

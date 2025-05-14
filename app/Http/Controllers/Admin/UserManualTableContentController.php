@@ -114,8 +114,9 @@ class UserManualTableContentController extends Controller
 
 
 
+        // rediect back with success message
 
-        return redirect()->route('admin.table_content.table_content_list')->with('success', 'Content created successfully.');
+        return redirect()->back()->with('success', 'Added successfully.');
     }
 
     public function edit($id)

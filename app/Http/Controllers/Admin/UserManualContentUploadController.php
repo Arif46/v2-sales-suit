@@ -145,8 +145,8 @@ class UserManualContentUploadController extends Controller
                 // If no tags are provided, delete existing tags
                 UserManualTag::where('content_id', $existingContent->id)->delete();
             }
-
-            return redirect()->route('admin.content_upload.content_upload_list')->with('success', 'Content updated successfully.');
+            return redirect()->back()->with('success', 'Content Updated successfully.');
+            // return redirect()->route('admin.content_upload.content_upload_list')->with('success', 'Content updated successfully.');
         }         
 
         $newContent = UserManualContent::create([
