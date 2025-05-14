@@ -147,8 +147,7 @@
 		  <p class="mt-3">
 		  	If you wish to complain about how we have handled your personal information, please provide us
 			with full details of your complaint and any supporting documentation by e-mail
-			at contact@samsglobal.co.uk or by letter to SAMS GLOBAL, 269 Glossop Road, Sheffield, England,
-			S10 2HB.
+			at contact@samsglobal.co.uk or by letter to SAMS GLOBAL, The Workstation, 15 Paternoster Row, Sheffield S1 2BX, United Kingdom.
 			SAMS GLOBAL will endeavour to provide an initial response to your query or complaint within 10
 			business days, and investigate and attempt to resolve your query or complaint within 30 business
 			days or such longer period as is necessary and notified to you by SAMS GLOBAL.

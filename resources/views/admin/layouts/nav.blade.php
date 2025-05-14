@@ -122,8 +122,8 @@
           </li>
           @if(Auth::guard('admin')->user()->type==1 || Auth::guard('admin')->user()->type==5 || Auth::guard('admin')->user()->type==2 )
           {{-- @if(admin_permission('member_list:138',Auth::guard('admin')->user())) --}}
-          <li class="{{ active([url('admin/crm_trail'), url('admin/crm_paid'), url('admin/crm_incomplete'), url('admin/crm_exclusive'), url('admin/crm_all')], 'active') }} for_hover">
-            <a href="{{ url('admin/crm_trail') }}" class="buisness_nav_a">
+          <li class="{{ active([url('admin/crm_trial'), url('admin/crm_paid'), url('admin/crm_incomplete'), url('admin/crm_exclusive'), url('admin/crm_all')], 'active') }} for_hover">
+            <a href="{{ url('admin/crm_all') }}" class="buisness_nav_a">
               <i class="fa fa-rocket"></i>
               <span>Subscribers</span>
             </a>
@@ -197,6 +197,37 @@
             </ul>
           </div>
         </li>
+
+        <li class="sidebar-dropdown for_hover  {{ active([url('admin/table_content/list'), url('admin/content_upload/list'),  url('admin/user_manual_note/list'), url('admin/content-note')], 'opened') }}">
+          <a href="#" class="buisness_nav_a">
+            <i class="fa fa-book"></i>
+            <span> User Manual </span>
+          </a>
+          <div class="sidebar-submenu">
+            <ul>
+              <li class="for_hover {{ active(url('admin/table_content/list'), 'active') }}">
+                <a href="{{ url('admin/table_content/list') }}" class="buisness_nav_a">
+                    <span class="lbl"> Table of Contents </span>
+                </a>
+            </li> 
+            <li class="for_hover {{ active(url('admin/content_upload/list'), 'active') }}">
+              <a href="{{ url('admin/content_upload/list') }}" class="buisness_nav_a">
+                  <span class="lbl">Content Upload</span>
+              </a>
+            </li>
+            <li class="for_hover {{ active(url('admin/user_manual_note/list'), 'active') }}">
+              <a href="{{ url('admin/user_manual_note/list') }}" class="buisness_nav_a">
+                  <span class="lbl">CRM Note</span>
+              </a>
+            </li>
+            <li class="for_hover {{ active(url('admin/manual-note-structure'), 'active') }}">
+              <a href="{{ url('admin/manual-note-structure') }}" class="buisness_nav_a">
+                  <span class="lbl">CRM Note Preview</span>
+              </a>
+            </li>
+            </ul>
+          </div>
+        </li>
           
           <!-- <li class="red {{ active(route('admin.slstes.list')) }}">
               <a href="{{ route('admin.slstes.list') }}" class="buisness_nav_a">
@@ -213,7 +244,7 @@
           @endif
         </ul>
       </div>
-      <div class="sidebar-footer" style="display: block; bottom: 65px !important;">
+      {{-- <div class="sidebar-footer" style="display: block; bottom: 65px !important;">
         <style type="text/css">
           #sams_apply_nav{
             margin: 0;
@@ -234,7 +265,7 @@
           </ul>
         </div>
 
-      </div>
+      </div> --}}
     </div>
   </nav>
 </div>

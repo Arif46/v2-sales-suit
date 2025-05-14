@@ -340,4 +340,8 @@ class Company extends Model{
 
     }
 
+	public function main_agents(){
+		return $this->hasMany('App\Models\Agent', 'company_id')->whereNUll('deleted_at')->where('type', 1);
+	}
+
 }

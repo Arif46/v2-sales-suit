@@ -188,7 +188,7 @@ Route::get('/admins/manage-tickets/ticket-details-new/{id}','Admin\ManageTicketC
 
 //------------------ New Comment :: SAMS CRM-----------------------------------
 
- Route::get('crm_trail', 'Admin\MemberController@crm_trial');
+ Route::get('crm_trial', 'Admin\MemberController@crm_trial');
  Route::get('crm_paid', 'Admin\MemberController@crm_paid');
  Route::get('crm_incomplete', 'Admin\MemberController@crm_incomplete');
  Route::get('crm_expired', 'Admin\MemberController@crm_expired');
@@ -1047,9 +1047,9 @@ Route::get(
 Route::get(
 	'training-request', 'HomeController@training_request'
 );
-Route::get(
-	'support', 'HomeController@support'
-);
+// Route::get(
+// 	'support', 'HomeController@support'
+// );
 
 Route::group([
 	'middleware'=>['admin'],
@@ -1125,6 +1125,56 @@ Route::group([
 ], function(){
 	Route::get('agent-acitivity-count','AdminController@agent_acivity_job');
 });
+
+// User Manual Routes
+Route::group(['prefix' => 'table_content', 'as' => 'table_content.'], function() {
+    // Existing routes
+    Route::get('list', 'Admin\UserManualTableContentController@index')->name('table_content_list');
+    Route::get('create', 'Admin\UserManualTableContentController@create')->name('table_content_create');
+    Route::post('store', 'Admin\UserManualTableContentController@store')->name('table_content_store');
+    Route::get('edit/{id}', 'Admin\UserManualTableContentController@edit')->name('table_content_edit');
+    Route::put('update/{id}', 'Admin\UserManualTableContentController@update')->name('table_content_update');
+	Route::get('delete/{id}', 'Admin\UserManualTableContentController@destroy')->name('table_content_delete');
+	Route::post('status', 'Admin\UserManualTableContentController@toggleStatus')->name('table_content_status_update');    
+});
+
+
+// User Manual Routes
+Route::group(['prefix' => 'content_upload', 'as' => 'content_upload.'], function() {
+    // Existing routes
+    Route::get('list', 'Admin\UserManualContentUploadController@index')->name('content_upload_list');
+    Route::get('create', 'Admin\UserManualContentUploadController@create')->name('content_upload_create');
+    Route::post('store', 'Admin\UserManualContentUploadController@store')->name('content_upload_store');
+    Route::get('edit/{id}', 'Admin\UserManualContentUploadController@edit')->name('content_upload_edit');
+    Route::put('update/{id}', 'Admin\UserManualContentUploadController@update')->name('content_upload_update');
+	Route::get('delete/{id}', 'Admin\UserManualContentUploadController@destroy')->name('content_upload_delete');
+	// Route::get('status', 'Admin\UserManualContentUploadController@toggleStatus');
+
+	Route::get('status/{id}', 'Admin\UserManualContentUploadController@toggleStatus');
+    
+    // New routes for chapter/subchapter operations
+    Route::get('get_sub_chapters', 'Admin\UserManualContentUploadController@getSubChapters')->name('get_sub_chapters');
+    Route::get('get_sub_chapter_content', 'Admin\UserManualContentUploadController@getSubChapterContent')->name('get_sub_chapter_content');
+});
+
+// User Manual note Routes
+Route::group(['prefix' => 'user_manual_note', 'as' => 'user_manual_note.'], function() {
+	// Existing routes
+	Route::get('list', 'Admin\UserManualNoteController@index')->name('user_manual_note_list');
+	Route::get('create', 'Admin\UserManualNoteController@create')->name('user_manual_note_create');
+	Route::post('store', 'Admin\UserManualNoteController@store')->name('user_manual_note_store');
+	Route::get('edit/{id}', 'Admin\UserManualNoteController@edit')->name('user_manual_note_edit');
+	Route::put('update/{id}', 'Admin\UserManualNoteController@update')->name('user_manual_note_update');
+	Route::get('delete/{id}', 'Admin\UserManualNoteController@destroy')->name('user_manual_note_delete');
+	Route::get('status', 'Admin\UserManualNoteController@toggleStatus')->name('user_manual_note_status_update');    
+
+	Route::get('get_sub_chapters', 'Admin\UserManualNoteController@getSubChapters')->name('get_sub_chapters');
+    Route::get('get_sub_chapter_content', 'Admin\UserManualNoteController@getSubChapterContent')->name('get_sub_chapter_content');
+});
+
+Route::get('manual-note-structure', 'Admin\UserManualNoteController@user_guideline');
+
+Route::get('manual-note', 'Admin\UserManualNoteController@getManualNote');
 
 
 

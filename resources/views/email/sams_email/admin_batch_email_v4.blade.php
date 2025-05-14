@@ -125,7 +125,7 @@
 
 			<p class="text-center" style="Margin:0;Margin-bottom:10px;color:#333e49;font-family:Helvetica,Arial,sans-serif;font-size:11px;font-weight:400;line-height:175%;margin:0;margin-bottom:10px;padding-bottom:0;padding-left:0;padding-right:0;padding-top:0;text-align:center">
 				SAMS Global Solutions Ltd<br>
-				The Workstation, 15 Paternoster Row, Sheffield S1 2BX, United Kingdom<br>
+				{!! samsCrmCompanyAddress() !!}<br>
 
 				You’re receiving this email because you signed up for news and updates from SAMS Global. <br> To unsubscribe please click "Unsubscribe". <br>
 

@@ -29,7 +29,7 @@ class AdminController extends Controller{
         $admin = Auth::guard('admin')->user();
 
         if($admin->type==2){
-            return redirect('admin/crm_trail');
+            return redirect('admin/crm_trial');
         }
 
         $carbon = new \Carbon\Carbon;
@@ -708,7 +708,7 @@ class AdminController extends Controller{
 
 
     public function lead_login_job(Request $req) {
-
+        
         $date = new \DateTime($req->year.'-'.$req->month.'-01'); 
         $days = intval($date->format('t')) + 1;
 

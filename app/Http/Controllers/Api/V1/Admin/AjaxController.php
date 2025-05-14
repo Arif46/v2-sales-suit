@@ -79,13 +79,13 @@ class AjaxController extends Controller{
         $company_ids=model('Company')::where([
           'country_id'=>$req->country,
           'status'=>1
-        ])->pluck('id');
+        ])->whereIn('apply_preference_status',[1,3])->pluck('id');
 
       }else{
 
         $company_ids=model('Company')::where([
           'status'=>1
-        ])->pluck('id');
+        ])->whereIn('apply_preference_status',[1,3])->pluck('id');
 
       }
 
@@ -100,7 +100,8 @@ class AjaxController extends Controller{
 
           $cs_company_ids=model('Company')::where([
             'is_trial'=>1
-          ])->whereIn(
+          ])->whereIn('apply_preference_status',[1,3])
+          ->whereIn(
             'id', $company_ids
           )->pluck('id');
 
@@ -110,7 +111,8 @@ class AjaxController extends Controller{
             'is_trial'=>0
           ])->whereDate(
             'expired_date', '>=', now()->toDateString()
-          )->whereIn(
+          )->whereIn('apply_preference_status',[1,3])
+          ->whereIn(
             'id', $company_ids
           )->pluck('id');
 
@@ -118,7 +120,8 @@ class AjaxController extends Controller{
 
           $cs_company_ids=model('InitialSetupStatus')::where(function($q){
             $q->whereNull('overall_setup_status')->orWhere('overall_setup_status', 0);
-          })->whereIn(
+          })
+          ->whereIn(
             'company_id', $company_ids
           )->pluck('company_id');
 
@@ -126,7 +129,9 @@ class AjaxController extends Controller{
 
           $cs_company_ids=model('Company')::whereDate(
             'expired_date', '<', now()->toDateString()
-          )->whereIn('membership', [2, 3, 6])->whereIn(
+          )->whereIn('apply_preference_status',[1,3])
+          ->whereIn('membership', [2, 3, 6])
+          ->whereIn(
             'id', $company_ids
           )->pluck('id');
 
@@ -134,7 +139,8 @@ class AjaxController extends Controller{
 
             $cs_company_ids=model('Company')::whereDate(
               'expired_date', '<', now()->toDateString()
-            )->whereIn('membership', [2, 3, 6])->whereIn(
+            )->whereIn('apply_preference_status',[1,3])
+            ->whereIn('membership', [2, 3, 6])->whereIn(
               'id', $company_ids
             )->pluck('id');
   
@@ -183,13 +189,15 @@ class AjaxController extends Controller{
             $company_ids=model('Company')::where([
             'country_id'=>$req->country,
             'status'=>1
-            ])->pluck('id');
+            ])->whereIn('apply_preference_status', [1, 3])
+            ->pluck('id');
 
         }else{
 
             $company_ids=model('Company')::where([
             'status'=>1
-            ])->pluck('id');
+            ])->whereIn('apply_preference_status', [1, 3])
+            ->pluck('id');
 
         }
 
@@ -204,7 +212,7 @@ class AjaxController extends Controller{
 
                 $cs_company_ids=model('Company')::where([
                     'is_trial'=>1
-                ])->whereIn(
+                ])->whereIn('apply_preference_status', [1, 3])->whereIn(
                     'id', $company_ids
                 )->pluck('id');
 
@@ -214,7 +222,8 @@ class AjaxController extends Controller{
                     'is_trial'=>0
                 ])->whereDate(
                     'expired_date', '>=', now()->toDateString()
-                )->whereIn(
+                )->whereIn('apply_preference_status', [1, 3])
+                ->whereIn(
                     'id', $company_ids
                 )->pluck('id');
 
@@ -222,7 +231,8 @@ class AjaxController extends Controller{
 
                 $cs_company_ids=model('InitialSetupStatus')::where(function($q){
                     $q->whereNull('overall_setup_status')->orWhere('overall_setup_status', 0);
-                })->whereIn(
+                })
+                ->whereIn(
                     'company_id', $company_ids
                 )->pluck('company_id');
 
@@ -230,7 +240,8 @@ class AjaxController extends Controller{
 
                 $cs_company_ids=model('Company')::whereDate(
                     'expired_date', '<', now()->toDateString()
-                )->whereIn('membership', [2, 3, 6])->whereIn(
+                )->whereIn('apply_preference_status', [1, 3])
+                ->whereIn('membership', [2, 3, 6])->whereIn(
                     'id', $company_ids
                 )->pluck('id');
 
