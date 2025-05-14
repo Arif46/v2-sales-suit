@@ -199,7 +199,7 @@ class UserManualContentUploadController extends Controller
         $request->validate([
             'chapter_id'        => 'required',
             'sub_chapter_id'    => 'nullable',
-            'content'           => 'required',
+            'content'           => 'required|string|min:20',
             'remarks'           => 'nullable',
         ]);
 
