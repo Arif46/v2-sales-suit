@@ -97,7 +97,7 @@
                                 Manual Content
                                 <span class="color-red">*</span>
                             </label>
-                            <textarea class="form-control summernote" name="content" id="content" rows="10" required></textarea>
+                            <textarea class="form-control summernote" name="content" id="content" rows="10"></textarea>
                         </fieldset>
                     </div>
                 </div><!--.row-->
