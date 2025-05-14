@@ -94,14 +94,16 @@ class UserManualContentUploadController extends Controller
         return view('admin.user_manual.content_upload.add', compact('chapters'));
     }
 
+    
     public function store(Request $request)
     {
         $request->validate([
             'chapter_id'        => 'required',
             'sub_chapter_id'    => 'nullable',
-            'content'           => 'required',
+            'content'           => 'required|string|min:20',
             'remarks'           => 'nullable',
         ]);
+
 
         // Decode tags if provided (expects JSON array like: [{"value":"tag1"},{"value":"tag2"}])
         $tags = [];
