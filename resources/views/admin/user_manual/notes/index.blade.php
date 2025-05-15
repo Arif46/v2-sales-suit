@@ -196,15 +196,16 @@
 
             <div class="row">
 
-                <div class="col-md-6">
-                    <h2 style="font-size: 1rem;color: rgb(98, 95, 139);"><strong>Note List</strong></h2>
+                <div class="col-md-10">
+                    <h2 style="font-size: 1rem;color: rgb(98, 95, 139);" class="mb-1"><strong>Manage CRM Knowledgebase</strong></h2>
+                    <p style="    font-size: 13px; color: #545454;">A feature-wise repository to gather and store all <strong>specifications and notes,</strong> enabling efficient knowledge sharing within internal teams.</p>
                 </div>
 
-                <div class="col-md-6 text-right">
+                <div class="col-md-2 text-right">
                     <div class="top_btn_part">
                         <a href="{{ url('admin/user_manual_note/create') }}" class="btn btn-inline btn-secondary pull-right">
                             <i class="fa fa-plus"></i>
-                            Add Note
+                            Add/Edit Content
                          </a>
                     </div>
                 </div>

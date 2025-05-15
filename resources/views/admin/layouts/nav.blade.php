@@ -198,10 +198,10 @@
           </div>
         </li>
 
-        <li class="sidebar-dropdown for_hover  {{ active([url('admin/table_content/list'), url('admin/content_upload/list'),  url('admin/user_manual_note/list'), url('admin/content-note')], 'opened') }}">
+        <li class="sidebar-dropdown for_hover  {{ active([url('admin/table_content/list'), url('admin/content_upload/list'),  url('admin/user_manual_note/list'), url('admin/content-note')], 'opened') }}"><li class="sidebar-dropdown for_hover  {{ active([url('admin/table_content/list'), url('admin/content_upload/list'),  url('admin/user_manual_note/list'), url('admin/content-note')], 'opened') }}">
           <a href="#" class="buisness_nav_a">
-            <i class="fa fa-book"></i>
-            <span> User Manual </span>
+            <i class="fa fa-folder-open"></i>
+            <span> Manage Content </span>
           </a>
           <div class="sidebar-submenu">
             <ul>
@@ -212,21 +212,23 @@
             </li> 
             <li class="for_hover {{ active(url('admin/content_upload/list'), 'active') }}">
               <a href="{{ url('admin/content_upload/list') }}" class="buisness_nav_a">
-                  <span class="lbl">Content Upload</span>
+                  <span class="lbl">Manage UserGuide</span>
               </a>
             </li>
             <li class="for_hover {{ active(url('admin/user_manual_note/list'), 'active') }}">
               <a href="{{ url('admin/user_manual_note/list') }}" class="buisness_nav_a">
-                  <span class="lbl">CRM Note</span>
-              </a>
-            </li>
-            <li class="for_hover {{ active(url('admin/manual-note-structure'), 'active') }}">
-              <a href="{{ url('admin/manual-note-structure') }}" class="buisness_nav_a">
-                  <span class="lbl">CRM Note Preview</span>
+                  <span class="lbl">Manage Knowledgebase</span>
               </a>
             </li>
             </ul>
           </div>
+        </li>
+
+        <li class="for_hover {{ active(url('admin/manual-note-structure'), 'active') }}">
+          <a href="{{ url('admin/manual-note-structure') }}" class="buisness_nav_a">
+            <i class="fa fa-book"></i>
+            <span>Knowledgebase</span>
+          </a>
         </li>
           
           <!-- <li class="red {{ active(route('admin.slstes.list')) }}">
