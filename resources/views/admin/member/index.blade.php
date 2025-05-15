@@ -832,7 +832,7 @@
 
                                     @if($row->company_package->name != NULL)
                                         <label class="label custom-label mb-1 d-block" style="font-size: 12px;color: rgb(61, 84, 71);background: rgb(219, 228, 234); font-weight: bold;">
-                                            <span style="font-size: 12px; color: #868e96;">{{$row->company_package->name}}</span>
+                                            <span style="font-size: 12px; color: #868e96;">{{$row->company_package}}</span>
                                         </label>
                                         @if(count($row->company_paid_invoices) > 0)
                                         <hr style="margin: .1em 0 !important;">
