@@ -315,7 +315,7 @@
                                 <div class="box_top">
                                     <div class="row">
                                         <div class="col-12 col-sm-7 col-md-7 col-lg-7">
-                                            <h1>Content Note</h1>
+                                            <h1>CRM Knowledgebase</h1>
                                         </div>
                                         <div class="col-12 col-sm-5 col-md-5 col-lg-5">
                                             <div class="img_box">
