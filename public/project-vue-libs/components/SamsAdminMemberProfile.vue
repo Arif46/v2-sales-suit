@@ -72,7 +72,7 @@
 							</div>
 						</div>
 
-						{{ company_current_pkg }}
+						<!-- {{ company_current_pkg }} -->
 						<span v-if="company_current_pkg != 'Trial'" class="premium_badge">Paid Account</span>
 						<div class="top_counter_box">
 
