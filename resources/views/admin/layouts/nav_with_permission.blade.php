@@ -201,7 +201,6 @@ $auth_admin=auth_user('admin');
             </div>
           </li>
 
-          @if($auth_admin->email == 'sahara@iecc.co.uk' || $auth_admin->email == 'helaldu@gmail.com')
           <li class="sidebar-dropdown for_hover  {{ active([url('admin/table_content/list'), url('admin/content_upload/list'),  url('admin/user_manual_note/list'), url('admin/content-note')], 'opened') }}">
             <a href="#" class="buisness_nav_a">
               <i class="fa fa-book"></i>
@@ -232,7 +231,6 @@ $auth_admin=auth_user('admin');
               </ul>
             </div>
           </li>
-          @endif
 
           @endif
         </ul>
