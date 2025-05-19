@@ -10,7 +10,7 @@
             
             <div class="remarks_add_title_top">
                <div class="left">
-                  <input type="text" class="form-control" name="" v-model="remarksObj.remarks" placeholder="Add a Remark ..." required="">
+                  <input type="text" class="form-control" name="" v-model="remarksObj.remarks" placeholder="Add a Note ..." required="" style="height: 50px;">
                </div>
                <div class="right">
                   <button type="button" class="btn submit_button" @click="createRemarks"><i class="fa fa-save" aria-hidden="true"></i></button>
@@ -144,6 +144,8 @@ export default {
                 ref.alert(res.msg);
                 ref.modal_show = false
                 ref.wait_me('remarks-loading', 'hide')
+
+                ref.remarksObj.remarks = "";
             }).fail(function(err){
                 ref.alert(ref.err_msg(err), 'error');
                 ref.wait_me('remarks-loading', 'hide')

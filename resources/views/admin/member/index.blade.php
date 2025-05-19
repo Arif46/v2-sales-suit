@@ -830,7 +830,21 @@
                                         @endif
                                     </label>--}}
 
-                                    @if($row->company_package->name != NULL)
+                                    @php
+                                        $company_current_pkg = '';
+                                        if(now()->lt(now()->parse($row->expired_date))) {
+                                            if($row->membership > 1) {
+                                                $company_current_pkg = cn($company_details, 'package.name');
+                                            } elseif($row->is_trial == 1) {
+                                                $company_current_pkg = 'Trial';
+                                            }
+                                        } else {
+                                            $company_current_pkg = 'Expired';
+                                        }
+                                    @endphp
+                                
+
+                                    {{-- @if($row->company_package->name != NULL)
                                         <label class="label custom-label mb-1 d-block" style="font-size: 12px;color: rgb(61, 84, 71);background: rgb(219, 228, 234); font-weight: bold;">
                                             <span style="font-size: 12px; color: #868e96;">{{$row->company_package->name}}</span>
                                         </label>
@@ -843,7 +857,22 @@
 
                                     @else
                                         <span class="badge badge-secondary badge-sm" style="font-size: 12px;background: #dedbf1 !important;color: #535353;display: block;width: 19%;margin-left: 39.5%;margin-bottom: 5px;">-</span>
+                                    @endif --}}
+
+                                    @if($company_current_pkg != '')
+                                        <label class="label custom-label mb-1 d-block" style="font-size: 12px;color: rgb(61, 84, 71);background: rgb(219, 228, 234); font-weight: bold;">
+                                            <span style="font-size: 12px; color: #868e96;">{{ $company_current_pkg }}</span>
+                                        </label>
+                                        @if(count($row->company_paid_invoices) > 0)
+                                            <hr style="margin: .1em 0 !important;">
+                                            <span class="badge badge-secondary badge-sm tooltips" title="Total Invoice" style="font-size: 12px;background: #dedbf1 !important;color: #535353;display: block;width: 19%;margin-left: 39.5%;margin-bottom: 5px;">
+                                                {{ count($row->company_paid_invoices) ?? 0 }}
+                                            </span>
+                                        @endif
+                                    @else
+                                        <span class="badge badge-secondary badge-sm" style="font-size: 12px;background: #dedbf1 !important;color: #535353;display: block;width: 19%;margin-left: 39.5%;margin-bottom: 5px;">-</span>
                                     @endif
+                                    
                                     <br>
 
                                     @if(!active(url('admin/crm_trial')))

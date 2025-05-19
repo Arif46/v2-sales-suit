@@ -221,6 +221,7 @@
                                     {{-- <th class="text-center">Sub Chapter Name</th> --}}
                                     <th class="text-center">Content</th>
                                     <th class="text-center">Last Modify</th>
+                                    <th class="text-center">Status</th>
                                     <th class="text-center">Action</th>
                                 </tr>
                             </thead>
@@ -229,7 +230,7 @@
                                     @foreach($contents as $key => $content)
                                         <tr style="width: 100%;">
                                             <td class="text-center">{{ $key + 1 }}</td>
-                                            <td class="text-left">
+                                            <td class="text-left" style="width:15%">
                                                 @if($content->sub_chapter_id)
                                                     <span class="chapter-name" style="font-weight: bold;" title="chapter name">{{ $content->chapter_name }}</span>
                                                     &gt;&gt;&gt; 
@@ -248,7 +249,7 @@
                                                 {{ $limitedWords }}{{ count($words) > 15 ? '...' : '' }}
                                             </td>
                         
-                                            <td class="text-center">
+                                            <td class="text-center" style="width:15%">
                                                 @if($content->updated_by || $content->added_by)
                                                     {{-- <strong>Updated By:</strong>  --}}
                                                     <strong> 
@@ -273,14 +274,17 @@
                                                     N/A
                                                 @endif
                                             </td>
+
+                                            <td>
+                                                  <input type="checkbox" name="status{{ $content->id }}" @if($content->status == 1) {{ 'checked' }} @endif data-id="{{ $content->id }}">
+                                                
+                                            </td>
                         
-                                            <td class="text-center">
+                                            <td class="text-center" style="width:20%">
 
                                                 <a href="{{ url('admin/content_upload/edit/'.$content->id) }}" class="btn btn-sm btn-primary" data-toggle="tooltip" title="Edit">
                                                     <i class="fa fa-edit"></i>
                                                 </a>
-
-                                                
                                                 
                                                 <a href="javascript:void(0);" class="btn btn-sm btn-danger delete-button" 
                                                     data-id="{{ $content->id }}" 
@@ -290,8 +294,13 @@
                                                     <i class="fa fa-trash"></i>
                                                 </a>
 
-                                                <input type="checkbox" name="status{{ $content->id }}" @if($content->status == 1) {{ 'checked' }} @endif data-id="{{ $content->id }}">
-                                                
+                                              
+                                                <button class="btn btn-sm btn-info copy-link-button" 
+                                                    data-toggle="tooltip" 
+                                                    title="Copy Link"
+                                                    data-link="{{ env('CRM_BASE_URL') }}/agent/user-guideline?chapter={{ $content->chapter_id }}&sub_chapter={{ $content->sub_chapter }}">
+                                                    <i class="fa fa-copy"></i>
+                                                </button>
                                             </td>
                                         </tr>
                                     @endforeach
@@ -328,6 +337,85 @@
 <script>
     let oldChapterId = @json(old('chapter_id', request()->chapter_id));
     let oldSubChapterId = @json(old('sub_chapter_id', request()->sub_chapter_id));
+</script>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Copy link functionality
+        document.querySelectorAll('.copy-link-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const link = this.getAttribute('data-link');
+                copyToClipboard(link, this);
+            });
+        });
+
+        function copyToClipboard(text, button) {
+            // Method 1: Modern clipboard API
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showCopySuccess(button);
+                }).catch(err => {
+                    // If clipboard API fails, try fallback method
+                    useFallbackCopyMethod(text, button);
+                });
+            } 
+            // Method 2: Fallback for older browsers
+            else {
+                useFallbackCopyMethod(text, button);
+            }
+        }
+
+        function useFallbackCopyMethod(text, button) {
+            // Create a temporary textarea element
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';  // Prevent scrolling to bottom
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showCopySuccess(button);
+                } else {
+                    showCopyError(button);
+                }
+            } catch (err) {
+                showCopyError(button);
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        function showCopySuccess(button) {
+            // Change button appearance temporarily to show success
+            const originalInnerHTML = button.innerHTML;
+            const originalClass = button.className;
+            
+            button.innerHTML = '<i class="fa fa-check"></i>';
+            button.className = originalClass.replace('btn-info', 'btn-success');
+            
+            // Reset button after 2 seconds
+            setTimeout(() => {
+                button.innerHTML = originalInnerHTML;
+                button.className = originalClass;
+            }, 2000);
+        }
+
+        function showCopyError(button) {
+            const originalInnerHTML = button.innerHTML;
+            button.innerHTML = '<i class="fa fa-times"></i>';
+            button.className = button.className.replace('btn-info', 'btn-danger');
+            
+            setTimeout(() => {
+                button.innerHTML = originalInnerHTML;
+                button.className = button.className.replace('btn-danger', 'btn-info');
+            }, 2000);
+            
+            alert('Failed to copy link. Please try again or copy manually.');
+        }
+    });
 </script>
 
 <script type="text/javascript">

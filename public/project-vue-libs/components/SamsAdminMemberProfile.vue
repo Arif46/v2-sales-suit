@@ -72,6 +72,7 @@
 							</div>
 						</div>
 
+						<!-- {{ company_current_pkg }} -->
 						<span v-if="company_current_pkg != 'Trial'" class="premium_badge">Paid Account</span>
 						<div class="top_counter_box">
 
@@ -148,20 +149,20 @@
 					</div>
 
 					<div class="row">
-						<div class="col-md-6">
+						<div class="col-md-12">
 							<remarks v-if="company_details" 
 								:base_url="base_url" 
 								:api_token="api_token"
 								:company_id="company_details.id"
 							/>
 						</div>
-						<div class="col-md-6">
+						<!-- <div class="col-md-6">
 							<comms v-if="company_details" 
 								:base_url="base_url" 
 								:api_token="api_token"
 								:company_id="company_details.id"
 							/>
-						</div>
+						</div> -->
 					</div>
 
 					<div class="row">

@@ -111,7 +111,7 @@ class UserManualNoteController extends Controller
         if ($existingContent) {
             $this->updateManualContent($existingContent, $request->content, $admin->id);           
 
-            return redirect()->route('admin.user_manual_note.user_manual_note_list')->with('success', 'Content updated successfully.');
+            return redirect()->route('admin.user_manual_note.user_manual_note_list')->with('success', 'Note updated successfully.');
         }         
 
         $newContent = UserManualNote::create([
@@ -122,7 +122,7 @@ class UserManualNoteController extends Controller
             'created_at'     => now(),
         ]);
 
-        return redirect()->route('admin.user_manual_note.user_manual_note_list')->with('success', 'Content created successfully.');
+        return redirect()->route('admin.user_manual_note.user_manual_note_list')->with('success', 'Note created successfully.');
     }
 
     public function edit($id)
@@ -130,7 +130,7 @@ class UserManualNoteController extends Controller
         $userManualContent = UserManualNote::where('id', $id)->first();
 
         if (!$userManualContent) {
-            return redirect()->route('admin.user_manual.notes.index')->with('error', 'Content not found.');
+            return redirect()->route('admin.user_manual.notes.index')->with('error', 'Note not found.');
         }
 
         $chapters = UserManualChapter::where('chapter_id', '0')->get(); // for dropdown
@@ -164,7 +164,7 @@ class UserManualNoteController extends Controller
         if ($existingContent) {
             $this->updateManualContent($existingContent, $request->content, $admin->id);
            
-            return redirect()->route('admin.user_manual_note.user_manual_note_list')->with('success', 'Content updated successfully.');
+            return redirect()->route('admin.user_manual_note.user_manual_note_list')->with('success', 'Note updated successfully.');
         }
 
         $newContent =  UserManualNote::create([
@@ -175,7 +175,7 @@ class UserManualNoteController extends Controller
             'created_at'     => now(),
         ]);        
 
-        return redirect()->route('admin.user_manual_note.user_manual_note_list')->with('success', 'Content created successfully.');
+        return redirect()->route('admin.user_manual_note.user_manual_note_list')->with('success', 'Note created successfully.');
 
     }
 
@@ -184,13 +184,13 @@ class UserManualNoteController extends Controller
         $userManualContent = UserManualNote::find($id);
 
         if (!$userManualContent) {
-            return redirect()->route('admin.user_manual_note.user_manual_note_list')->with('error', 'Content not found.');
+            return redirect()->route('admin.user_manual_note.user_manual_note_list')->with('error', 'Note not found.');
         }
 
         // Delete the content
         $userManualContent->delete();
 
-        return redirect()->route('admin.user_manual_note.user_manual_note_list')->with('success', 'Content deleted successfully.');
+        return redirect()->route('admin.user_manual_note.user_manual_note_list')->with('success', 'Note deleted successfully.');
     }
 
     public function toggleStatus(Request $request)

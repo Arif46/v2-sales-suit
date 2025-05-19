@@ -94,14 +94,16 @@ class UserManualContentUploadController extends Controller
         return view('admin.user_manual.content_upload.add', compact('chapters'));
     }
 
+    
     public function store(Request $request)
     {
         $request->validate([
             'chapter_id'        => 'required',
             'sub_chapter_id'    => 'nullable',
-            'content'           => 'required',
+            'content'           => 'required|string|min:20',
             'remarks'           => 'nullable',
         ]);
+
 
         // Decode tags if provided (expects JSON array like: [{"value":"tag1"},{"value":"tag2"}])
         $tags = [];
@@ -145,8 +147,8 @@ class UserManualContentUploadController extends Controller
                 // If no tags are provided, delete existing tags
                 UserManualTag::where('content_id', $existingContent->id)->delete();
             }
-
-            return redirect()->route('admin.content_upload.content_upload_list')->with('success', 'Content updated successfully.');
+            return redirect()->back()->with('success', 'Content Updated successfully.');
+            // return redirect()->route('admin.content_upload.content_upload_list')->with('success', 'Content updated successfully.');
         }         
 
         $newContent = UserManualContent::create([
@@ -197,7 +199,7 @@ class UserManualContentUploadController extends Controller
         $request->validate([
             'chapter_id'        => 'required',
             'sub_chapter_id'    => 'nullable',
-            'content'           => 'required',
+            'content'           => 'required|string|min:20',
             'remarks'           => 'nullable',
         ]);
 
