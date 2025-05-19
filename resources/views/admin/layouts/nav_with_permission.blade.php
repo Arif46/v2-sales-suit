@@ -158,7 +158,7 @@ $auth_admin=auth_user('admin');
             </a>
           </li>
           @endif
-           @if(in_array($auth_admin->type, [1, 5]))
+          @if(in_array($auth_admin->type, [1, 5]))
           <li class="{{ active([url('admin/request'), url('admin/demo-request'), url('admin/training-request')], 'active') }} for_hover">
             <a href="{{ url('admin/demo-request') }}" class="buisness_nav_a">
               <i class="fa fa-spinner"></i>
@@ -233,7 +233,6 @@ $auth_admin=auth_user('admin');
               <span>Knowledgebase</span>
             </a>
           </li>
-
           @endif
         </ul>
       </div>
