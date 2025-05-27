@@ -4466,6 +4466,8 @@ class AjaxController extends Controller{
         'q_form_url'=>'nullable|url',
         'subagent_portal_url'=>'nullable|url',
         'student_url'=>'nullable|url', 
+        'student_event_reg_url'=>'nullable|url', 
+        'event_delegate_url'=>'nullable|url', 
       ]);
 
       if($validator->fails()) {
@@ -4486,6 +4488,8 @@ class AjaxController extends Controller{
       $lebling->q_form_url = rtrim($req->q_form_url,"/");
       $lebling->subagent_portal_url = rtrim($req->subagent_portal_url,"/");
       $lebling->student_portal_url = rtrim($req->student_url,"/"); 
+      $lebling->student_event_reg_url = rtrim($req->student_event_reg_url,"/"); 
+      $lebling->event_delegate_url = rtrim($req->event_delegate_url,"/"); 
       $lebling->creator_id = $auth_admin->id;
       $lebling->created_at = date('Y-m-d H:i:s');
       $lebling->save();
