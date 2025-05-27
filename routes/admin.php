@@ -1176,6 +1176,8 @@ Route::get('manual-note-structure', 'Admin\UserManualNoteController@user_guideli
 
 Route::get('manual-note', 'Admin\UserManualNoteController@getManualNote');
 
+Route::get('feature-analysis/{table_name}', 'Admin\SalesSuitsController@featureAnalysis');
+
 
 
  

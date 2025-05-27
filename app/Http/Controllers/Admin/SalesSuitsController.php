@@ -10,6 +10,7 @@ use Auth;
 use File; 
 use Excel;
 use DB;
+use Schema;
  
 
 class SalesSuitsController extends Controller
@@ -619,6 +620,54 @@ class SalesSuitsController extends Controller
 
             return redirect()->back()->with('success','successfully saved');
 
+    }
+
+    public function featureAnalysis($table_name){
+        // Trim and sanitize table name
+        $tableName = trim($tableName);
+
+        // Debug step: log or echo the table name
+        if (!Schema::hasTable($tableName)) {
+            return "⚠️ Table '{$tableName}' does not exist. Please check the table name.";
+        }
+
+        // Check for company_id column
+        if (!Schema::hasColumn($tableName, 'company_id')) {
+            return "⚠️ The table '{$tableName}' does not have a 'company_id' column.";
+        }
+
+        // Count usage per company
+        $usageData = DB::table($tableName)
+            ->select('company_id', DB::raw('COUNT(*) as usage_count'))
+            ->groupBy('company_id');
+
+        // Join with companies to get company name, package, and expired_date
+        $report = DB::table('companies as c')
+            ->joinSub($usageData, 'u', function ($join) {
+                $join->on('c.id', '=', 'u.company_id');
+            })
+            ->whereNotNull('c.package') // Only include clients with package
+            ->select(
+                'c.id as company_id',
+                'c.name as company_name',
+                'c.package',
+                'c.expired_date',
+                'u.usage_count'
+            )
+            ->get();
+
+        // Total usage for percentage
+        $totalUsage = $report->sum('usage_count');
+
+        // Append percentage to each record
+        $report->transform(function ($item) use ($totalUsage) {
+            $item->usage_percentage = $totalUsage > 0
+                ? round(($item->usage_count / $totalUsage) * 100, 2)
+                : 0;
+            return $item;
+        });
+
+        return $report;
     }
  
 }
