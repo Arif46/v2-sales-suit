@@ -622,52 +622,94 @@ class SalesSuitsController extends Controller
 
     }
 
-    public function featureAnalysis($table_name){
-        // Trim and sanitize table name
-        $tableName = trim($tableName);
+    public function featureAnalysis()
+    {
 
-        // Debug step: log or echo the table name
-        if (!Schema::hasTable($tableName)) {
-            return "⚠️ Table '{$tableName}' does not exist. Please check the table name.";
+        $features = [
+            ['label' => 'lead', 'table' => 'leads', 'company_column' => 'company_id', 'join_leads' => false],
+            ['label' => 'enrollment', 'table' => 'enrollments', 'company_column' => 'company_id', 'join_leads' => true],
+            ['label' => 'comms', 'table' => 'crm', 'company_column' => 'company_id', 'join_leads' => true],
+            ['label' => 'reminder', 'table' => 'agent_reminders', 'company_column' => 'agent_id', 'join_leads' => false],
+            ['label' => 'task', 'table' => 'tasks', 'company_column' => 'company_id', 'join_leads' => false],
+            ['label' => 'membership_fees', 'table' => 'lead_initial_payments', 'company_column' => 'company_id', 'join_leads' => true],
+            ['label' => 'remarks', 'table' => 'lead_remarks', 'company_column' => 'company_id', 'join_leads' => true],
+            ['label' => 'apply_service', 'table' => 'apply_applications', 'company_column' => 'company_id', 'join_leads' => true],
+        ];
+        
+        // Get all eligible companies
+        $companies = DB::table('companies as c')
+            ->whereIn('membership', [2, 3, 6])
+            ->where('expired_date', '>', now())
+            ->select('c.id as company_id', 'c.name as company_name', 'c.expired_date')
+            ->get()
+            ->keyBy('company_id');
+
+        $report = [];
+
+        // Initialize report structure
+        foreach ($companies as $company) {
+            $report[$company->company_id] = [
+                'company_id' => $company->company_id,
+                'company_name' => $company->company_name,
+                'expired_date' => $company->expired_date,
+            ];
         }
 
-        // Check for company_id column
-        if (!Schema::hasColumn($tableName, 'company_id')) {
-            return "⚠️ The table '{$tableName}' does not have a 'company_id' column.";
-        }
+        // Loop over features
+        foreach ($features as $feature) {
+            $label = $feature['label'];
+            $table = $feature['table'];
+            $column = $feature['company_column'];
+            $joinLeads = $feature['join_leads'] ?? false;
+        
+            if (!Schema::hasTable($table)) {
+                continue;
+            }
+        
+            if ($joinLeads) {
+                if($label == 'comms'){
+                    $usageData = DB::table($table . ' as t')
+                    ->join('leads as l', 't.lead_id', '=', 'l.id')
+                    ->where('t.crm_type', 'crm')
+                    ->select('l.company_id', DB::raw('COUNT(*) as usage_count'))
+                    ->groupBy('l.company_id')
+                    ->get()
+                    ->keyBy('company_id');
+                }else{
+                    $usageData = DB::table($table . ' as t')
+                    ->join('leads as l', 't.lead_id', '=', 'l.id')
+                    ->select('l.company_id', DB::raw('COUNT(*) as usage_count'))
+                    ->groupBy('l.company_id')
+                    ->get()
+                    ->keyBy('company_id');
+                }
+            } else {
+                $usageData = DB::table($table)
+                    ->select($column . ' as company_id', DB::raw('COUNT(*) as usage_count'))
+                    ->groupBy($column)
+                    ->get()
+                    ->keyBy($column);
+            }
+        
+            $totalUsage = $usageData->sum('usage_count');
+        
+            foreach ($report as $companyId => &$company) {
+                $count = $usageData[$companyId]->usage_count ?? 0;
+                $company[$label . '_count'] = $count;
+                $company[$label . '_percent'] = $totalUsage > 0
+                    ? round(($count / $totalUsage) * 100, 2)
+                    : 0;
+            }
+        }        
 
-        // Count usage per company
-        $usageData = DB::table($tableName)
-            ->select('company_id', DB::raw('COUNT(*) as usage_count'))
-            ->groupBy('company_id');
+        //return array_values($report);
 
-        // Join with companies to get company name, package, and expired_date
-        $report = DB::table('companies as c')
-            ->joinSub($usageData, 'u', function ($join) {
-                $join->on('c.id', '=', 'u.company_id');
-            })
-            ->whereNotNull('c.package') // Only include clients with package
-            ->select(
-                'c.id as company_id',
-                'c.name as company_name',
-                'c.package',
-                'c.expired_date',
-                'u.usage_count'
-            )
-            ->get();
-
-        // Total usage for percentage
-        $totalUsage = $report->sum('usage_count');
-
-        // Append percentage to each record
-        $report->transform(function ($item) use ($totalUsage) {
-            $item->usage_percentage = $totalUsage > 0
-                ? round(($item->usage_count / $totalUsage) * 100, 2)
-                : 0;
-            return $item;
-        });
-
-        return $report;
+        return view('admin.feature-usage', [
+            'report' => $report,
+            'features' => $features,
+        ]);
     }
+
+
  
 }
