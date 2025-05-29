@@ -629,7 +629,7 @@ class SalesSuitsController extends Controller
             ['label' => 'lead', 'table' => 'leads', 'company_column' => 'company_id', 'join_leads' => false],
             ['label' => 'enrollment', 'table' => 'enrollments', 'company_column' => 'company_id', 'join_leads' => true],
             ['label' => 'comms', 'table' => 'crm', 'company_column' => 'company_id', 'join_leads' => true],
-            ['label' => 'reminder', 'table' => 'agent_reminders', 'company_column' => 'agent_id', 'join_leads' => false],
+            ['label' => 'reminder', 'table' => 'reminders', 'company_column' => 'company_id', 'join_leads' => true],
             ['label' => 'task', 'table' => 'tasks', 'company_column' => 'company_id', 'join_leads' => false],
             ['label' => 'membership_fees', 'table' => 'lead_initial_payments', 'company_column' => 'company_id', 'join_leads' => true],
             ['label' => 'remarks', 'table' => 'lead_remarks', 'company_column' => 'company_id', 'join_leads' => true],

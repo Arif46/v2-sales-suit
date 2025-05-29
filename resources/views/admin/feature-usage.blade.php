@@ -23,7 +23,7 @@
                     @foreach($report as $row)
                         <tr>
                             <td>{{ $row['company_id'] }}</td>
-                            <td>{{ $row['company_name'] }}
+                            <td><strong>{{ $row['company_name'] }}</strong>
                                 <br>
                                 Expire Date : {{ \Carbon\Carbon::parse($row['expired_date'])->format('Y-m-d') }}
                             </td>
