@@ -1130,6 +1130,8 @@ class ModalController extends Controller{
             return $msg;
 
         }elseif($name=="create_billing_invoice"){
+
+            $company=model('Company')::find($request->company);
         
             if($request->subscrip_type == 'subscription'){
                 $validator = \Validator::make($request->all(), [
@@ -1146,7 +1148,7 @@ class ModalController extends Controller{
 
                 // dd($request->all());
 
-                $company=model('Company')::find($request->company);
+                
                 $package=model('Package')::find($request->package_id);
 
                 if($request->add_user < $package->num_of_user){
@@ -1288,6 +1290,10 @@ class ModalController extends Controller{
                 $invoice->net_total = $request->total_val + $request->discount;
                 $invoice->discount = $request->discount ?? 0.00;
                 $invoice->grand_total = $request->total_val;
+                // if($company->country_id==826){
+                    $invoice->vat_amount = $invoice->grand_total*20/100;
+                    $invoice->grand_total = $invoice->grand_total+$invoice->vat_amount;
+                // }
                 $invoice->invoice_date = now();
                 $invoice->payment_status = 'Due';
                 $invoice->remarks = $request->remarks;
