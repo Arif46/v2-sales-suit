@@ -92,8 +92,8 @@
             </div>
         
             <!-- Chart View -->
-            <div class="tab-pane fade" id="chart-view" role="tabpanel">
-                <canvas id="featureUsageChart"></canvas>
+            <div class="tab-pane fade" id="chart-view" role="tabpanel" style="overflow-x: scroll; min-width:100%;">
+                <canvas id="featureUsageChart" style="min-width: {{ count($report) * 80 }}px; height: auto; overflow-x: scroll;"></canvas>
             </div>
         </div>
         @endif

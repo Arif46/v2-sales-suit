@@ -637,7 +637,7 @@ class SalesSuitsController extends Controller
 
         // Get eligible companies
         $companies = DB::table('companies as c')
-            ->where('c.id', '!=', 7)
+            //->where('c.id', '!=', 7)
             ->whereIn('membership', [2, 3, 6])
             ->where('expired_date', '>', now())
             ->select('c.id as company_id', 'c.name as company_name', 'c.expired_date')
