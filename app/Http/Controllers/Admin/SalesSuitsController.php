@@ -624,7 +624,6 @@ class SalesSuitsController extends Controller
 
     public function featureAnalysis()
     {
-
         $features = [
             ['label' => 'lead', 'table' => 'leads', 'company_column' => 'company_id', 'join_leads' => false],
             ['label' => 'enrollment', 'table' => 'enrollments', 'company_column' => 'company_id', 'join_leads' => true],
@@ -633,10 +632,10 @@ class SalesSuitsController extends Controller
             ['label' => 'task', 'table' => 'tasks', 'company_column' => 'company_id', 'join_leads' => false],
             ['label' => 'membership_fees', 'table' => 'lead_initial_payments', 'company_column' => 'company_id', 'join_leads' => true],
             ['label' => 'remarks', 'table' => 'lead_remarks', 'company_column' => 'company_id', 'join_leads' => true],
-            ['label' => 'apply_service', 'table' => 'apply_applications', 'company_column' => 'company_id', 'join_leads' => true],
+            ['label' => 'applicationService', 'table' => 'apply_applications', 'company_column' => 'company_id', 'join_leads' => true],
         ];
-        
-        // Get all eligible companies
+
+        // Get eligible companies
         $companies = DB::table('companies as c')
             ->whereIn('membership', [2, 3, 6])
             ->where('expired_date', '>', now())
@@ -646,7 +645,7 @@ class SalesSuitsController extends Controller
 
         $report = [];
 
-        // Initialize report structure
+        // Initialize report
         foreach ($companies as $company) {
             $report[$company->company_id] = [
                 'company_id' => $company->company_id,
@@ -655,54 +654,52 @@ class SalesSuitsController extends Controller
             ];
         }
 
-        // Loop over features
         foreach ($features as $feature) {
             $label = $feature['label'];
             $table = $feature['table'];
             $column = $feature['company_column'];
             $joinLeads = $feature['join_leads'] ?? false;
-        
+
             if (!Schema::hasTable($table)) {
                 continue;
             }
-        
+
+            // Get usage data
             if ($joinLeads) {
-                if($label == 'comms'){
-                    $usageData = DB::table($table . ' as t')
-                    ->join('leads as l', 't.lead_id', '=', 'l.id')
-                    ->where('t.crm_type', 'crm')
-                    ->select('l.company_id', DB::raw('COUNT(*) as usage_count'))
-                    ->groupBy('l.company_id')
-                    ->get()
-                    ->keyBy('company_id');
-                }else{
-                    $usageData = DB::table($table . ' as t')
+                $query = DB::table($table . ' as t')
                     ->join('leads as l', 't.lead_id', '=', 'l.id')
                     ->select('l.company_id', DB::raw('COUNT(*) as usage_count'))
-                    ->groupBy('l.company_id')
-                    ->get()
-                    ->keyBy('company_id');
+                    ->groupBy('l.company_id');
+
+                if ($label === 'comms') {
+                    $query->where('t.crm_type', 'crm');
                 }
+
+                $usageData = $query->get()->keyBy('company_id');
             } else {
                 $usageData = DB::table($table)
                     ->select($column . ' as company_id', DB::raw('COUNT(*) as usage_count'))
                     ->groupBy($column)
                     ->get()
-                    ->keyBy($column);
+                    ->keyBy('company_id');
             }
-        
-            $totalUsage = $usageData->sum('usage_count');
-        
+
+            // First pass: populate counts
             foreach ($report as $companyId => &$company) {
-                $count = $usageData[$companyId]->usage_count ?? 0;
-                $company[$label . '_count'] = $count;
-                $company[$label . '_percent'] = $totalUsage > 0
-                    ? round(($count / $totalUsage) * 100, 2)
+                $company[$label . '_count'] = $usageData[$companyId]->usage_count ?? 0;
+            }
+
+            // Calculate total count for this feature
+            $totalCount = array_sum(array_column($report, $label . '_count'));
+
+            // Second pass: calculate percentage
+            foreach ($report as &$company) {
+                $count = $company[$label . '_count'];
+                $company[$label . '_percent'] = $totalCount > 0
+                    ? round(($count / $totalCount) * 100, 2)
                     : 0;
             }
-        }        
-
-        //return array_values($report);
+        }
 
         return view('admin.feature-usage', [
             'report' => $report,
