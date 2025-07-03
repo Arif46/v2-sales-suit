@@ -2078,7 +2078,7 @@ class ModalController extends Controller{
                     if($com_package_last_entry){
                         if($com_package_last_entry->expired_date >= now()){
                             
-                            $billing_month = $com_package_last_entry->billing_month + $i> 12? 1: $com_package_last_entry->billing_month;
+                            $billing_month = $com_package_last_entry->billing_month + $i> 12? $i+1: $com_package_last_entry->billing_month;
                             $billing_year =$com_package_last_entry->billing_month + $i>12?$com_package_last_entry->billing_year +1: now()->year;
 
                             $expired_date =\Carbon\Carbon::parse($com_package_last_entry->expired_date)->addMonth($invoices->pricing_period)->toDateString();
