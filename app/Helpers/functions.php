@@ -1704,6 +1704,7 @@ if(!function_exists('billing_transaction_success')){
 
 	function billing_transaction_success($invoice_id, $transaction){
 		$agent = Auth::guard('agent')->user();
+		info($agent);
 		$invoice = model('SamsInvoice')::find($invoice_id);
 		$invoice->payment_status = 'Paid';
         $invoice->payment_method = 'Credit Card';
