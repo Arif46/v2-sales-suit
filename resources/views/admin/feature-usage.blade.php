@@ -4,6 +4,9 @@
 <div class="page-content pr-3" style="padding-top: 90px;">
     <div class="container-fluid">
         <h2 class="mb-4">📊 Feature Usage Report</h2>
+        <p class="text-muted mb-3" style="font-size: 0.95rem;">
+            This report provides an overview of how different companies are using various features on the platform. The usage percentage for each feature is calculated by comparing each company's usage count with the highest usage of that specific feature across all companies.
+        </p>
 
         @if(count($report) === 0)
             <div class="alert alert-warning">No usage data available.</div>
@@ -11,17 +14,12 @@
         <ul class="nav nav-tabs" id="featureTabs" role="tablist">
             <li class="nav-item" role="presentation">
                 <button class="nav-link active" id="table-tab" data-bs-toggle="tab" data-bs-target="#table-view" type="button" role="tab">
-                    Table View
-                </button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="card-tab" data-bs-toggle="tab" data-bs-target="#card-view" type="button" role="tab">
                     Progress-bar View
                 </button>
             </li>
             <li class="nav-item" role="presentation">
-                <button class="nav-link" id="chart-tab" data-bs-toggle="tab" data-bs-target="#chart-view" type="button" role="tab">
-                    Chart View
+                <button class="nav-link" id="card-tab" data-bs-toggle="tab" data-bs-target="#card-view" type="button" role="tab">
+                    Table View
                 </button>
             </li>
         </ul>
@@ -42,6 +40,59 @@
         <div class="tab-content mt-3" id="featureTabContent">
             <!-- Table View -->
             <div class="tab-pane fade show active" id="table-view" role="tabpanel">
+                <div class="accordion" id="companyAccordion">
+                    @foreach($report as $index => $company)
+                        @php
+                            $accordionId = 'company-' . $company['company_id'];
+                        @endphp
+                
+                        <div class="accordion-item mb-2">
+                            <h2 class="accordion-header" id="heading-{{ $accordionId }}">
+                                <button
+                                    class="accordion-button collapsed accordion-toggle-btn"
+                                    type="button"
+                                    data-target="#collapse-{{ $accordionId }}"
+                                    aria-expanded="false"
+                                    aria-controls="collapse-{{ $accordionId }}">
+                                    {{ $company['company_name'] }}
+                                </button>
+                            </h2>
+                
+                            <div
+                                id="collapse-{{ $accordionId }}"
+                                class="accordion-collapse collapse"
+                                aria-labelledby="heading-{{ $accordionId }}">
+                                <div class="accordion-body">
+                                    @foreach($features as $feature)
+                                        @php
+                                            $label = $feature['label'];
+                                            $count = $company[$label.'_count'] ?? 0;
+                                            $percent = $company[$label.'_percent'] ?? 0;
+                                        @endphp
+                                        <div class="mb-3">
+                                            <strong>{{ ucfirst(str_replace('_', ' ', $label)) }}:</strong> {{ $count }} <small style="float: right;">{{ $percent }}%</small>
+                                            <div class="progress mt-1">
+                                                <div
+                                                    class="progress-bar bg-info"
+                                                    role="progressbar"
+                                                    style="width: {{ $percent }}%;"
+                                                    aria-valuenow="{{ $percent }}"
+                                                    aria-valuemin="5"
+                                                    aria-valuemax="100">
+                                                    {{ $percent }}%
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        
+            <!-- Card View -->
+            <div class="tab-pane fade" id="card-view" role="tabpanel">
                 <div class="table-responsive">
                     <table class="table table-striped" style="border: 1px solid #e1e1e1;">
                         <thead class="table-dark">
@@ -79,63 +130,6 @@
                     </table>
                 </div>
             </div>
-        
-            <!-- Card View -->
-            <div class="tab-pane fade" id="card-view" role="tabpanel">
-                <!-- Accordion Container -->
-                <div class="accordion" id="companyAccordion">
-                    @foreach($report as $index => $company)
-                        @php
-                            $accordionId = 'company-' . $company['company_id'];
-                        @endphp
-
-                        <div class="accordion-item mb-2">
-                            <h2 class="accordion-header" id="heading-{{ $accordionId }}">
-                                <button class="accordion-button {{ $index !== 0 ? 'collapsed' : '' }}" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{ $accordionId }}" aria-expanded="{{ $index === 0 ? 'true' : 'false' }}" aria-controls="collapse-{{ $accordionId }}">
-                                    {{ $company['company_name'] }}
-                                </button>
-                            </h2>
-                            <div id="collapse-{{ $accordionId }}" class="accordion-collapse collapse {{ $index === 0 ? 'show' : '' }}" aria-labelledby="heading-{{ $accordionId }}" data-bs-parent="#companyAccordion">
-                                <div class="accordion-body">
-                                    @foreach($features as $feature)
-                                        @php
-                                            $label = $feature['label'];
-                                            $count = $company[$label.'_count'] ?? 0;
-                                            $percent = $company[$label.'_percent'] ?? 0;
-                                        @endphp
-                                        <div class="mb-3">
-                                            <strong>{{ ucfirst(str_replace('_', ' ', $label)) }}:</strong> {{ $count }}
-                                            <div class="progress mt-1">
-                                                <div class="progress-bar bg-info" role="progressbar" style="width: {{ $percent }}%;" aria-valuenow="{{ $percent }}" aria-valuemin="0" aria-valuemax="100">
-                                                    {{ $percent }}%
-                                                </div>
-                                            </div>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        
-            <!-- Chart View -->
-            <div class="tab-pane fade" id="chart-view" role="tabpanel" style="overflow-x: scroll; min-width:100%;">
-                <div class="mb-3">
-                    <label for="companySelect" class="form-label">Select Company:</label>
-                    <select class="form-select" id="companySelect">
-                        <option disabled selected>Select a company</option>
-                        @foreach($report as $company)
-                            <option value="{{ $company['company_id'] }}">{{ $company['company_name'] }}</option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <!-- Chart Container -->
-                <div>
-                    <canvas id="companyFeatureChart" height="auto"></canvas>
-                </div>
-            </div>
         </div>
         @endif
     </div>
@@ -144,97 +138,40 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 <!-- Bootstrap Bundle JS (includes accordion functionality) -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<!-- Chart.js -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <!-- Bootstrap 5 -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const report = @json($report);
-        const features = @json($features);
-        const ctx = document.getElementById('companyFeatureChart').getContext('2d');
-
-        let chartInstance;
-
-        // Event Listener for Dropdown Change
-        document.getElementById('companySelect').addEventListener('change', function () {
-            const companyId = this.value;
-            const company = report[companyId];
-
-            if (!company) return;
-
-            // Prepare Feature Data
-            const featureLabels = features.map(f => f.label.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase()));
-            const usageCounts = features.map(f => company[f.label + '_count'] || 0);
-            const usagePercents = features.map(f => company[f.label + '_percent'] || 0);
-
-            // Destroy previous chart if exists
-            if (chartInstance) {
-                chartInstance.destroy();
-            }
-
-            // Create New Bar Chart
-            chartInstance = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: featureLabels,
-                    datasets: [
-                        {
-                            label: 'Feature Usage Count',
-                            data: usageCounts,
-                            backgroundColor: '#4e73df',
-                        },
-                        {
-                            label: 'Feature Usage %',
-                            data: usagePercents,
-                            backgroundColor: '#1cc88a',
-                            yAxisID: 'percentageAxis',
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    plugins: {
-                        title: {
-                            display: true,
-                            text: 'Feature Usage for ' + company.company_name
-                        },
-                        tooltip: {
-                            mode: 'index',
-                            intersect: false,
-                        },
-                    },
-                    scales: {
-                        x: {
-                            title: {
-                                display: true,
-                                text: 'Features'
-                            }
-                        },
-                        y: {
-                            title: {
-                                display: true,
-                                text: 'Usage Count'
-                            },
-                            beginAtZero: true
-                        },
-                        percentageAxis: {
-                            position: 'right',
-                            title: {
-                                display: true,
-                                text: 'Usage %'
-                            },
-                            beginAtZero: true,
-                            min: 0,
-                            max: 100,
-                            ticks: {
-                                callback: function (value) {
-                                    return value + '%';
-                                }
-                            }
-                        }
-                    }
+    $(document).ready(function () {
+        $('.show-hide-sidebar').click();
+        $('body').addClass('sidebar-hidden');
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const buttons = document.querySelectorAll('.accordion-toggle-btn');
+    
+        buttons.forEach(button => {
+            button.addEventListener('click', function () {
+                const targetSelector = this.getAttribute('data-target');
+                const target = document.querySelector(targetSelector);
+                const isOpen = target.classList.contains('show');
+    
+                // Close all panels
+                document.querySelectorAll('.accordion-collapse').forEach(panel => {
+                    const collapse = bootstrap.Collapse.getInstance(panel) || new bootstrap.Collapse(panel, { toggle: false });
+                    collapse.hide();
+                });
+    
+                // Re-toggle the same if not open
+                if (!isOpen) {
+                    const collapse = bootstrap.Collapse.getInstance(target) || new bootstrap.Collapse(target, { toggle: false });
+                    collapse.show();
+    
+                    // Update button styles
+                    document.querySelectorAll('.accordion-toggle-btn').forEach(btn => btn.classList.add('collapsed'));
+                    this.classList.remove('collapsed');
+                } else {
+                    this.classList.add('collapsed');
                 }
             });
         });
