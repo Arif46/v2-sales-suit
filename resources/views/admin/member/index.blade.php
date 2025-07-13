@@ -5,7 +5,7 @@
 {{-- <link rel="stylesheet" href="{{ asset('/assets/css/lib/datatables-net/datatables.min.css') }}">
 <link rel="stylesheet" href="{{ asset('/assets/css/separate/vendor/datatables-net.min.css') }}"> --}}
 
-{{-- <link rel="stylesheet" href="{{ asset('/assets/custom/switch/rcswitcher.css') }}"> --}}
+<link rel="stylesheet" href="{{ asset('/assets/custom/switch/rcswitcher.css') }}">
 
 <link rel="stylesheet" href="{{ asset('/assets/css/separate/vendor/pnotify.min.css') }}">
 <link rel="stylesheet" href="{{ asset('/assets/css/lib/bootstrap-sweetalert/sweetalert.css') }}">
@@ -939,8 +939,12 @@
                                             <br>
                                             {{$days}} {{$days > 1 ? 'Days' : 'Day'}}
                                         @endif
-                                    
+
+                                        
                                     @endif
+                                    <span class="d-block">
+                                        <input type="checkbox" name="is_expired{{ $row->id }}" @if($row->is_expired == 1) {{ 'checked' }} @endif data-id="{{ $row->id }}" data-expired="{{$row->is_expired}}">
+                                    </span>
                                 </td>
                                 {{-- <td class="text-center">
                                     @php
@@ -988,7 +992,7 @@
 
 <script src="{{ asset('/assets/js/lib/bootstrap-sweetalert/sweetalert.min.js') }}"></script>
 
-{{-- <script src="{{ asset('/assets/custom/switch/rcswitcher.js') }}"></script> --}}
+<script src="{{ asset('/assets/custom/switch/rcswitcher.js') }}"></script>
 {{-- <script src="{{ asset('/assets/js/lib/datatables-net/datatables.min.js') }}"></script> --}}
 {{-- date picker --}}
 <script src="{{ asset('/assets/custom/datepicker/jquery-ui.js') }}"></script>
@@ -996,12 +1000,53 @@
 <script src="{{ asset('/assets/custom/js/notify.js') }}"></script>
 
 <script type="text/javascript">
+    $("input[type='checkbox']").rcSwitcher({
+	width: 80,
+	onText: 'Active',
+	offText: 'Deactive',
+}).on({'toggle.rcSwitcher': function( e, dataObj, changeType ){
+            
+            var self =$(this); 
+            var id =$(this).data('id');
+            var is_expired =$(this).data('expired');
+            
+            var form_data={
+                _token:"{{ csrf_token() }}",
+                'id':id,
+                'is_expired':is_expired
+            }  
+            var msg_success = 'Status Updated Successfully.';
+            var msg_error = 'Something went wrong!';
+
+             swal({
+                  title: "Are you sure?", 
+                  text: "Do you want to change method of payment ?",
+                  type: "warning",
+                  showCancelButton: true,
+                  confirmButtonClass: "btn btn-md btn-danger",
+                  cancelButtonClass: 'btn btn-md btn-light',
+                  confirmButtonText: "Yes"
+                }, function(isConfirm){
+
+                     if(isConfirm) {
+                         $.post("{{ route('admin.ajax-post', ['name'=>'expired_company_status_change'])}}" ,form_data).done(function(res){ 
+
+                              notify('success',msg_success);
+                              window.location.reload();
+
+                        }).fail(function(error){
+                            notify('error',msg_error); 
+                        }); 
+                     } 
+                });
+        },
+    });
+
     $(document).ready(function() {
         $('.sidebar_nav_part').css('display', 'none');
         $(document.body).addClass('sidebar-hidden');
 
         $('[data-toggle="tooltip"]').tooltip();
-        // $("input[type='checkbox']").rcSwitcher();
         //$('.table').DataTable();
         // data tables
         /*var table = $('.table').DataTable( {
@@ -1015,47 +1060,10 @@
         var link = $(this).data('link');
         modal_call('Level Details', link); //modal_call(title,route);
     });
-
-    /*$("input[type='checkbox']").rcSwitcher().on({'toggle.rcSwitcher': function( e, dataObj, changeType ){
-            var id = $(this).data('id');
-            var urll="{{ url('admin/default-remarks/status') }}/"+id;
-            var msg_success = 'Status Updated Successfully.';
-            var msg_error = 'Something went wrong!';
-            $.ajax({
-                url:urll,
-                success: function(data){
-                   notify('success',msg_success);
-                },
-                error: function (data) {
-                    notify('error',msg_error);
-                }
-            });
-        },
-    });*/
+  
 </script>
 
 <script type="text/javascript">
-    $('.form-delete').click(function(e) {
-        e.preventDefault();
-        $form = $(this);
-        swal({
-            title: "Are you sure?",
-            text: "You will not be able to recover this data!",
-            type: "warning",
-            showCancelButton: true,
-            confirmButtonClass: "btn-danger",
-            confirmButtonText: "Yes, delete!",
-            cancelButtonText: "No, cancel!",
-            closeOnConfirm: false,
-            closeOnCancel: false
-        });
-        $('button.confirm').on('click', function() {
-            $form.submit();
-        });
-    });
-</script>
-
-<script>
     $(function() {
 
         $(".datepicker").flatpickr({

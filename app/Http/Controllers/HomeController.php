@@ -1155,7 +1155,11 @@ class HomeController extends Controller
         $agent = Auth::guard('agent','agent_info','agent_office')->user();
          
         if($agent->company->membership_type==1 || $agent->company->expired_date < now() ){
-           return view('agent.update_membership.index'); 
+            if($agent->company->expired_date < now() && $agent->company->is_expired != 1){
+                return view('agent.update_membership.index'); 
+            }else{
+                return view('agent.update_membership.index'); 
+            }
         }
 
         if(agent_not_permitted('event')){

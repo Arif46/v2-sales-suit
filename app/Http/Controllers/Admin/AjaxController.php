@@ -1316,6 +1316,13 @@ class AjaxController extends Controller{
             
             return res_msg('Status updated successfully');
 
+        }elseif($name == "expired_company_status_change"){
+            
+            model("Company")::where("id", $request->id)->update([
+                'is_expired'=>$request->is_expired == 1 ? 0 : 1
+            ]);
+            
+            return res_msg('Status updated successfully');
         }
 
 

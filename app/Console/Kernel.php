@@ -36,7 +36,7 @@ class Kernel extends ConsoleKernel
         // $schedule->command('billing:check')->everyFiveMinutes();
         //$schedule->command('billing:check')->daily();
         //$schedule->command('support-token:close')->daily();
-        //$schedule->command('billing:expiry-notification')->daily();
+        $schedule->command('billing:expiry-notification')->daily();
         $schedule->command('monthly-leads:cron')->daily();
         $schedule->command('lead-create-login-records:cron')->dailyAt('22:00');
         $schedule->command('user-monthly-records:cron')->monthly();
