@@ -625,19 +625,27 @@ class SalesSuitsController extends Controller
     public function featureAnalysis()
     {
         $features = [
-            ['label' => 'lead', 'table' => 'leads', 'company_column' => 'company_id', 'join_leads' => false],
-            ['label' => 'enrollment', 'table' => 'enrollments', 'company_column' => 'company_id', 'join_leads' => true],
-            ['label' => 'comms', 'table' => 'crm', 'company_column' => 'company_id', 'join_leads' => true],
-            ['label' => 'reminder', 'table' => 'reminders', 'company_column' => 'company_id', 'join_leads' => true],
-            ['label' => 'task', 'table' => 'tasks', 'company_column' => 'company_id', 'join_leads' => false],
-            ['label' => 'membership_fees', 'table' => 'lead_initial_payments', 'company_column' => 'company_id', 'join_leads' => true],
+            ['label' => 'leads', 'table' => 'leads', 'company_column' => 'company_id', 'join_leads' => false],
+            ['label' => 'subagentLeads', 'table' => 'leads', 'company_column' => 'company_id', 'join_leads' => false, 'whereNotNull' => 'subagent'],
+            ['label' => 'referral', 'table' => 'lead_sources', 'company_column' => 'company_id', 'join_leads' => true, 'where' => ['channel' => 24]],
+            //['label' => 'studentQuality', 'table' => 'leads', 'company_column' => 'company_id', 'join_leads' => false, 'whereNotNull' => 'potential_status'],
+            //['label' => 'enrollment', 'table' => 'enrollments', 'company_column' => 'company_id', 'join_leads' => true],
+            ['label' => 'facebookLeads', 'table' => 'lead_sources', 'company_column' => 'company_id', 'join_leads' => true, 'where' => ['channel' => 1]],
+            ['label' => 'importedLeads', 'table' => 'lead_sources', 'company_column' => 'company_id', 'join_leads' => true, 'where' => ['channel' => 22]],
+            ['label' => 'qForm', 'table' => 'lead_sources', 'company_column' => 'company_id', 'join_leads' => true, 'where' => ['channel' => 19]],
+            ['label' => 'comms', 'table' => 'crm', 'company_column' => 'company_id', 'join_leads' => true, 'where' => ['crm_type' => 'crm']],
+            ['label' => 'reminders', 'table' => 'reminders', 'company_column' => 'company_id', 'join_leads' => true],
+            ['label' => 'tasks', 'table' => 'tasks', 'company_column' => 'company_id', 'join_leads' => false],
+            ['label' => 'membershipFees', 'table' => 'lead_initial_payments', 'company_column' => 'company_id', 'join_leads' => true],
             ['label' => 'remarks', 'table' => 'lead_remarks', 'company_column' => 'company_id', 'join_leads' => true],
-            ['label' => 'applicationService', 'table' => 'apply_applications', 'company_column' => 'company_id', 'join_leads' => true],
+            ['label' => 'applicationServices', 'table' => 'apply_applications', 'company_column' => 'company_id', 'join_leads' => true],
+            ['label' => 'emailCampaign', 'table' => 'batch_emails', 'company_column' => 'company_id', 'join_leads' => false],
+            ['label' => 'events', 'table' => 'events', 'company_column' => 'company_id', 'join_leads' => false],
         ];
 
         // Get eligible companies
         $companies = DB::table('companies as c')
-            ->where('c.id', '!=', 7)
+            ->whereNotIn('c.id', [7,2192])
             ->whereIn('membership', [2, 3, 6])
             ->where('expired_date', '>', now())
             ->select('c.id as company_id', 'c.name as company_name', 'c.expired_date')
@@ -671,18 +679,36 @@ class SalesSuitsController extends Controller
                     ->join('leads as l', 't.lead_id', '=', 'l.id')
                     ->select('l.company_id', DB::raw('COUNT(*) as usage_count'))
                     ->groupBy('l.company_id');
-
-                if ($label === 'comms') {
-                    $query->where('t.crm_type', 'crm');
+            
+                // Apply where conditions if defined
+                if (!empty($feature['where'])) {
+                    foreach ($feature['where'] as $col => $val) {
+                        $query->where("t.$col", $val);
+                    }
                 }
-
+            
+                if (!empty($feature['whereNotNull'])) {
+                    $query->whereNotNull("t." . $feature['whereNotNull']);
+                }
+            
                 $usageData = $query->get()->keyBy('company_id');
+            
             } else {
-                $usageData = DB::table($table)
+                $query = DB::table($table)
                     ->select($column . ' as company_id', DB::raw('COUNT(*) as usage_count'))
-                    ->groupBy($column)
-                    ->get()
-                    ->keyBy('company_id');
+                    ->groupBy($column);
+            
+                if (!empty($feature['where'])) {
+                    foreach ($feature['where'] as $col => $val) {
+                        $query->where($col, $val);
+                    }
+                }
+            
+                if (!empty($feature['whereNotNull'])) {
+                    $query->whereNotNull($feature['whereNotNull']);
+                }
+            
+                $usageData = $query->get()->keyBy('company_id');
             }
 
             // First pass: populate counts
