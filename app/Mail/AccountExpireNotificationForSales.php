@@ -24,7 +24,7 @@ class AccountExpireNotificationForSales extends Mailable{
 
         $this->subject="Account Expiry Notification Email";
 
-        $this->to_email="sales.samscrm.co.uk";
+        $this->to_email="sales@samscrm.co.uk";
         
     }
 
