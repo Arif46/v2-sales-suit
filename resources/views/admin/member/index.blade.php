@@ -942,9 +942,11 @@
 
                                         
                                     @endif
+                                    @if(Request::url() === url('admin/crm_paid'))
                                     <span class="d-block">
                                         <input type="checkbox" name="is_expired{{ $row->id }}" @if($row->is_expired == 1) {{ 'checked' }} @endif data-id="{{ $row->id }}" data-expired="{{$row->is_expired}}">
                                     </span>
+                                    @endif
                                 </td>
                                 {{-- <td class="text-center">
                                     @php
