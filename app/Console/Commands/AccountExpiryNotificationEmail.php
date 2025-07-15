@@ -26,10 +26,15 @@ class AccountExpiryNotificationEmail extends Command{
 
         $in15Days = \Carbon\Carbon::now()->addDays(15)->toDateString();
 
+        $companyPackageCheck = model('CompanyPackage')::whereIn('package_id', [2, 3, 6])
+            ->distinct()
+            ->pluck('company_id')
+            ->toArray();
+
         $query = model('Company')::where([
             'status'=>1,
             'notified_expiration_at'=>NULL,
-        ])->whereIn('apply_preference_status', [1, 3]);
+        ])->whereIn('id', $companyPackageCheck)->whereIn('apply_preference_status', [1, 3]);
 
         $expired_companies=(clone $query)->where('expired_date', '<=', now()->toDateString())->get();
         $expiringCompanies=(clone $query)->whereDate('expired_date', $in15Days)->get();
