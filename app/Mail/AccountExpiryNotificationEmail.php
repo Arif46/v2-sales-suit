@@ -22,7 +22,7 @@ class AccountExpiryNotificationEmail extends Mailable{
         $this->company=$company;
         $this->info=array_merge($this->info, $info);
 
-        $this->subject="Account Expiry Notification Email";
+        $this->subject="Your SAMS CRM Subscription Has Expired";
 
         $this->primary_agent=model('Agent')::where([
             'status'=>1,

@@ -24,8 +24,7 @@ class AccountExpiryNotificationEmail extends Command{
             'time'=>now()
         ]);
 
-        $today = \Carbon\Carbon::today();
-        $in15Days = \Carbon\Carbon::today()->addDays(15);
+        $in15Days = \Carbon\Carbon::now()->addDays(15)->toDateString();
 
         $query = model('Company')::where([
             'status'=>1,
@@ -33,7 +32,7 @@ class AccountExpiryNotificationEmail extends Command{
         ])->whereIn('apply_preference_status', [1, 3]);
 
         $expired_companies=(clone $query)->where('expired_date', '<=', now()->toDateString())->get();
-        $expiringCompanies=(clone $query)->whereBetween('expired_date', [$today, $in15Days])->get();
+        $expiringCompanies=(clone $query)->whereDate('expired_date', $in15Days)->get();
         
         if($expired_companies){
             foreach($expired_companies as $company){

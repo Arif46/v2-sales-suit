@@ -6,13 +6,19 @@
 
 
 <span style="font-size: 14px; margin-bottom: 25px; display: block;">
-<strong>Hi Sales Team</strong>,<br><br>
+<strong>Dear Sales Team,</strong><br><br>
 
-This is a reminder that the client account, <strong>{{ $company->name }}</strong>, is scheduled to expire on <strong style="color: red;">{{ dDate($company->expired_date) }}</strong>. <br><br>
-Please ensure that appropriate follow-up communication is made to assist the client with renewing their billing period and to avoid any risk of service suspension. <br><br>
-Client Summary: <br>
+This is a reminder that the client account for <strong>{{ $company->name }}</strong> is set to expire on <strong style="color: red;">{{ dDate($company->expired_date) }}</strong>. <br><br>
+Please reach out to the client to provide assistance with the renewal process and help to ensure there is no disruption to their services. <br> <br>
+
+<strong>Client Summary:</strong> <br>
 <strong>Company:</strong>{{ $company->name }} <br>
+<strong>Subscription Type :</strong> {{$package_name}} <br>
 <strong>Expiry Date:</strong>{{ dDate($company->expired_date) }}<br><br>
-Kindly update the CRM once contact is made or the renewal is processed.<br>
-Best regards,
+
+Once the renewal is complete, please review the account to ensure the information reflects the correct invoice package the client has paid for.<br> <br>
+Thank you for your attention to this matter. <br> <br>
+
+<strong>Best regards,</strong> <br>
+SAMS CRM - Technical Support Team
 @endsection
