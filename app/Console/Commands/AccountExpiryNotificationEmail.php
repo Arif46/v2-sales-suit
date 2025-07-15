@@ -51,12 +51,12 @@ class AccountExpiryNotificationEmail extends Command{
                         $mail->to_email
                     )->cc(
                         config('mail.from.billing_address')
-                    )->queue($mail);
+                    )->send($mail);
 
 
                     \Mail::to(
                         $mail2->to_email
-                    )->queue($mail2);
+                    )->send($mail2);
     
                     $company->update([
                         'notified_expiration_at'=>now()
@@ -88,11 +88,11 @@ class AccountExpiryNotificationEmail extends Command{
                         $mail->to_email
                     )->cc(
                         config('mail.from.billing_address')
-                    )->queue($mail);
+                    )->send($mail);
 
                     \Mail::to(
                         $mail2->to_email
-                    )->queue($mail2);
+                    )->send($mail2);
     
                     $company->update([
                         'notified_expiration_at'=>now()
