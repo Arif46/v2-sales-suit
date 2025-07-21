@@ -114,6 +114,14 @@
             </a>
         </li>
     </ul>
+    <ul class="{{ active(url('admin/billing_overdue'), 'active_nav_bar') }}">
+        <li>
+            <a href="{{ url('admin/billing_overdue') }}">
+                <i class="fa fa-user mr-2"></i>
+                Billing Overdue
+            </a>
+        </li>
+    </ul>
     <ul class="{{ active(url('admin/upcoming-renewals'), 'active_nav_bar') }}">
         <li>
             <a href="{{ url('admin/upcoming-renewals') }}">
