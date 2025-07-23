@@ -2112,6 +2112,10 @@ class ModalController extends Controller{
                         'added_by'=>0
                     ]);
                 }
+
+                model('Company')::where('id', $invoices->company_id)->whereNull('deleted_at')->update([
+                    'is_expired'=>1
+                ]);
             }
                 
             $operation=new \App\Models\AdminCrudOperation;
