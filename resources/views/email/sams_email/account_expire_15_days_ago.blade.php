@@ -8,8 +8,13 @@
 <span style="font-size: 14px; margin-bottom: 25px; display: block;">
 Dear <strong>{{ cn($primary_agent, 'name', NULL) ?? $company->name }}</strong>,<br><br>
 
-We would like to kindly remind you that the billing period for your company account, <strong>{{ $company->name }}</strong>, is scheduled to expire on <strong style="color: red;">{{ dDate($company->expired_date) }}</strong>. <br><br>
-To ensure uninterrupted access to our services and to avoid any account suspension, we kindly request you to <strong>renew your billing period at your earliest convenience.</strong> <br><br>
-If your renewal is already in progress, please disregard this message. <br>
-Thank you for your continued trust in <strong>SAMS Global Solutions Ltd.</strong>
+We’re reaching out to remind you that your <strong>SAMS CRM Premium subscription</strong>  will expire on <strong style="color: red;">{{ dDate($company->expired_date) }}</strong>. <br><br>
+To ensure uninterrupted access to your account and services, please renew your subscription. <br> <br>
+You can access your renewal invoice by logging into your <strong>billing portal</strong>. If you're unable to locate the invoice or require assistance, feel free to contact our support team at <strong>sales@samscrm.co.uk</strong>. <br> <br>
+<strong>Please note:</strong> Failure to renew your subscription by the due date will result in a suspension of access to your CRM account. <br> <br>
+Thank you for your prompt attention to this matter. <br> <br>
+<strong>Best regards,</strong> <br>
+SAMS CRM - Sales Team <br>
+sales@samscrm.co.uk
+
 @endsection

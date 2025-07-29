@@ -24,8 +24,7 @@ class AccountExpiryNotificationEmail extends Command{
             'time'=>now()
         ]);
 
-        $today = \Carbon\Carbon::today();
-        $in15Days = \Carbon\Carbon::today()->addDays(15);
+        $in15Days = \Carbon\Carbon::now()->addDays(15)->toDateString();
 
         $companyPackageCheck = model('CompanyPackage')::whereIn('package_id', [2, 3, 6])
             ->distinct()
@@ -38,7 +37,7 @@ class AccountExpiryNotificationEmail extends Command{
         ])->whereIn('id', $companyPackageCheck)->whereIn('apply_preference_status', [1, 3]);
 
         $expired_companies=(clone $query)->where('expired_date', '<=', now()->toDateString())->get();
-        $expiringCompanies=(clone $query)->whereBetween('expired_date', [$today, $in15Days])->get();
+        $expiringCompanies=(clone $query)->whereDate('expired_date', $in15Days)->get();
         
         if($expired_companies){
             foreach($expired_companies as $company){
@@ -52,12 +51,12 @@ class AccountExpiryNotificationEmail extends Command{
                         $mail->to_email
                     )->cc(
                         config('mail.from.billing_address')
-                    )->queue($mail);
+                    )->send($mail);
 
 
                     \Mail::to(
                         $mail2->to_email
-                    )->queue($mail2);
+                    )->send($mail2);
     
                     $company->update([
                         'notified_expiration_at'=>now()
@@ -89,11 +88,11 @@ class AccountExpiryNotificationEmail extends Command{
                         $mail->to_email
                     )->cc(
                         config('mail.from.billing_address')
-                    )->queue($mail);
+                    )->send($mail);
 
                     \Mail::to(
                         $mail2->to_email
-                    )->queue($mail2);
+                    )->send($mail2);
     
                     $company->update([
                         'notified_expiration_at'=>now()

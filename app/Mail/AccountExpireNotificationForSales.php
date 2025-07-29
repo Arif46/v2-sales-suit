@@ -13,6 +13,7 @@ class AccountExpireNotificationForSales extends Mailable{
 
     public  $subject,
             $company,
+            $package_name,
             $primary_agent=NULL,
             $to_email=NULL,
             $info=[];
@@ -22,10 +23,10 @@ class AccountExpireNotificationForSales extends Mailable{
         $this->company=$company;
         $this->info=array_merge($this->info, $info);
 
-        $this->subject="Account Expiry Notification Email";
+        $this->subject="Client Account Expiring in ".$this->company->name;
 
         $this->to_email="sales@samscrm.co.uk";
-        
+        $this->package_name = $this->company->company_package->name;
     }
 
     public function build(){
