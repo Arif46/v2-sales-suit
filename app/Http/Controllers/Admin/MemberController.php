@@ -204,11 +204,12 @@ class MemberController extends Controller{
 
     public function crm_trial(Request $req){
         $user_type = Auth::guard('admin')->user()->type;
-        $incomplete_values = model('InitialSetupStatus')::whereNull('overall_setup_status')->pluck('company_id')->toArray();
-        $unverified_agents = model('Agent')::where('primary',1)->where('verified',0)->pluck('company_id')->toArray();
-        $added_in_initial_config= model('InitialSetupStatus')::pluck('company_id')->toArray();
-        $missing_ids = model('Company')::whereNotIn('id',$added_in_initial_config)->pluck('id')->toArray();
-        $excludes_com_ids = array_merge($incomplete_values,$unverified_agents,$missing_ids); 
+        //$incomplete_values = model('InitialSetupStatus')::whereNull('overall_setup_status')->pluck('company_id')->toArray();
+        //$unverified_agents = model('Agent')::where('primary',1)->where('verified',0)->pluck('company_id')->toArray();
+        //$added_in_initial_config= model('InitialSetupStatus')::pluck('company_id')->toArray();
+        //$missing_ids = model('Company')::whereNotIn('id',$added_in_initial_config)->pluck('id')->toArray();
+        //$excludes_com_ids = array_merge($incomplete_values,$unverified_agents,$missing_ids); 
+        $excludes_com_ids = []; 
 
         $member_list =model('Company')::whereNull('deleted_at')->whereDate('expired_date', '>=', now())
             ->where('company_type',0)
