@@ -1073,6 +1073,24 @@ Route::group([
 Route::group([
 	'middleware'=>['admin'],
 	'namespace'=>'Admin',
+	'prefix'=>'drip-campaign',
+	'as'=>'mkts.' //Marketing Suits short form
+], function(){
+
+	Route::get(
+		'/', 'DripCampaignController@index'
+	)->name('index');
+
+	Route::get(
+		'{batch_email}/sample',
+		'DripCampaignController@sample_email'
+	)->name('details');
+
+});
+
+Route::group([
+	'middleware'=>['admin'],
+	'namespace'=>'Admin',
 	'prefix'=>'email-campaign',
 	'as'=>'emcamp.' //Marketing Suits short form
 ], function(){

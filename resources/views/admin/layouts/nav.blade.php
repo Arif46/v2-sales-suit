@@ -159,6 +159,12 @@
               <span>Newsletter</span>
             </a>
           </li>
+          <li class="{{ active(url('admin/drip-campaign'), 'active') }} for_hover">
+            <a href="{{ url('admin/drip-campaign')}}" class="buisness_nav_a">
+              <i class="fa fa-newspaper-o"></i>
+              <span>Drip Campaign</span>
+            </a>
+          </li>
           <li class="{{ active([url('admin/request'), url('admin/demo-request'), url('admin/training-request')], 'active') }} for_hover">
             <a href="{{ url('admin/demo-request') }}" class="buisness_nav_a">
               <i class="fa fa-spinner"></i>

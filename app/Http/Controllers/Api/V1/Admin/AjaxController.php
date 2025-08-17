@@ -352,7 +352,34 @@ class AjaxController extends Controller{
         'email_sections'=>$email_sections
       ]);
 
-    }elseif($name=="admin_batch_mail_sample"){
+    } elseif($name=="drip_template_list"){
+
+      $list = model('DripEmailTemplate')::orderBy('id', 'DESC')->get();
+
+      return res_msg("Batch email list", 200, [
+          'batch_emails' => $list
+      ]);
+
+    }elseif($name=="drip_template_sections"){
+
+      $list=model('BatchEmailSection')::where([
+          'batch_email_id'=>$req->batch_email_id
+      ])->get()->toArray();
+
+      $email_sections=[];
+
+      foreach($list as $row){
+
+        $row['img_url']=media_url($row['img_id']);
+        array_push($email_sections, $row);
+        
+      }
+
+      return res_msg('Batch email sections', 200, [
+        'email_sections'=>$email_sections
+      ]);
+
+    } elseif($name=="admin_batch_mail_sample"){
 
       $batch_email=model('BatchEmail')::find($req->batch_email_id);
 
@@ -2272,356 +2299,466 @@ class AjaxController extends Controller{
 
       return ['msg'=>'Appointment deleted successfully!.'];
 
-    }elseif($name=="send_simple_batch_email"){
+    } elseif ($name == "drip_email_templete_save") {
 
-      $validator=\Validator::make($req->all(), [
-          'subject'=>'required',
-          //'body'=>'required',
-          'send_to'=>'required|in:members_admin,members_user,members_all_user,email_subscribers',
-          'sections'=>'required|array|min:1',
-          'sections.*.txt'=>'required'
-      ], [
-        'sections.*.txt.required'=>'Email sections text field is required'
-      ]);
+           
+            \Log::info($req->all());
+           
+            $validator = \Validator::make($req->all(), [
+                'template_name' => 'required',
+            ]);
 
-      if($validator->fails()){
-          
-          $errors=$validator->errors()->all();
-          return response(['msg'=>$errors[0]], 422);
+            if ($validator->fails()) {
 
-      }
+                $errors = $validator->errors()->all();
+                return response(['msg' => $errors[0]], 422);
+            }
 
-      //info($req->all());
-      //return res_msg('working...', 403);
+            \Log::info('test');
 
-      $batchmail_api_token=env('BATCHMAIL_API_TOKEN', NULL);
+            \DB::beginTransaction();
+            
+            try {
 
-      if(empty($batchmail_api_token)){
-        return res_msg('Batch email api credential is missing.', 403);
-      }else{
-        $postmark_client=new PostmarkClient($batchmail_api_token);
-      }
+                \Log::info('test 2');
+                if ($req->id) {
 
-      if($req->country && isset($req->country)){
+                    $email_templete = model('DripEmailTemplate')::find($req->id);
 
-        $country=model('Country')::find($req->country);
+                    $email_templete->fill([
+                        'template_name' => $req->template_name,
+                        'img_id'        => $req->img_id,
+                        'img_url'       => $req->img_url,
+                    ]);
 
-      }else $country=NULL;
+                    $email_templete->update();
 
-      $send_to=$req->send_to;
+                    $section_ids = collect($req->sections)->pluck('id');
+                    $email_templete->sections()->whereNotIn(
+                        'id',
+                        $section_ids
+                    )->delete();
 
-      if($country){
+                    foreach ($req->sections as $row) {
 
-        $company_ids=model('Company')::where([
-          'country_id'=>$country->id,
-          'status'=>1
-        ])->pluck('id');
+                        $collected_row = collect($row);
 
-      }else{
+                        if (empty($row['id'])) {
 
-        $company_ids=model('Company')::where([
-          'status'=>1
-        ])->pluck('id');
+                            $section = new \App\Models\DripEmailTemplateSection;
+                            $section->template_id = $email_templete->id;
 
-      }
+                            $section->fill($collected_row->only(
+                                'title',
+                                'img_id',
+                                'btn',
+                                'url',
+                                'txt'
+                            )->toArray());
 
-      $filter_query=NULL;
+                            $section->save();
+                        } else {
 
-      if($req->company_status){
+                            $section = model('DripEmailTemplateSection')::find($row['id']);
 
-        $cs=$req->company_status;
-        $cs_company_ids=collect([]);
+                            if (empty($row['img_id']) && $section->img_id) {
+                                delete_aws_media($section->img_id);
+                            }
 
-        //Possible statuses all, trial, paid, incomplete
+                            $section->fill($collected_row->only(
+                                'title',
+                                'img_id',
+                                'btn',
+                                'url',
+                                'txt'
+                            )->toArray());
 
-        if($cs=='trial'){
+                            $section->update();
+                        }
+                    }
 
-          $cs_company_ids=model('Company')::where([
-            'is_trial'=>1
-          ])->whereIn(
-            'id', $company_ids
-          )->pluck('id');
+                    \DB::commit();
+                    return res_msg('Bulk notification saved as draft email.');
+                } else {
+                    
+                    \Log::info('test 3');
 
-        }elseif($cs=='paid'){
+                    $email_templete = model('DripEmailTemplate')::create([
+                        'template_name' => $req->template_name,
+                        'img_id'        => $req->img_id,
+                        'img_url'       => $req->img_url,
+                    ]);
 
-          $cs_company_ids=model('Company')::where([
-            'is_trial'=>0
-          ])->whereDate(
-            'expired_date', '>', now()->toDateString()
-          )->whereIn(
-            'id', $company_ids
-          )->pluck('id');
+                    foreach ($req->sections as $row) {
 
-        }elseif($cs=='incomplete'){
+                        $section = new \App\Models\DripEmailTemplateSection;
+                        $section->template_id = $email_templete->id;
+                        $section->fill($row);
+                        $section->save();
+                    }
 
-          $cs_company_ids=model('InitialSetupStatus')::where(function($q){
-            $q->whereNull('overall_setup_status')->orWhere('overall_setup_status', 0);
-          })->whereIn(
-            'company_id', $company_ids
-          )->pluck('company_id');
+                    \DB::commit();
+                    return res_msg('Bulk notification saved as draft email.');
+                }
 
-        }elseif($cs=='not_renewed'){
+            } catch (\Exception $e) {
+                \DB::rollback();
+                info($ex->getMessage());
+                
+                return res_msg(
+                    'Unable to process this request please try again later.', 403
+                );
+            }
+      } elseif($name=="send_simple_batch_email"){
 
-          $cs_company_ids=model('Company')::whereDate(
-            'expired_date', '<', now()->toDateString()
-          )->whereIn('membership', [2, 3, 6])->whereIn(
-            'id', $company_ids
-          )->pluck('id');
+        $validator=\Validator::make($req->all(), [
+            'subject'=>'required',
+            //'body'=>'required',
+            'send_to'=>'required|in:members_admin,members_user,members_all_user,email_subscribers',
+            'sections'=>'required|array|min:1',
+            'sections.*.txt'=>'required'
+        ], [
+          'sections.*.txt.required'=>'Email sections text field is required'
+        ]);
 
-        }elseif($cs=='expired'){
-
-          $cs_company_ids=model('Company')::whereDate(
-            'expired_date', '<', now()->toDateString()
-          )->whereIn('membership', [2, 3, 6])->whereIn(
-            'id', $company_ids
-          )->pluck('id');
+        if($validator->fails()){
+            
+            $errors=$validator->errors()->all();
+            return response(['msg'=>$errors[0]], 422);
 
         }
 
-        $company_ids=$cs_company_ids;
+        //info($req->all());
+        //return res_msg('working...', 403);
 
-        $filter_query=json_encode([
-          'company_status'=>$cs
-        ]);
+        $batchmail_api_token=env('BATCHMAIL_API_TOKEN', NULL);
 
-      }
+        if(empty($batchmail_api_token)){
+          return res_msg('Batch email api credential is missing.', 403);
+        }else{
+          $postmark_client=new PostmarkClient($batchmail_api_token);
+        }
 
-      $old_send_to=NULL;
+        if($req->country && isset($req->country)){
 
-      if($req->id){
+          $country=model('Country')::find($req->country);
 
-        $batch_email=model('BatchEmail')::find($req->id);
+        }else $country=NULL;
 
-        $old_send_to=$batch_email->send_to;
+        $send_to=$req->send_to;
 
-        $batch_email->fill([
-          'subject'=>$req->subject,
-          'send_to'=>$send_to,
-          'country_id'=>$req->country,
-          'filter_query'=>$filter_query,
-          'editor_type'=>get_class($auth_admin),
-          'editor_id'=>$auth_admin->id
-        ]);
+        if($country){
 
-        $batch_email->update();
+          $company_ids=model('Company')::where([
+            'country_id'=>$country->id,
+            'status'=>1
+          ])->pluck('id');
 
-        $section_ids=collect($req->sections)->pluck('id');
-        $batch_email->sections()->whereNotIn(
-          'id', $section_ids
-        )->delete();
+        }else{
 
-        foreach($req->sections as $row){
+          $company_ids=model('Company')::where([
+            'status'=>1
+          ])->pluck('id');
 
-          $collected_row=collect($row);
+        }
 
-          if(empty($row['id'])){
+        $filter_query=NULL;
+
+        if($req->company_status){
+
+          $cs=$req->company_status;
+          $cs_company_ids=collect([]);
+
+          //Possible statuses all, trial, paid, incomplete
+
+          if($cs=='trial'){
+
+            $cs_company_ids=model('Company')::where([
+              'is_trial'=>1
+            ])->whereIn(
+              'id', $company_ids
+            )->pluck('id');
+
+          }elseif($cs=='paid'){
+
+            $cs_company_ids=model('Company')::where([
+              'is_trial'=>0
+            ])->whereDate(
+              'expired_date', '>', now()->toDateString()
+            )->whereIn(
+              'id', $company_ids
+            )->pluck('id');
+
+          }elseif($cs=='incomplete'){
+
+            $cs_company_ids=model('InitialSetupStatus')::where(function($q){
+              $q->whereNull('overall_setup_status')->orWhere('overall_setup_status', 0);
+            })->whereIn(
+              'company_id', $company_ids
+            )->pluck('company_id');
+
+          }elseif($cs=='not_renewed'){
+
+            $cs_company_ids=model('Company')::whereDate(
+              'expired_date', '<', now()->toDateString()
+            )->whereIn('membership', [2, 3, 6])->whereIn(
+              'id', $company_ids
+            )->pluck('id');
+
+          }elseif($cs=='expired'){
+
+            $cs_company_ids=model('Company')::whereDate(
+              'expired_date', '<', now()->toDateString()
+            )->whereIn('membership', [2, 3, 6])->whereIn(
+              'id', $company_ids
+            )->pluck('id');
+
+          }
+
+          $company_ids=$cs_company_ids;
+
+          $filter_query=json_encode([
+            'company_status'=>$cs
+          ]);
+
+        }
+
+        $old_send_to=NULL;
+
+        if($req->id){
+
+          $batch_email=model('BatchEmail')::find($req->id);
+
+          $old_send_to=$batch_email->send_to;
+
+          $batch_email->fill([
+            'subject'=>$req->subject,
+            'send_to'=>$send_to,
+            'country_id'=>$req->country,
+            'filter_query'=>$filter_query,
+            'editor_type'=>get_class($auth_admin),
+            'editor_id'=>$auth_admin->id
+          ]);
+
+          $batch_email->update();
+
+          $section_ids=collect($req->sections)->pluck('id');
+          $batch_email->sections()->whereNotIn(
+            'id', $section_ids
+          )->delete();
+
+          foreach($req->sections as $row){
+
+            $collected_row=collect($row);
+
+            if(empty($row['id'])){
+
+              $section=new \App\Models\BatchEmailSection;
+              $section->batch_email_id=$batch_email->id;
+              
+              $section->fill($collected_row->only(
+                'title', 'img_id', 'btn', 'url', 'txt'
+              )->toArray());
+
+              $section->save();
+
+            }else{
+
+              $section=model('BatchEmailSection')::find($row['id']);
+
+              $section->fill($collected_row->only(
+                'title', 'img_id', 'btn', 'url', 'txt'
+              )->toArray());
+
+              $section->update();
+
+            }
+
+          }
+
+        }else{
+
+          $batch_email=model('BatchEmail')::create([
+            'subject'=>$req->subject,
+            //'body'=>$req->body,
+            'send_to'=>$send_to,
+            'country_id'=>cn($country, 'id', NULL),
+            'filter_query'=>$filter_query,
+            'creator_type'=>get_class($auth_admin),
+            'creator_id'=>$auth_admin->id
+          ]);
+
+          foreach($req->sections as $row){
 
             $section=new \App\Models\BatchEmailSection;
             $section->batch_email_id=$batch_email->id;
-            
-            $section->fill($collected_row->only(
-              'title', 'img_id', 'btn', 'url', 'txt'
-            )->toArray());
-
+            $section->fill($row);
             $section->save();
 
-          }else{
+          }
 
-            $section=model('BatchEmailSection')::find($row['id']);
+        }
 
-            $section->fill($collected_row->only(
-              'title', 'img_id', 'btn', 'url', 'txt'
-            )->toArray());
+        $qb=model('Agent')::where([
+          'type'=>1,
+        
+        'status'=>1
+        ])->whereIn('company_id', $company_ids);
 
-            $section->update();
+        $source_model="App\Models\Agent";
+
+        if($send_to=='members_admin') $qb->where('primary', 1);
+        elseif($send_to=='members_user') $qb->where('primary', '!=', 1);      
+        $qb->select(
+            'id', 'name', 'email'
+        );
+
+        $mail_array=[];
+        $data_array=[];
+        $batch_email_id=$batch_email->id;
+        $subject=$batch_email->subject;
+
+        $mail_view=new \App\Mail\Admin\AdminBatchEmail($batch_email);
+
+        $mail_from='newsletter@samsglobal.co.uk';
+        $date_time=now()->toDateTimeString();
+
+        $test_email=env(
+          'BATCH_TEST_EMAIL',
+          'asraful3161@gmail.com'
+        );
+
+        if($req->save_as_draft=='true'){
+
+          foreach($qb->cursor() as $row){
+
+            array_push($data_array, [
+              'batch_email_id'=>$batch_email_id,
+              'model'=>$source_model,
+              'model_id'=>$row->id,
+              'name'=>$row->name,
+              'email'=>$row->email,
+              'status'=>'pending'
+            ]);
+
+          }
+
+        }else{
+
+          foreach($qb->cursor() as $key=>$row){
+
+            array_push($data_array, [
+              'batch_email_id'=>$batch_email_id,
+              'model'=>$source_model,
+              'model_id'=>$row->id,
+              'name'=>$row->name,
+              'email'=>$row->email,
+              'status'=>'sent',
+              'sent_at'=>$date_time
+            ]);
+
+            if($test_email===FALSE){
+              $to_email=$row->email;
+            }else{
+
+              if($key > 1) continue;
+              $to_email=$test_email;
+
+            }
+
+            $html_body=$mail_view->with([
+              'to_email'=>$to_email
+            ])->render();
+
+            array_push($mail_array, [
+              //'To'=>'rafat.samsg@gmail.com',
+              'To'=>$to_email,
+              //'Cc'=>'Not Specified',
+              'Subject'=>$subject,
+              'HtmlBody'=>$html_body,
+              'From'=>$mail_from,
+              'MessageStream'=>'batch-email'
+            ]);
 
           }
 
         }
 
-      }else{
+        /*Code to send one email to adib vai*/
+        $html_body=$mail_view->with([
+          'to_email'=>'adib.samsglobal@gmail.com'
+        ])->render();
 
-        $batch_email=model('BatchEmail')::create([
-          'subject'=>$req->subject,
-          //'body'=>$req->body,
-          'send_to'=>$send_to,
-          'country_id'=>cn($country, 'id', NULL),
-          'filter_query'=>$filter_query,
-          'creator_type'=>get_class($auth_admin),
-          'creator_id'=>$auth_admin->id
+        array_push($mail_array, [
+          //'To'=>'rafat.samsg@gmail.com',
+          'To'=>'adib.samsglobal@gmail.com',
+          //'Cc'=>'Not Specified',
+          'Subject'=>$subject,
+          'HtmlBody'=>$html_body,
+          'From'=>$mail_from,
+          'MessageStream'=>'batch-email'
         ]);
+        /*End of code to send one email to adib vai*/
 
-        foreach($req->sections as $row){
+        if($req->save_as_draft=='true'){
 
-          $section=new \App\Models\BatchEmailSection;
-          $section->batch_email_id=$batch_email->id;
-          $section->fill($row);
-          $section->save();
+        // if($old_send_to && $old_send_to!=$send_to){
 
-        }
+            $batch_email->receivers()->delete();
+            $batch_email->total_receiver=count($data_array);
+            $batch_email->draft_at=$date_time;
+            $batch_email->update();
+            
 
-      }
+            model('BatchEmailReceiver')::insert($data_array);
+  /* 
+      //   }elseif(empty($old_send_to)){
 
-      $qb=model('Agent')::where([
-        'type'=>1,
-      
-      'status'=>1
-      ])->whereIn('company_id', $company_ids);
+            $batch_email->draft_at=$date_time;
+            $batch_email->total_receiver=count($data_array);
+            $batch_email->update();
 
-      $source_model="App\Models\Agent";
+            model('BatchEmailReceiver')::insert($data_array);
 
-      if($send_to=='members_admin') $qb->where('primary', 1);
-      elseif($send_to=='members_user') $qb->where('primary', '!=', 1);      
-      $qb->select(
-          'id', 'name', 'email'
-      );
+      //   }*/ 
 
-      $mail_array=[];
-      $data_array=[];
-      $batch_email_id=$batch_email->id;
-      $subject=$batch_email->subject;
+          return res_msg('Batch email saved as draft email.');
 
-      $mail_view=new \App\Mail\Admin\AdminBatchEmail($batch_email);
+        }else{
 
-      $mail_from='newsletter@samsglobal.co.uk';
-      $date_time=now()->toDateTimeString();
+          $collect_mail_array=collect($mail_array);
 
-      $test_email=env(
-        'BATCH_TEST_EMAIL',
-        'asraful3161@gmail.com'
-      );
+          foreach($collect_mail_array->chunk(400) as $chunk){
+            $postmark_client->sendEmailBatch($chunk->toArray());
+          }
 
-      if($req->save_as_draft=='true'){
+          //$responses=$postmark_client->sendEmailBatch($mail_array);
 
-        foreach($qb->cursor() as $row){
+          /*foreach($responses as $row){
+            \Log::debug((Array) $row);
+          }*/
 
-          array_push($data_array, [
-            'batch_email_id'=>$batch_email_id,
-            'model'=>$source_model,
-            'model_id'=>$row->id,
-            'name'=>$row->name,
-            'email'=>$row->email,
-            'status'=>'pending'
-          ]);
+          if($old_send_to && $old_send_to!=$send_to){
 
-        }
+            $batch_email->receivers()->delete();
+            $batch_email->total_receiver=count($data_array);
+            $batch_email->update();
 
-      }else{
+            model('BatchEmailReceiver')::insert($data_array);
 
-        foreach($qb->cursor() as $key=>$row){
+          }elseif(empty($old_send_to)){
 
-          array_push($data_array, [
-            'batch_email_id'=>$batch_email_id,
-            'model'=>$source_model,
-            'model_id'=>$row->id,
-            'name'=>$row->name,
-            'email'=>$row->email,
-            'status'=>'sent',
-            'sent_at'=>$date_time
-          ]);
+            $batch_email->draft_at=$date_time;
+            $batch_email->total_receiver=count($data_array);
+            $batch_email->update();
 
-          if($test_email===FALSE){
-            $to_email=$row->email;
-          }else{
-
-            if($key > 1) continue;
-            $to_email=$test_email;
+            model('BatchEmailReceiver')::insert($data_array);
 
           }
 
-          $html_body=$mail_view->with([
-            'to_email'=>$to_email
-          ])->render();
-
-          array_push($mail_array, [
-            //'To'=>'rafat.samsg@gmail.com',
-            'To'=>$to_email,
-            //'Cc'=>'Not Specified',
-            'Subject'=>$subject,
-            'HtmlBody'=>$html_body,
-            'From'=>$mail_from,
-            'MessageStream'=>'batch-email'
-          ]);
+          return res_msg('Batch email sent to all selected receivers.');
 
         }
-
-      }
-
-      /*Code to send one email to adib vai*/
-      $html_body=$mail_view->with([
-        'to_email'=>'adib.samsglobal@gmail.com'
-      ])->render();
-
-      array_push($mail_array, [
-        //'To'=>'rafat.samsg@gmail.com',
-        'To'=>'adib.samsglobal@gmail.com',
-        //'Cc'=>'Not Specified',
-        'Subject'=>$subject,
-        'HtmlBody'=>$html_body,
-        'From'=>$mail_from,
-        'MessageStream'=>'batch-email'
-      ]);
-      /*End of code to send one email to adib vai*/
-
-      if($req->save_as_draft=='true'){
-
-       // if($old_send_to && $old_send_to!=$send_to){
-
-          $batch_email->receivers()->delete();
-          $batch_email->total_receiver=count($data_array);
-          $batch_email->draft_at=$date_time;
-          $batch_email->update();
-          
-
-          model('BatchEmailReceiver')::insert($data_array);
-/* 
-     //   }elseif(empty($old_send_to)){
-
-          $batch_email->draft_at=$date_time;
-          $batch_email->total_receiver=count($data_array);
-          $batch_email->update();
-
-          model('BatchEmailReceiver')::insert($data_array);
-
-     //   }*/ 
-
-        return res_msg('Batch email saved as draft email.');
-
-      }else{
-
-        $collect_mail_array=collect($mail_array);
-
-        foreach($collect_mail_array->chunk(400) as $chunk){
-          $postmark_client->sendEmailBatch($chunk->toArray());
-        }
-
-        //$responses=$postmark_client->sendEmailBatch($mail_array);
-
-        /*foreach($responses as $row){
-          \Log::debug((Array) $row);
-        }*/
-
-        if($old_send_to && $old_send_to!=$send_to){
-
-          $batch_email->receivers()->delete();
-          $batch_email->total_receiver=count($data_array);
-          $batch_email->update();
-
-          model('BatchEmailReceiver')::insert($data_array);
-
-        }elseif(empty($old_send_to)){
-
-          $batch_email->draft_at=$date_time;
-          $batch_email->total_receiver=count($data_array);
-          $batch_email->update();
-
-          model('BatchEmailReceiver')::insert($data_array);
-
-        }
-
-        return res_msg('Batch email sent to all selected receivers.');
-
-      }
 
     }elseif($name=="delete_batch_email"){
 
@@ -2650,7 +2787,37 @@ class AjaxController extends Controller{
 
       return res_msg('Batch email deleted successfully!.');
 
-    }elseif($name=="resend_batch_email"){
+    } elseif ($name == "delete_drip_email_template") {
+
+            $validator = \Validator::make($req->all(), [
+                'batch_email_id' => 'required|exists:drip_email_templates,id'
+            ]);
+
+            if ($validator->fails()) {
+
+                $errors = $validator->errors()->all();
+                return response(['msg' => $errors[0]], 422);
+            }
+
+            $batch_email = model('DripEmailTemplate')::find($req->batch_email_id);
+
+            if ($batch_email && $batch_email->sections) {
+                $media_ids = $batch_email->sections->pluck('img_id');
+           
+                if($media_ids->isNotEmpty()) {
+                    foreach ($media_ids as $id) {
+                        delete_media($id);
+                    }
+                }
+                
+                $batch_email->sections()->delete();
+            }
+
+
+            $batch_email->delete();
+
+            return res_msg('Drip Email deleted successfully!.');
+      } elseif($name=="resend_batch_email"){
 
       $validator=\Validator::make($req->all(), [
           'batch_email_id'=>'required|exists:batch_emails,id'
