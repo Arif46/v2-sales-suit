@@ -11,6 +11,7 @@ use File;
 use Excel;
 use DB;
 use Schema;
+use App\Exports\FeatureUsageExport;
  
 
 class SalesSuitsController extends Controller
@@ -734,6 +735,114 @@ class SalesSuitsController extends Controller
         ]);
     }
 
+    public function exportFeatureUsageReport()
+    {
+        $features = [
+            ['label' => 'leads', 'table' => 'leads', 'company_column' => 'company_id', 'join_leads' => false],
+            ['label' => 'subagentLeads', 'table' => 'leads', 'company_column' => 'company_id', 'join_leads' => false, 'whereNotNull' => 'subagent'],
+            ['label' => 'referral', 'table' => 'lead_sources', 'company_column' => 'company_id', 'join_leads' => true, 'where' => ['channel' => 24]],
+            //['label' => 'studentQuality', 'table' => 'leads', 'company_column' => 'company_id', 'join_leads' => false, 'whereNotNull' => 'potential_status'],
+            //['label' => 'enrollment', 'table' => 'enrollments', 'company_column' => 'company_id', 'join_leads' => true],
+            ['label' => 'facebookLeads', 'table' => 'lead_sources', 'company_column' => 'company_id', 'join_leads' => true, 'where' => ['channel' => 1]],
+            ['label' => 'importedLeads', 'table' => 'lead_sources', 'company_column' => 'company_id', 'join_leads' => true, 'where' => ['channel' => 22]],
+            ['label' => 'qForm', 'table' => 'lead_sources', 'company_column' => 'company_id', 'join_leads' => true, 'where' => ['channel' => 19]],
+            ['label' => 'comms', 'table' => 'crm', 'company_column' => 'company_id', 'join_leads' => true, 'where' => ['crm_type' => 'crm']],
+            ['label' => 'reminders', 'table' => 'reminders', 'company_column' => 'company_id', 'join_leads' => true],
+            ['label' => 'tasks', 'table' => 'tasks', 'company_column' => 'company_id', 'join_leads' => false],
+            ['label' => 'membershipFees', 'table' => 'lead_initial_payments', 'company_column' => 'company_id', 'join_leads' => true],
+            ['label' => 'remarks', 'table' => 'lead_remarks', 'company_column' => 'company_id', 'join_leads' => true],
+            ['label' => 'applicationServices', 'table' => 'apply_applications', 'company_column' => 'company_id', 'join_leads' => true],
+            ['label' => 'emailCampaign', 'table' => 'batch_emails', 'company_column' => 'company_id', 'join_leads' => false],
+            ['label' => 'events', 'table' => 'events', 'company_column' => 'company_id', 'join_leads' => false],
+        ];
 
+        // Get eligible companies
+        $companies = DB::table('companies as c')
+            ->whereNotIn('c.id', [7,2192])
+            ->whereIn('membership', [2, 3, 6])
+            ->where('expired_date', '>', now())
+            ->select('c.id as company_id', 'c.name as company_name', 'c.expired_date')
+            ->get()
+            ->keyBy('company_id');
+
+        $report = [];
+
+        // Initialize report
+        foreach ($companies as $company) {
+            $report[$company->company_id] = [
+                'company_id' => $company->company_id,
+                'company_name' => $company->company_name,
+                'expired_date' => $company->expired_date,
+            ];
+        }
+
+        foreach ($features as $feature) {
+            $label = $feature['label'];
+            $table = $feature['table'];
+            $column = $feature['company_column'];
+            $joinLeads = $feature['join_leads'] ?? false;
+
+            if (!Schema::hasTable($table)) {
+                continue;
+            }
+
+            // Get usage data
+            if ($joinLeads) {
+                $query = DB::table($table . ' as t')
+                    ->join('leads as l', 't.lead_id', '=', 'l.id')
+                    ->select('l.company_id', DB::raw('COUNT(*) as usage_count'))
+                    ->groupBy('l.company_id');
+            
+                // Apply where conditions if defined
+                if (!empty($feature['where'])) {
+                    foreach ($feature['where'] as $col => $val) {
+                        $query->where("t.$col", $val);
+                    }
+                }
+            
+                if (!empty($feature['whereNotNull'])) {
+                    $query->whereNotNull("t." . $feature['whereNotNull']);
+                }
+            
+                $usageData = $query->get()->keyBy('company_id');
+            
+            } else {
+                $query = DB::table($table)
+                    ->select($column . ' as company_id', DB::raw('COUNT(*) as usage_count'))
+                    ->groupBy($column);
+            
+                if (!empty($feature['where'])) {
+                    foreach ($feature['where'] as $col => $val) {
+                        $query->where($col, $val);
+                    }
+                }
+            
+                if (!empty($feature['whereNotNull'])) {
+                    $query->whereNotNull($feature['whereNotNull']);
+                }
+            
+                $usageData = $query->get()->keyBy('company_id');
+            }
+
+            // First pass: populate counts
+            foreach ($report as $companyId => &$company) {
+                $company[$label . '_count'] = $usageData[$companyId]->usage_count ?? 0;
+            }
+
+            // Calculate total count for this feature
+            $totalCount = array_sum(array_column($report, $label . '_count'));
+
+            // Second pass: calculate percentage
+            foreach ($report as &$company) {
+                $count = $company[$label . '_count'];
+                $company[$label . '_percent'] = $totalCount > 0
+                    ? round(($count / $totalCount) * 100, 2)
+                    : 0;
+            }
+        }
+
+        return Excel::download(new FeatureUsageExport($report, $features), 'feature_usage_report.xlsx');
+
+    }
  
 }
