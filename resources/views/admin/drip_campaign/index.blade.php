@@ -838,8 +838,6 @@ $(function(){
 			
 			ref.reset_simple_mail();
 
-			ref.reset_simple_mail();
-
 		},
 		mounted:function(){
 
