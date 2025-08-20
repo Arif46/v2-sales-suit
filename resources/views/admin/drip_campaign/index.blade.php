@@ -114,7 +114,7 @@
 						  	<div class="form-row">
 						  		<div class="col-4 form-group">
 									<label class="list-label" for="label">
-										template Name
+										Template Name
 										<span class="text-danger">*</span>
 									</label>
 						  			<input class="form-control form-control-sm" type="text" placeholder="template Name" v-model="forms.simple_mail.template_name"/>
@@ -127,7 +127,7 @@
 											Thumbnail Image
 											<span class="text-danger">*</span>
 										</label>
-									<input class="form-control-file" type="file" placeholder="Add image" v-on:change="thumbnail_image($event, row)"/>
+									<input class="form-control-file" type="file" placeholder="Add image" v-on:change="thumbnail_image($event, row)" accept="image/*"  />
 								</div>
 
 								 <div class="col-4" v-if="forms.simple_mail.img_url">
@@ -167,7 +167,7 @@
 
 						  	<div class="form-row">
 						  		<div class="col form-group">
-						  			<input class="form-control-file" type="file" placeholder="Add image" v-on:change="attach_image($event, row)"/>
+						  			<input class="form-control-file" type="file" placeholder="Add image" v-on:change="attach_image($event, row)" accept="image/*"/>
 						  		</div>
 						  	</div>
 						  	<div class="form-row">
