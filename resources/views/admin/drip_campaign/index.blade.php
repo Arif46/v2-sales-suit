@@ -131,7 +131,7 @@
 								</div>
 
 								 <div class="col-4" v-if="forms.simple_mail.img_url">
-								<img v-bind:src="forms.simple_mail.img_url" class="img-fluid" />
+								<img v-bind:src="forms.simple_mail.img_url" class="img-fluid" style="height: 150px" />
 								</div>
 							</div>
 
@@ -161,7 +161,7 @@
 
 						  	<div v-if="row.img_url" class="form-row mb-3">
 						  		<div class="col">
-						  			<img v-bind:src="row.img_url" class="img-fluid"/>
+						  			<img v-bind:src="row.img_url" class="img-fluid" style="height: 150px" />
 						  		</div>
 						  	</div>
 
