@@ -10,7 +10,7 @@ class DripEmailTemplateSection extends Model{
 
 	protected $table = 'drip_email_template_sections';
 
-	public function batch_email(){
+	public function template(){
 
 		return $this->belongsTo(
 			'App\Models\DripEmailTemplate', 'template_id'

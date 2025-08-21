@@ -352,7 +352,27 @@ class AjaxController extends Controller{
         'email_sections'=>$email_sections
       ]);
 
-    } elseif($name=="drip_template_list"){
+    } elseif($name=="drip_email_sections"){
+
+      $list=model('DripEmailTemplateSection')::where([
+          'template_id'=>$req->batch_email_id
+      ])->get()->toArray();
+
+      $email_sections=[];
+
+      foreach($list as $row){
+
+        $row['img_url']=media_url($row['img_id']);
+        array_push($email_sections, $row);
+        
+      }
+
+      return res_msg('Batch email sections', 200, [
+        'email_sections'=>$email_sections
+      ]);
+
+    } 
+    elseif($name=="drip_template_list"){
 
       $list = model('DripEmailTemplate')::orderBy('id', 'DESC')->get();
 
@@ -362,8 +382,8 @@ class AjaxController extends Controller{
 
     }elseif($name=="drip_template_sections"){
 
-      $list=model('BatchEmailSection')::where([
-          'batch_email_id'=>$req->batch_email_id
+      $list=model('DripEmailTemplateSection')::with('template')->where([
+          'template_id'=>$req->batch_email_id
       ])->get()->toArray();
 
       $email_sections=[];
@@ -2351,6 +2371,7 @@ class AjaxController extends Controller{
                             $section->fill($collected_row->only(
                                 'title',
                                 'img_id',
+                                'img_url',
                                 'btn',
                                 'url',
                                 'txt'
@@ -2368,6 +2389,7 @@ class AjaxController extends Controller{
                             $section->fill($collected_row->only(
                                 'title',
                                 'img_id',
+                                'img_url',
                                 'btn',
                                 'url',
                                 'txt'

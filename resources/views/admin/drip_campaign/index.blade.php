@@ -56,9 +56,9 @@
 
 				  				<td class="text-center">
 
-									{{-- <button class="btn btn-sm btn-primary-outline" v-on:click="edit_batch_email(row)">
+									<button class="btn btn-sm btn-primary-outline" v-on:click="edit_batch_email(row)">
 				  						<i class="fa fa-pencil" aria-hidden="true"></i>
-				  					</button> --}}
+				  					</button>
 
 				  		
 				  					<button class="btn btn-sm btn-danger-outline" v-on:click="delete_batch_email(row)">
@@ -779,6 +779,8 @@ $(function(){
 					
 					form.id=batch_emails_row.id;
 					form.subject=batch_emails_row.subject;
+					form.template_name=batch_emails_row.template_name;
+					form.img_url=batch_emails_row.img_url;
 
 					if(batch_emails_row.country_id){
 						form.country=batch_emails_row.country_id;
