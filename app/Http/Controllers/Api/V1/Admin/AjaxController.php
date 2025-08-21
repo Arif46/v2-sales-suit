@@ -374,7 +374,7 @@ class AjaxController extends Controller{
     } 
     elseif($name=="drip_template_list"){
 
-      $list = model('DripEmailTemplate')::orderBy('id', 'DESC')->get();
+      $list = model('DripEmailTemplate')::where('type', 'pre-defined')->orderBy('id', 'DESC')->get();
 
       return res_msg("Batch email list", 200, [
           'batch_emails' => $list
