@@ -6,9 +6,17 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Models\Admin;
 use App\Models\Applyuser;
+use App\Services\InvoicePaymentService;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class ModalController extends Controller{
+
+    protected $invoicePaymentService;
+
+    public function __construct(InvoicePaymentService $invoicePaymentService)
+    {
+        $this->invoicePaymentService = $invoicePaymentService;
+    }
 
     public function get(Request $request, $name){
 
@@ -2021,112 +2029,17 @@ class ModalController extends Controller{
                 return response(['msg'=>$errors[0]], 422); 
             }
 
-            $invoices = model('SamsInvoice')::with('package')->find($request->id); 
+            try{
 
-            $com_package_last_entry = model('CompanyPackage')::where('company_id', $invoices->company_id)->whereNull('deleted_at')->orderBy('id', 'DESC')->first();
-            if($com_package_last_entry){
+                $this->invoicePaymentService->process_payment($request);
 
-                $new_start_date = \Carbon\Carbon::parse($com_package_last_entry->expired_date)->addDays(1)->format('Y-m-d');
-                // return $new_start_date;
+                return ['msg'=>'Payment Method updated successffully!.'];
+      
+            }catch(\Exception $e){
+                info($e->getMessage());
+                return response(['msg'=>'Something went wrong!'],403);
             }
 
-            $invoices->payment_date =now()->parse($request->payment_date);
-            $invoices->payment_method =$request->payment_method;
-            $invoices->payment_status ='Paid';
-            $invoices->start_date = $new_start_date ? $new_start_date : date("Y-m-d");  // old expire date + 1 day
-            $invoices->end_date = $new_start_date ? \Carbon\Carbon::parse($new_start_date)->addMonths($invoices->pricing_period)->format('Y-m-d') : $carbon->now()->addMonth($invoices->pricing_period); // new start date + pricing period
-            $invoices->update(); 
-
-
-            if($invoices->invoice_type != 'Addon'){
-                $new_exp_date = $carbon->now()->addMonth($invoices->pricing_period)->toDateString();
-                $company =model('Company')::find($invoices->company_id);
-                $company->is_trial =0;
-                $company->is_invoice=0;
-                $company->membership =$invoices->package_id;
-                $company->package_id =$invoices->package_id;
-                $company->expired_date =$new_exp_date;
-                $company->update();
-            }
-           
-            $last_cp =model('SamsInvoiceDetail')::where('invoice_id',$invoices->id)->orderBy('id','asc')->first();
-            $total_user =model('SamsInvoiceDetail')::where('invoice_id',$invoices->id)->sum('num_of_user');
-            $package_id = $invoices->package_id; 
-
-            if($invoices->invoice_type == 'Addon'){
-                
-                $current_month = (int)date('m');
-                $current_date = date("Y-m-d");
-                $end_months = ($current_month+$invoices->pricing_period)-1;
-
-                $com_package_info = model('CompanyPackage')::where('company_id', $invoices->company_id)->where('expired_date', '>=', $current_date)->where('billing_month', '>=', $current_month)->where('billing_month', '<=', $end_months)->pluck('id')->toArray();
-
-                foreach($com_package_info as $key=>$val){
-                    $package_upd = model('CompanyPackage')::find($val);
-                    $package_upd->num_of_user = $package_upd->num_of_user + $total_user;
-                    $package_upd->package_id = $invoices->package_id;
-                    $package_upd->num_of_email = $package_upd->num_of_email + $last_cp->num_of_email;
-                    $package_upd->package_id= $package_id;
-                    $package_upd->update();
-                }
-            }else{
-
-                for($i=0; $i< $invoices->pricing_period; $i++){
-                    
-                    $expired_date = $carbon->now()->addMonth($invoices->pricing_period)->toDateString();
-
-                    if($com_package_last_entry){
-                        if($com_package_last_entry->expired_date >= now()){
-                            
-                            $billing_month = $com_package_last_entry->billing_month + $i> 12? $i: $com_package_last_entry->billing_month;
-                            $billing_year =$com_package_last_entry->billing_month + $i>12?$com_package_last_entry->billing_year +1: now()->year;
-
-                            $expired_date =\Carbon\Carbon::parse($com_package_last_entry->expired_date)->addMonth($invoices->pricing_period)->toDateString();
-                        
-                        }else{
-                            $billing_month =now()->month + $i> 12? $i: now()->month + $i;
-                            $billing_year =now()->month + $i>12?now()->year +1: now()->year;
-                            
-                        }
-                        
-                    }
-                    else{
-                        $billing_month =now()->month + $i> 12? $i: now()->month + $i;
-                        $billing_year =now()->month + $i>12?now()->year +1: now()->year;
-                    }
-                  
-                    model('CompanyPackage')::create([
-                        'company_id'=>$invoices->company_id,
-                        'name'=>$invoices->package->name,
-                        'price'=>$last_cp->price,
-                        'expired_date'=>$expired_date, // old_expiryDate + pricing period 
-                        'num_of_office'=>$last_cp->num_of_office,
-                        'num_of_user'=>$total_user,
-                        'num_of_leads'=>$last_cp->num_of_leads,
-                        'billing_month'=> $billing_month,
-                        'billing_year'=> $billing_year,
-                        'num_of_email'=>$last_cp->num_of_email,
-                        'num_of_storage'=>$last_cp->num_of_storage,
-                        'package_id'=>$package_id,
-                        'status'=>1,
-                        'added_by'=>0
-                    ]);
-                }
-
-                model('Company')::where('id', $invoices->company_id)->whereNull('deleted_at')->update([
-                    'is_expired'=>1
-                ]);
-            }
-                
-            $operation=new \App\Models\AdminCrudOperation;
-            $operation->module_type ='Invoice';
-            $operation->summary     ='Payment method status change';
-            $operation->action_type ='update';
-            $operation->module_id   = $invoices->id; 
-            $operation->user_id     = $admin->id;
-            $operation->save();
-
-            return ['msg'=>'Payment Method updated successffully!.'];
    
         }elseif($name =="invoice_payment_status_cancel"){ 
 
