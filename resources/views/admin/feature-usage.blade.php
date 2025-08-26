@@ -3,10 +3,16 @@
 @section('content')
 <div class="page-content pr-3" style="padding-top: 90px;">
     <div class="container-fluid">
-        <h2 class="mb-4">📊 Feature Usage Report</h2>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📊 Feature Usage Report</h2>
+            <a href="{{ url('admin/export-feature-usage') }}" class="btn btn-success" style="padding-bottom: 10px;">
+                Export to Excel
+            </a>
+        </div>
         <p class="text-muted mb-3" style="font-size: 0.95rem;">
             This report provides an overview of how different companies are using various features on the platform. The usage percentage for each feature is calculated by comparing each company's usage count with the highest usage of that specific feature across all companies.
         </p>
+
 
         @if(count($report) === 0)
             <div class="alert alert-warning">No usage data available.</div>
