@@ -590,7 +590,7 @@
 
                             <td class="text-center">
 
-                                <div class="top_part_status " style="position: relative; width: fit-content; margin: 0 auto; @if($row->payment_status=='Cancelled')  pointer-events: none; @endif" >
+                                <div class="top_part_status " style="position: relative; width: fit-content; margin: 0 auto; @if($row->payment_status=='Cancelled' || $row->payment_status=='Paid')  pointer-events: none; @endif" >
                                     <span class="top_part_status_name" style="
                                     @if($row->payment_method == 'Credit Card')
                                     background: #e7d0fd;color: #6019a3;
