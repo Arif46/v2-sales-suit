@@ -158,14 +158,7 @@ $auth_admin=auth_user('admin');
             </a>
           </li>
           @endif
-          @if(in_array($auth_admin->type, [1, 5]))
-          <li class="{{ active(url('admin/drip-campaign'), 'active') }} for_hover">
-            <a href="{{ url('admin/drip-campaign')}}" class="buisness_nav_a">
-              <i class="fa fa-newspaper-o"></i>
-              <span>Drip Campaign</span>
-            </a>
-          </li>
-          @endif
+         
           @if(in_array($auth_admin->type, [1, 5]))
           <li class="{{ active([url('admin/request'), url('admin/demo-request'), url('admin/training-request')], 'active') }} for_hover">
             <a href="{{ url('admin/demo-request') }}" class="buisness_nav_a">
@@ -241,6 +234,15 @@ $auth_admin=auth_user('admin');
               <span>Knowledgebase</span>
             </a>
           </li>
+          @if(in_array($auth_admin->type, [1, 5]))
+          <li class="{{ active(url('admin/drip-campaign'), 'active') }} for_hover">
+            <a href="{{ url('admin/drip-campaign')}}" class="buisness_nav_a">
+              <i class="fa fa-newspaper-o"></i>
+              <span>Email Template</span>
+            </a>
+          </li>
+          @endif
+
           @endif
         </ul>
       </div>

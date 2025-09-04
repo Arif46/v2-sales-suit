@@ -18,12 +18,12 @@
 
 				  	<div class="row">
 				  		<div class="col">
-				  			Drip Campaign
+				  			Email Template
 				  		</div>
 				    
 					    <div class="col text-right">
 					    	<span v-bind:class="show_new_email_form?'badge-info':'badge-sams'" v-on:click="toggle_new_email_form()" class="badge badge-pill hand">
-					    		New Drip Campaign
+					    		New Email Template
 					    	</span>
 					    </div>
 
@@ -37,7 +37,9 @@
 				  			<tr>
 				  				<th class="text-center">#</th>
 				  				<th>Template Name</th>
-				  				<th>Thumbnail Image</th>
+				  				<th>Type</th>
+				  				<th>Created Time</th>
+				  				{{-- <th>Thumbnail Image</th> --}}
 
 				  				<th width="125" class="text-center">Actions</th>
 				  			</tr>
@@ -47,11 +49,15 @@
 				  			<tr v-for="(row, key) in batch_emails">
 				  				<td class="text-center" v-html="key+1" ></td>
 				  				<td v-html="row.template_name"></td>
+				  				<td v-html="row.type" class="text-capitalize"></td>
 
-								<td>
+
+				  				<td v-html="dDate(row.created_at)"></td>
+
+								{{-- <td>
 									<span v-if="!row.img_url" class="text-danger">No Image</span>
 									<img v-if="row.img_url"  v-bind:src="row.img_url" style="height: 100px; width: 150px" class="img-fluid"/> <br>
-								</td>
+								</td> --}}
 				  				  
 
 				  				<td class="text-center">
@@ -122,17 +128,17 @@
 
 								
 
-								<div class="col-4 form-group">
+								{{-- <div class="col-4 form-group">
 									<label class="list-label" for="label">
 											Thumbnail Image
 											<span class="text-danger">*</span>
 										</label>
 									<input class="form-control-file" type="file" placeholder="Add image" v-on:change="thumbnail_image($event, row)" accept="image/*"  />
-								</div>
+								</div> --}}
 
-								 <div class="col-4" v-if="forms.simple_mail.img_url">
+								 {{-- <div class="col-4" v-if="forms.simple_mail.img_url">
 								<img v-bind:src="forms.simple_mail.img_url" class="img-fluid" style="height: 150px" />
-								</div>
+								</div> --}}
 							</div>
 
 						  </div>
