@@ -1,236 +1,186 @@
 @extends('admin.layouts.admin')
-
 @push('meta-tag')
 <meta name='base-url' content="{{ url('/') }}">
 <meta name='api-token' content="{{ $api_token }}">
 @endpush
 
 @section('content')
-<div class="page-content" id="marketing-suits" v-cloak>
+<div class="page-content pr-3" id="marketing-suits" v-cloak>
 	<div class="container-fluid">
-		<div class="form-row">
+		<div class="row">
 
 			<div class="col" id="marketing-suit-mails" v-show="show_mail_list">
 
-				<div class="card">
-
-				  <div class="card-header">
-
-				  	<div class="row">
-				  		<div class="col">
-				  			Email Template
-				  		</div>
-				    
-					    <div class="col text-right">
-					    	<span v-bind:class="show_new_email_form?'badge-info':'badge-sams'" v-on:click="toggle_new_email_form()" class="badge badge-pill hand">
-					    		New Email Template
-					    	</span>
-					    </div>
-
-					  </div>
-
-				  </div>
-
-				  <div class="card-body table-responsive p-0">
-				  	<table class="table table-sm table-striped table-bordered table-hover">
-				  		<thead>
-				  			<tr>
-				  				<th class="text-center">#</th>
-				  				<th>Template Name</th>
-				  				<th>Type</th>
-				  				<th>Created Time</th>
-				  				{{-- <th>Thumbnail Image</th> --}}
-
-				  				<th width="125" class="text-center">Actions</th>
-				  			</tr>
-				  		</thead>
-
-				  		<tbody>
-				  			<tr v-for="(row, key) in batch_emails">
-				  				<td class="text-center" v-html="key+1" ></td>
-				  				<td v-html="row.template_name"></td>
-				  				<td v-html="row.type" class="text-capitalize"></td>
-
-
-				  				<td v-html="dDate(row.created_at)"></td>
-
-								{{-- <td>
-									<span v-if="!row.img_url" class="text-danger">No Image</span>
-									<img v-if="row.img_url"  v-bind:src="row.img_url" style="height: 100px; width: 150px" class="img-fluid"/> <br>
-								</td> --}}
-				  				  
-
-				  				<td class="text-center">
-
-									<button class="btn btn-sm btn-primary-outline" v-on:click="edit_batch_email(row)">
-				  						<i class="fa fa-pencil" aria-hidden="true"></i>
-				  					</button>
-
-				  		
-				  					<button class="btn btn-sm btn-danger-outline" v-on:click="delete_batch_email(row)">
-				  						<i class="fa fa-trash-o" aria-hidden="true"></i>
-				  					</button>
-
-				  				</td>
-				  			</tr>
-
-				  			<tr v-if="!batch_emails.length">
-				  				<td colspan="6" class="text-center">
-				  					<strong>
-				  						<i class="fa fa-exclamation-triangle text-warning" aria-hidden="true"></i>
-				  						Found no batch email
-				  					</strong>
-				  				</td>
-				  			</tr>
-
-				  		</tbody>
-				  	</table>
-				  </div>
-
+				<div class="row">
+					<div class="col-md-10">
+						<div class="content_header">
+							<div class="left">
+								<i aria-hidden="true" class="fa fa-envelope-open" style="padding: 7px 8px;"></i>
+							</div>
+							<div class="right pl-1">
+								<span class="main_title">Email Template</span>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-2 text-right">
+						<button type="submit" class="btn btn-rounded submit_button" v-bind:class="show_new_email_form?'badge-info':'badge-sams'" v-on:click="toggle_new_email_form()">New Template</button>
+					</div>
 				</div>
 
+				<div class="row mt-3">
+					<div class="col-md-12">
+						<div class="list_tbl_back">
+							<table class="table table-bordered list_table">
+								<thead>
+									<tr style="width: 100%">
+										<th class="text-center" style="width: 8%">SL</th>
+										<th style="width: 52%">Template Name</th>
+										<th style="width: 20%">Type</th>
+										<th style="width: 12%">Created Time</th>
+										{{-- <th>Thumbnail Image</th> --}}
+
+										<th class="text-center" style="width: 8%">Actions</th>
+									</tr>
+								</thead>
+
+								<tbody>
+									<tr v-for="(row, key) in batch_emails">
+										<td class="text-center" v-html="key+1" ></td>
+										<td v-html="row.template_name"></td>
+										<td v-html="row.type" class="text-capitalize"></td>
+
+
+										<td v-html="dDate(row.created_at)"></td>
+
+										{{-- <td>
+											<span v-if="!row.img_url" class="text-danger">No Image</span>
+											<img v-if="row.img_url"  v-bind:src="row.img_url" style="height: 100px; width: 150px" class="img-fluid"/> <br>
+										</td> --}}
+										
+
+										<td class="text-center">
+											<div class="round_btn_groups">
+												<div class="dropdown action_dropdown" data-toggle="tooltip" title="Edit" v-on:click="edit_batch_email(row)">
+													<i class="fa fa-pencil dropdown-toggle" type="button" style="font-size: 0.71rem; padding: 4px 5px;"></i>
+												</div>
+
+												<div class="dropdown action_dropdown tooltips" title="Delete" v-on:click="delete_batch_email(row)">
+													<i class="fa fa-trash dropdown-toggle" type="button" style="font-size: 0.71rem; padding: 4px 6px;"></i>
+												</div>
+											</div>
+										</td>
+									</tr>
+
+									<tr v-if="!batch_emails.length">
+										<td colspan="6" class="text-center">
+											<strong>
+												<i class="fa fa-exclamation-triangle text-warning" aria-hidden="true"></i>
+												Found no batch email
+											</strong>
+										</td>
+									</tr>
+
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
 			</div>
 
 			<div class="col" v-show="show_new_email_form">
 
-				 <div class="row" style="margin: 5px 36px;">
-                  <div class="col-md-6">
-                    <div class="content_header">
-                        <div class="left">
-                          <i class="fa fa-envelope-open" aria-hidden="true" style="padding: 7px 8px;"></i>
-                        </div>
-                        <div class="right pl-1">
-                            <span class="main_title" v-if="cn(forms.simple_mail, 'id', null)">Edit template</span>
-                            <span class="main_title" v-else>New template</span>
-                        </div>
-                    </div>
-                  </div>
-                  <div class="col-md-6 text-right">
-                    <button type="submit" v-on:click="toggle_new_email_form()" class="btn btn-rounded submit_button">Go Back</button>
-                  </div>
-                </div>
-
-				<div class="form-row">
-
-					<div class="col">
-
-						<div class="card mb-2" style="margin: 36px;">
-
-						  <div class="card-body">
-						  	<div class="form-row">
-						  		<div class="col-4 form-group">
-									<label class="list-label" for="label">
-										Template Name
-										<span class="text-danger">*</span>
-									</label>
-						  			<input class="form-control form-control-sm" type="text" placeholder="template Name" v-model="forms.simple_mail.template_name"/>
-						  		</div>
-
-								
-
-								{{-- <div class="col-4 form-group">
-									<label class="list-label" for="label">
-											Thumbnail Image
-											<span class="text-danger">*</span>
-										</label>
-									<input class="form-control-file" type="file" placeholder="Add image" v-on:change="thumbnail_image($event, row)" accept="image/*"  />
-								</div> --}}
-
-								 {{-- <div class="col-4" v-if="forms.simple_mail.img_url">
-								<img v-bind:src="forms.simple_mail.img_url" class="img-fluid" style="height: 150px" />
-								</div> --}}
+				<div class="row">
+					<div class="col-md-10">
+						<div class="content_header">
+							<div class="left">
+								<i aria-hidden="true" class="fa fa-envelope-open" style="padding: 7px 8px;"></i>
 							</div>
-
-						  </div>
-
+							<div class="right pl-1">
+								<span class="main_title" v-if="cn(forms.simple_mail, 'id', null)">Edit template</span>
+                            	<span class="main_title" v-else>New template</span>
+							</div>
 						</div>
-
+					</div>
+					<div class="col-md-2 text-right">
+						<button type="submit" class="btn btn-rounded submit_button" v-on:click="toggle_new_email_form()">Go Back</button>
 					</div>
 				</div>
 
-
-				<div class="form-row" style="margin: 36px;">
-
-
-					<div class="col">
-
-						{{-- Repeat body row --}}
-
-						<div class="card mb-2" v-for="(row, key) in forms.simple_mail.sections" v-bind:key="key">
-
-						  <div class="card-body">
-						  	<div class="form-row">
-						  		<div class="col form-group">
-						  			<input class="form-control form-control-sm" type="text" placeholder="Section title" v-model="row.title"/>
-						  		</div>
-						  	</div>
-
-						  	<div v-if="row.img_url" class="form-row mb-3">
-						  		<div class="col">
-						  			<img v-bind:src="row.img_url" class="img-fluid" style="height: 150px" />
-						  		</div>
-						  	</div>
-
-						  	<div class="form-row">
-						  		<div class="col form-group">
-						  			<input class="form-control-file" type="file" placeholder="Add image" v-on:change="attach_image($event, row)" accept="image/*"/>
-						  		</div>
-						  	</div>
-						  	<div class="form-row">
-						  		<div class="col form-group" style="height: auto;">
-						  			<label for="">
-						  				Body Text <span class="text-danger">*</span>
-						  			</label>
-						  			{{-- <textarea class="form-control" rows="4"></textarea> --}}
-						  			<vue-editor v-model="row.txt" :editor-toolbar="editor_tools"/>
-						  		</div>
-						  	</div>
-						  	<div class="form-row">
-						  		<div class="col form-group">
-						  			<input class="form-control form-control-sm" type="text" placeholder="Button text" v-model="row.btn"/>
-						  		</div>
-						  	</div>
-						  	<div class="form-row">
-						  		<div class="col form-group">
-						  			<input class="form-control form-control-sm" type="text" placeholder="Button URL" v-model="row.url"/>
-						  		</div>
-						  	</div>
-						  </div>
-
+				<div class="row mt-3">
+					<div class="col-md-6">
+						<div class="card bordered_box">
+							<div class="form_box">
+								<div class="row">
+									<div class="col-md-12 form-group">
+										<label class="list-label" for="label">
+											Template Name
+											<span class="text-danger">*</span>
+										</label>
+										<input class="form-control form-control-sm" type="text" placeholder="template Name" v-model="forms.simple_mail.template_name"/>
+									</div>
+									{{-- <div class="col-4 form-group">
+										<label class="list-label" for="label">
+												Thumbnail Image
+												<span class="text-danger">*</span>
+											</label>
+										<input class="form-control-file" type="file" placeholder="Add image" v-on:change="thumbnail_image($event, row)" accept="image/*"  />
+									</div> --}}
+	
+									{{-- <div class="col-4" v-if="forms.simple_mail.img_url">
+									<img v-bind:src="forms.simple_mail.img_url" class="img-fluid" style="height: 150px" />
+									</div> --}}
+							  </div>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="card mb-3 bordered_box" v-for="(row, key) in forms.simple_mail.sections" v-bind:key="key">
+							<div class="form_box">
+								<div class="form-row">
+									<div class="col-md-12 text-right">
+										<i v-if="forms.simple_mail.sections.length" class="fa fa-times-circle text-danger hand" aria-hidden="true" v-on:click="remove_body_sections()"></i>
+									</div>
+									<div class="col-md-12 form-group">
+										<input class="form-control form-control-sm" type="text" placeholder="Section title" v-model="row.title"/>
+									</div>
+									<div v-if="row.img_url" class="col-md-12 form-group">
+										<img v-bind:src="row.img_url" class="img-fluid" style="height: 150px" />
+									</div>
+									<div class="col-md-12 form-group">
+										<input class="form-control-file" type="file" placeholder="Add image" v-on:change="attach_image($event, row)" accept="image/*"/>
+									</div>
+									<div class="col-md-12 form-group">
+										<label class="list-label" for="">
+											Body Text <span class="text-danger">*</span>
+										</label>
+										{{-- <textarea class="form-control" rows="4"></textarea> --}}
+										<vue-editor v-model="row.txt" :editor-toolbar="editor_tools"/>
+									</div>
+									<div class="col-md-6 form-group">
+										<input class="form-control form-control-sm" type="text" placeholder="Button text" v-model="row.btn"/>
+									</div>
+									<div class="col-md-6 form-group">
+										<input class="form-control form-control-sm" type="text" placeholder="Button URL" v-model="row.url"/>
+									</div>
+								</div>
+							</div>
 						</div>
 
 						{{-- End of Repeat body row--}}
 
-						<div class="card">
-
-						  <div class="card-header">
-
-						  	<div class="form-row">
-						  		<div class="col-md-4">
-						  			Email body section
-						  		</div>
-						  		<div class="col text-right">
-
-						  			<i v-if="forms.simple_mail.sections.length" class="fa fa-minus-circle fa-lg text-danger hand" aria-hidden="true" v-on:click="remove_body_sections()"></i>
-
-						  			<i class="fa fa-plus-circle fa-lg text-info hand" aria-hidden="true" v-on:click="add_body_sections()"></i>
-
-						  			<button v-if="forms.simple_mail.sections.length" type="button" class="btn btn-sm btn-warning-outline btn-rounded mt-1" style="height: 25px;padding-top: 0px;" v-bind:disabled="disable_submit" v-on:click="send_simple_mail(true)">
-						  				<i class="fa fa-floppy-o" aria-hidden="true"></i>
-						  				Save as draft
-									</button>
-
-						  		</div>
-						  	</div>
-
-						  </div>
-
-						  {{-- <div class="card-body">
-
-						  </div> --}}
-
+						<div class="form-row action_box">
+							<div class="col-md-5">
+								<h5 class="mb-0">Email Body Section</h5>
+							</div>
+							<div class="col-md-7 text-right">
+								<button type="button" class="btn btn-sm submit_button btn-rounded ml-2" v-on:click="add_body_sections()">
+									Add New Section
+								</button>
+								<button v-if="forms.simple_mail.sections.length" type="button" class="btn btn-sm submit_button btn-rounded ml-2" v-bind:disabled="disable_submit" v-on:click="send_simple_mail(true)">
+									Save as Draft
+								</button>
+							</div>
 						</div>
-
 					</div>
 				</div>
 
@@ -292,9 +242,7 @@
 <style>
 	
 	.control-panel .page-content {
-		padding-right: 0px;
-		padding-left: 240px;
-		padding-top: 80px;
+		padding-top: 90px;
 	}
 
 	.list-label{
@@ -319,6 +267,89 @@
 		min-height: 70px;
 	}
 
+	.content_header {
+		display: flex;
+		width: 100%;
+		line-height: 1.2;
+	}
+	.content_header .left {
+		width: 40px;
+		align-self: center;
+	}
+	.content_header .right {
+		width: calc(100% - 40px);
+		align-self: center;
+	}
+	.content_header .right .main_title {
+		font-size: 18px;
+		font-weight: 600;
+		display: block;
+	}
+	.content_header .left .fa {
+		padding: 7px 6px;
+		background: #f1f0fb;
+		border-color: transparent;
+		color: #2e1153;
+		border-radius: 100%;
+		font-size: 14px;
+		border: 1px solid #ceccda;
+	}
+	.list_table .round_btn_groups .action_dropdown {
+		margin: 0 2px;
+	}
+	.bordered_box {
+		border: 6px solid rgb(222, 219, 241);
+		border-radius: 0.55rem;
+		background-color: rgb(222, 219, 241);
+	}
+	.form_box {
+		background: rgb(255, 255, 255);
+		border-radius: 0.55rem;
+		padding: 15px;
+	}
+	.form_box .list-label {
+		color: #868e96;
+		font-size: 12px;
+		margin-bottom: 0.25rem;
+	}
+	.form-control {
+		line-height: 1 !important;
+		font-size: 13px;
+		padding: 5px 0.75rem !important;
+	}
+	.quillWrapper .ql-snow.ql-toolbar {
+		padding: 5px 10px 3px !important;
+		background: #f5f4fd !important;
+	}
+	.ql-snow.ql-toolbar button svg{
+		width: 14px !important;
+    	height: 20px !important;
+		float: initial !important;
+	}
+	.ql-snow.ql-toolbar button:hover {
+		background-color: #919fa9 !important;
+		border-radius: .25rem;
+	}
+	.ql-snow.ql-toolbar button:hover .ql-stroke {
+		stroke: #fff !important;
+	}
+	.quillWrapper .ql-snow.ql-toolbar .ql-formats {
+		margin-bottom: 5px !important;
+	}
+	.ql-toolbar.ql-snow {
+		border: 1px solid #d8e2e7 !important;
+		border-radius: 2px !important;
+	}
+	.ql-container.ql-snow {
+		border: solid 1px #d8e2e7 !important;
+		border-top: none !important;
+		border-bottom-left-radius: 2px !important;
+    	border-bottom-right-radius: 2px !important;
+	}
+	.action_box{
+    	align-items: center;
+	}
+
 </style>
 
 <link rel="stylesheet" href="{{ asset('assets/css/lib/bootstrap-sweetalert/sweetalert.css') }}">
@@ -330,7 +361,6 @@
 @endpush
 
 @push('scripts')
-
 <script src="{{ asset('assets/js/lib/bootstrap-sweetalert/sweetalert.min.js') }}"></script>
 @js('vue/dist/vue.js')
 {{-- @js('vue-select/dist/vue-select.js') --}}
@@ -349,6 +379,17 @@ $(function(){
 		components: {
 			Vue2Editor
 			//'v-select': VueSelect.VueSelect
+		},
+		mounted() {
+			// Initialize tooltip when component is first mounted
+			this.initTooltips();
+		},
+
+		updated() {
+			// Re-initialize whenever Vue updates the DOM
+			this.$nextTick(() => {
+			this.initTooltips();
+			});
 		},
 		data:function(){
 			return {
@@ -403,6 +444,12 @@ $(function(){
 			};// End of data return
 		},
 		methods:{
+			initTooltips() {
+				// Destroy any old tooltip instances, then re-init
+				$('[data-toggle="tooltip"]').tooltip('dispose').tooltip({
+					container: 'body'
+				});
+			},
 			dDate:function(date_str){
 				return moment(date_str).format('DD MMM YYYY');
 			},
