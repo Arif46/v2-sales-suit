@@ -2349,6 +2349,7 @@ class AjaxController extends Controller{
                         'template_name' => $req->template_name,
                         'img_id'        => $req->img_id,
                         'img_url'       => $req->img_url,
+                        'type'          => 'pre-defined'
                     ]);
 
                     $email_templete->update();
@@ -2367,6 +2368,7 @@ class AjaxController extends Controller{
 
                             $section = new \App\Models\DripEmailTemplateSection;
                             $section->template_id = $email_templete->id;
+                            $section->type = 'pre-defined';
 
                             $section->fill($collected_row->only(
                                 'title',
@@ -2385,7 +2387,8 @@ class AjaxController extends Controller{
                             if (empty($row['img_id']) && $section->img_id) {
                                 delete_aws_media($section->img_id);
                             }
-
+                            
+                            $section->type = 'pre-defined';
                             $section->fill($collected_row->only(
                                 'title',
                                 'img_id',
@@ -2409,12 +2412,14 @@ class AjaxController extends Controller{
                         'template_name' => $req->template_name,
                         'img_id'        => $req->img_id,
                         'img_url'       => $req->img_url,
+                        'type'       => 'pre-defined'
                     ]);
 
                     foreach ($req->sections as $row) {
 
                         $section = new \App\Models\DripEmailTemplateSection;
                         $section->template_id = $email_templete->id;
+                        $section->type = 'pre-defined';
                         $section->fill($row);
                         $section->save();
                     }
