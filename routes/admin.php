@@ -1197,6 +1197,9 @@ Route::get('manual-note', 'Admin\UserManualNoteController@getManualNote');
 
 Route::get('feature-analysis', 'Admin\SalesSuitsController@featureAnalysis');
 
+Route::get('export-feature-usage', 'Admin\SalesSuitsController@exportFeatureUsageReport');
+
+
 
 
  
