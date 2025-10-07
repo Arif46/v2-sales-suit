@@ -35,11 +35,12 @@
 									<tr style="width: 100%">
 										<th class="text-center" style="width: 8%">SL</th>
 										<th style="width: 52%">Template Name</th>
-										<th style="width: 20%">Type</th>
-										<th style="width: 12%">Created Time</th>
+										<th class="text-center" style="width: 10%">Type</th>
+										<th class="text-center" style="width: 10%">Created Time</th>
+										<th class="text-center" style="width: 10%">Status</th>
 										{{-- <th>Thumbnail Image</th> --}}
 
-										<th class="text-center" style="width: 8%">Actions</th>
+										<th class="text-center" style="width: 10%">Actions</th>
 									</tr>
 								</thead>
 
@@ -47,10 +48,36 @@
 									<tr v-for="(row, key) in batch_emails">
 										<td class="text-center" v-html="key+1" ></td>
 										<td v-html="row.template_name"></td>
-										<td v-html="row.type" class="text-capitalize"></td>
+										<td v-html="row.type" class="text-capitalize text-center"></td>
 
 
-										<td v-html="dDate(row.created_at)"></td>
+										<td class="text-center" v-html="dDate(row.created_at)"></td>
+										<td class="text-center">
+											<span class="channel_drop label_badge_radius grey hand" style="position: relative;padding: 1px 15px 0px 10px !important;" @click="visible_dropdown(row)">
+												<span v-html="row.status"></span>
+												<div
+													class="dropdown yes_no_drop"
+													:class="row.status_drop_show ? 'show' : ''"
+													style="position: absolute; top: 2px; right: 4px"
+												>
+													<i
+													class="fa fa-caret-down tooltips"
+													title=""
+													type="button"
+													id="dropdownMenuButton"
+													style="color: #2e1153"
+													></i>
+													<div class="dropdown-menu" :class="row.status_drop_show ? 'show' : ''">
+													<a
+														v-for="(status, i) in status_arr" :key="i"
+														class="dropdown-item channel_val"
+														@click="template_status_update(row, status)"
+														v-html="status.name"
+													></a>
+													</div>
+												</div>
+											</span>
+										</td>
 
 										{{-- <td>
 											<span v-if="!row.img_url" class="text-danger">No Image</span>
@@ -60,11 +87,11 @@
 
 										<td class="text-center">
 											<div class="round_btn_groups">
-												<div class="dropdown action_dropdown" data-toggle="tooltip" title="Edit" v-on:click="edit_batch_email(row)">
+												<div :class="row.status == 'Active' ? 'disabled_button' : ''" class="dropdown action_dropdown" data-toggle="tooltip" title="Edit" v-on:click="edit_batch_email(row)">
 													<i class="fa fa-pencil dropdown-toggle" type="button" style="font-size: 0.71rem; padding: 4px 5px;"></i>
 												</div>
 
-												<div class="dropdown action_dropdown tooltips" title="Delete" v-on:click="delete_batch_email(row)">
+												<div :class="row.status == 'Active' ? 'disabled_button' : ''" class="dropdown action_dropdown tooltips" title="Delete" v-on:click="delete_batch_email(row)">
 													<i class="fa fa-trash dropdown-toggle" type="button" style="font-size: 0.71rem; padding: 4px 6px;"></i>
 												</div>
 											</div>
@@ -350,6 +377,42 @@
     	align-items: center;
 	}
 
+	.channel_drop .dropdown-menu.show{
+        margin-left: -55px;
+        min-width: auto;
+        padding: 0;
+        margin-top: 3px;
+        text-align-last: left;
+    }
+
+    .channel_drop .dropdown-menu.show .dropdown-item {
+		background: #dedbf1;
+		color: #2e1153;
+		font-size: 12px;
+		border: none;
+	}
+	.channel_drop .dropdown-menu.show .dropdown-item:hover {
+		background: #2e1153;
+		color: #fff !important;
+	}
+	.channel_drop .dropdown-menu.show .activate {
+		background: #2e1153;
+		color: #fff;
+	}
+	.channel_drop .dropdown-menu.show .dropdown-item:first-child {
+		border-top-left-radius: .25rem;
+		border-top-right-radius: .25rem;
+	}
+	.channel_drop .dropdown-menu.show .dropdown-item:last-child {
+		border-bottom-left-radius: .25rem;
+		border-bottom-right-radius: .25rem;
+	}
+	.disabled_button {
+		pointer-events: none !important;
+		opacity: 0.6 !important;
+		cursor: not-allowed !important;
+	}
+
 </style>
 
 <link rel="stylesheet" href="{{ asset('assets/css/lib/bootstrap-sweetalert/sweetalert.css') }}">
@@ -440,6 +503,10 @@ $(function(){
 					{code: 'incomplete', label: 'Incomplete'},
 					{code: 'not_renewed', label: 'Not Renewed'},
 					{code: 'expired', label: 'Expired'}
+				],
+				status_arr:[
+					{id:'Draft',name:'Draft'},
+					{id:'Active',name:'Active'}
 				]
 			};// End of data return
 		},
@@ -631,6 +698,11 @@ $(function(){
 				$.get(url, function(res){
 
 					ref.batch_emails=res.data.batch_emails;
+
+					ref.batch_emails = ref.batch_emails.map(item => {
+						item.status_drop_show = false;
+						return item;
+					});
 
 				}).fail(function(err){
 					pop_up_msg(err_msg(err), 'error');
@@ -862,25 +934,73 @@ $(function(){
 				});	
 
 			},
-			  cn:function(obj, input, if_false=''){
+			cn:function(obj, input, if_false=''){
 
-        var elements=input.split('.');
+				var elements=input.split('.');
 
-        for(var i = 0; i < elements.length; i++){
+				for(var i = 0; i < elements.length; i++){
 
-          if(!obj || !obj[elements[i]]){
+				if(!obj || !obj[elements[i]]){
 
-            return if_false;
+					return if_false;
 
-          }
+				}
 
-          obj=obj[elements[i]];
-        }
+				obj=obj[elements[i]];
+				}
 
-        if(obj) return obj;
-        return if_false;
+				if(obj) return obj;
+				return if_false;
 
-      }
+			},
+			template_status_update:async function(row, status){
+				var ref=this;
+				var url=ref.url('api/v1/admin/ajax/drip_email_template_status_change');
+
+				var form_data={
+					batch_email_id: row.id,
+					status: status.name
+				};
+
+			    swal({
+			      title: "Are you sure?",
+			      text: "To change template status",
+			      type: "warning",
+			      showCancelButton: true,
+			      confirmButtonClass: "btn-info",
+			      confirmButtonText: "Yes",
+			      cancelButtonText: "No",
+			      closeOnConfirm: true,
+			      closeOnCancel: true
+			    }, function(isConfirm){
+
+					if(isConfirm){
+
+						$.post(url, form_data, function(res){
+
+							pop_up_msg(res.msg, 'success', function(){
+
+								ref.fetch_batch_emails();
+
+							});
+
+						}).fail(function(err){
+							pop_up_msg(err_msg(err), 'error');
+						});
+
+					}
+
+			    });
+			},
+			visible_dropdown(row){
+				var ref=this;
+				ref.batch_emails = ref.batch_emails.map(item => {
+					if(item.id == row.id) item.status_drop_show = !item.status_drop_show;
+					else item.status_drop_show = false;
+
+					return item;
+				});
+			}
 		},
 		computed:{
 			send_to: function(){

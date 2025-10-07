@@ -4738,6 +4738,27 @@ class AjaxController extends Controller{
           info($e);
       }
 
+    }elseif($name == "drip_email_template_status_change"){
+        $validator = \Validator::make($req->all(), [
+            'batch_email_id' => 'required'
+        ]);
+
+        if ($validator->fails()) {
+
+            $errors = $validator->errors()->all();
+            return response(['msg' => $errors[0]], 422);
+        }
+
+        $batch_email = model('DripEmailTemplate')::find($req->batch_email_id);
+
+        model('DripEmailTemplateSection')::where('template_id',$req->batch_email_id)->update([
+            'status'=> $req->status
+        ]);
+
+        $batch_email->status = $req->status;
+        $batch_email->update();
+
+        return res_msg('Email template status updated successfully!.');
     }
 
 		return response(['msg'=>'Name argument not specified.'], 403);
