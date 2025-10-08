@@ -2956,11 +2956,11 @@ class AjaxController extends Controller{
 
       }
 
-      $media=upload_media($req->file);
+      $aws_media=upload_aws_media($req->file);
 
       return res_msg('Image added to email section.', 200, [
-        'media_id'=>$media->id,
-        'img_url'=>media_url($media->id)
+        'media_id'=>$aws_media->id,
+        'img_url'=>aws_media_url($aws_media->id)
       ]);
 
 
