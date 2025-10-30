@@ -374,10 +374,15 @@ class AjaxController extends Controller{
     } 
     elseif($name=="drip_template_list"){
 
-      $list = model('DripEmailTemplate')::where('type', 'pre-defined')->orderBy('id', 'DESC')->get();
+      $query = model('DripEmailTemplate')::with('template_stage')->where('type', 'pre-defined');
+
+      if(!empty($req->stage_id)) $query->where('stage_id', $req->stage_id);
+      
+      $list = $query->orderBy('id', 'DESC')->get();
 
       return res_msg("Batch email list", 200, [
-          'batch_emails' => $list
+          'batch_emails' => $list,
+          'template_stages'=>\DB::table("drip_template_stages")->where('status',1)->get()
       ]);
 
     }elseif($name=="drip_template_sections"){
@@ -390,7 +395,7 @@ class AjaxController extends Controller{
 
       foreach($list as $row){
 
-        $row['img_url']=media_url($row['img_id']);
+        $row['img_url']=aws_media_url($row['img_id']);
         array_push($email_sections, $row);
         
       }
@@ -2322,7 +2327,7 @@ class AjaxController extends Controller{
     } elseif ($name == "drip_email_templete_save") {
 
            
-            \Log::info($req->all());
+            // \Log::info($req->all());
            
             $validator = \Validator::make($req->all(), [
                 'template_name' => 'required',
@@ -2334,18 +2339,19 @@ class AjaxController extends Controller{
                 return response(['msg' => $errors[0]], 422);
             }
 
-            \Log::info('test');
+            // \Log::info('test');
 
             \DB::beginTransaction();
             
             try {
 
-                \Log::info('test 2');
+                // \Log::info('test 2');
                 if ($req->id) {
 
                     $email_templete = model('DripEmailTemplate')::find($req->id);
 
                     $email_templete->fill([
+                        'stage_id' => $req->stage_id,
                         'template_name' => $req->template_name,
                         'img_id'        => $req->img_id,
                         'img_url'       => $req->img_url,
@@ -2367,6 +2373,7 @@ class AjaxController extends Controller{
                         if (empty($row['id'])) {
 
                             $section = new \App\Models\DripEmailTemplateSection;
+                            $section->stage_id = $req->stage_id;
                             $section->template_id = $email_templete->id;
                             $section->type = 'pre-defined';
 
@@ -2387,7 +2394,8 @@ class AjaxController extends Controller{
                             if (empty($row['img_id']) && $section->img_id) {
                                 delete_aws_media($section->img_id);
                             }
-                            
+
+                            $section->stage_id = $req->stage_id;
                             $section->type = 'pre-defined';
                             $section->fill($collected_row->only(
                                 'title',
@@ -2406,9 +2414,10 @@ class AjaxController extends Controller{
                     return res_msg('Bulk notification saved as draft email.');
                 } else {
                     
-                    \Log::info('test 3');
+                    // \Log::info('test 3');
 
                     $email_templete = model('DripEmailTemplate')::create([
+                        'stage_id' => $req->stage_id,
                         'template_name' => $req->template_name,
                         'img_id'        => $req->img_id,
                         'img_url'       => $req->img_url,
@@ -2418,6 +2427,7 @@ class AjaxController extends Controller{
                     foreach ($req->sections as $row) {
 
                         $section = new \App\Models\DripEmailTemplateSection;
+                        $section->stage_id = $req->stage_id;
                         $section->template_id = $email_templete->id;
                         $section->type = 'pre-defined';
                         $section->fill($row);

@@ -12,7 +12,7 @@
 			<div class="col" id="marketing-suit-mails" v-show="show_mail_list">
 
 				<div class="row">
-					<div class="col-md-10">
+					<div class="col-md-5">
 						<div class="content_header">
 							<div class="left">
 								<i aria-hidden="true" class="fa fa-envelope-open" style="padding: 7px 8px;"></i>
@@ -22,12 +22,22 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-md-2 text-right">
+					<div class="col-md-7 text-right" style="display: flex;justify-content: flex-end;">
+						<div class="form-group mr-2">
+							<select class="form-control form-control-sm" v-model="stage_id">
+								<option :value="null" selected disabled>Select Stage</option>
+								<option v-for="(item, i) in template_stages" :key="i" :value="item.id" v-html="item.stage_name"></option>
+							</select>
+						</div>
+						<button class="mr-2 btn cancel_button tooltips" style="padding: 0 8px !important;" title="Refresh" v-on:click="(()=>{stage_id = null; fetch_batch_emails()})">
+							<i class="fa fa-refresh"></i>
+						</button>
+						<button type="button" class="btn btn-rounded submit_button mr-2 badge-sams" v-on:click="fetch_batch_emails()">Search</button>
 						<button type="submit" class="btn btn-rounded submit_button" v-bind:class="show_new_email_form?'badge-info':'badge-sams'" v-on:click="toggle_new_email_form()">New Template</button>
 					</div>
 				</div>
 
-				<div class="row mt-3">
+				<div class="row mt-3 template-list">
 					<div class="col-md-12">
 						<div class="list_tbl_back">
 							<table class="table table-bordered list_table">
@@ -47,9 +57,13 @@
 								<tbody>
 									<tr v-for="(row, key) in batch_emails">
 										<td class="text-center" v-html="key+1" ></td>
-										<td v-html="row.template_name"></td>
-										<td v-html="row.type" class="text-capitalize text-center"></td>
-
+										<td>
+											<span v-html="row.template_name"></span><br>
+											<span title="Stage" class="label_badge_radius" data-toggle="tooltip" v-html="row.template_stage.stage_name"></span>
+										</td>
+										<td class="text-capitalize text-center">
+											<span v-html="row.type" style="background: linear-gradient(to right, rgb(46 17 83 / 19%), rgb(245, 244, 253));padding: 1px 10px;border-radius: 20px;"></span>
+										</td>
 
 										<td class="text-center" v-html="dDate(row.created_at)"></td>
 										<td class="text-center">
@@ -114,7 +128,7 @@
 				</div>
 			</div>
 
-			<div class="col" v-show="show_new_email_form">
+			<div class="col template-form" v-show="show_new_email_form">
 
 				<div class="row">
 					<div class="col-md-10">
@@ -138,6 +152,18 @@
 						<div class="card bordered_box">
 							<div class="form_box">
 								<div class="row">
+									<div class="col-md-12 form-group">
+										<label class="list-label" for="label">
+											Stage
+											<span class="text-danger">*</span>
+										</label>
+										<select class="form-control form-control-sm" v-model="forms.simple_mail.stage_id">
+											<option :value="null" selected disabled>Select Stage</option>
+											<option v-for="(item, i) in template_stages" :key="i" :value="item.id" v-html="item.stage_name"></option>
+											
+										</select>
+										{{-- <input class="form-control form-control-sm" type="text" placeholder="template Name" v-model="forms.simple_mail.template_name"/> --}}
+									</div>
 									<div class="col-md-12 form-group">
 										<label class="list-label" for="label">
 											Template Name
@@ -424,6 +450,7 @@
 @endpush
 
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/waitme@1.19.0/waitMe.js"></script>
 <script src="{{ asset('assets/js/lib/bootstrap-sweetalert/sweetalert.min.js') }}"></script>
 @js('vue/dist/vue.js')
 {{-- @js('vue-select/dist/vue-select.js') --}}
@@ -471,7 +498,8 @@ $(function(){
 						send_to:'',
 						country:'',
 						company_status:'',
-						sections:[]
+						sections:[],
+						stage_id:null
 					}
 				},
 				member_users:{
@@ -507,7 +535,9 @@ $(function(){
 				status_arr:[
 					{id:'Draft',name:'Draft'},
 					{id:'Active',name:'Active'}
-				]
+				],
+				template_stages:[],
+				stage_id:null
 			};// End of data return
 		},
 		methods:{
@@ -533,6 +563,7 @@ $(function(){
 				simple_mail.country='';
 				simple_mail.company_status=''
 				simple_mail.sections=[];
+				simple_mail.stage_id=null;
 
 			},
 			toggle_new_email_form:function(){
@@ -622,7 +653,7 @@ $(function(){
 
 			},
 			send_simple_mail:function(save_as_draft=false){
-
+				$('.template-form').waitMe({effect : 'facebook', text : 'Please wait...'});
 				var ref=this;
 				var form_data=ref.forms.simple_mail;
 				form_data.save_as_draft=save_as_draft;
@@ -640,9 +671,9 @@ $(function(){
 							ref.toggle_new_email_form();
 							ref.fetch_batch_emails();
 						});
-
+						$('.template-form').waitMe("hide");
 					}).fail(function(err){
-
+						$('.template-form').waitMe("hide");
 						pop_up_msg(err_msg(err), 'error', function(){
 							ref.disable_submit=false;
 						});
@@ -693,16 +724,20 @@ $(function(){
 			fetch_batch_emails:function(){
 
 				var ref=this;
+				$('.template-list').waitMe({effect : 'facebook', text : 'Please wait...'});
 				var url=ref.url('api/v1/admin/ajax/drip_template_list');
 
-				$.get(url, function(res){
+				$.get(url, {stage_id:ref.stage_id}, function(res){
 
 					ref.batch_emails=res.data.batch_emails;
+					ref.template_stages = res.data.template_stages
 
 					ref.batch_emails = ref.batch_emails.map(item => {
 						item.status_drop_show = false;
 						return item;
 					});
+
+					$('.template-list').waitMe("hide");
 
 				}).fail(function(err){
 					pop_up_msg(err_msg(err), 'error');
@@ -827,7 +862,7 @@ $(function(){
 				success: function(res){
 					ref.forms.simple_mail.img_id=res.data.media_id;
 					ref.forms.simple_mail.img_url=res.data.img_url;
-					console.log(ref.forms.simple_mail);
+					// console.log(ref.forms.simple_mail);
 					pop_up_msg(res.msg);
 				}
 				}).fail(function(err){
@@ -904,6 +939,7 @@ $(function(){
 					
 					form.id=batch_emails_row.id;
 					form.subject=batch_emails_row.subject;
+					form.stage_id=batch_emails_row.stage_id;
 					form.template_name=batch_emails_row.template_name;
 					form.img_url=batch_emails_row.img_url;
 
@@ -1030,7 +1066,7 @@ $(function(){
 			$('#receiver_list').on('hidden.bs.modal', function(){
 			  ref.member_users.list=[];
 			});
-
+			ref.stage_id = null;
 			ref.fetch_countries();
 			ref.count_users();
 			ref.fetch_batch_emails();

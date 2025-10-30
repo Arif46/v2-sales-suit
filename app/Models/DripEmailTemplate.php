@@ -18,4 +18,10 @@ class DripEmailTemplate extends Model{
 
 	}
 
+	public function template_stage(){
+		return $this->belongsTo(
+			'App\Models\DripTemplateStage', 'stage_id', 'id'
+		);
+	}
+
 }
