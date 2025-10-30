@@ -25,7 +25,7 @@
 					<div class="col-md-7 text-right" style="display: flex;justify-content: flex-end;">
 						<div class="form-group mr-2">
 							<select class="form-control form-control-sm" v-model="stage_id">
-								<option :value="null" selected disabled>Select Stage</option>
+								<option :value="null" selected disabled hidden>Select Stage</option>
 								<option v-for="(item, i) in template_stages" :key="i" :value="item.id" v-html="item.stage_name"></option>
 							</select>
 						</div>
@@ -158,7 +158,7 @@
 											<span class="text-danger">*</span>
 										</label>
 										<select class="form-control form-control-sm" v-model="forms.simple_mail.stage_id">
-											<option :value="null" selected disabled>Select Stage</option>
+											<option :value="null" selected disabled hidden>Select Stage</option>
 											<option v-for="(item, i) in template_stages" :key="i" :value="item.id" v-html="item.stage_name"></option>
 											
 										</select>
