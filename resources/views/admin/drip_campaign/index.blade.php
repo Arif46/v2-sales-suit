@@ -116,7 +116,7 @@
 										<td colspan="6" class="text-center">
 											<strong>
 												<i class="fa fa-exclamation-triangle text-warning" aria-hidden="true"></i>
-												Found no batch email
+												Found no email template
 											</strong>
 										</td>
 									</tr>
