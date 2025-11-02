@@ -564,6 +564,7 @@ $(function(){
 				simple_mail.company_status=''
 				simple_mail.sections=[];
 				simple_mail.stage_id=null;
+				simple_mail.template_name = null;
 
 			},
 			toggle_new_email_form:function(){
@@ -957,7 +958,7 @@ $(function(){
 
 					//console.log(batch_emails_row);
 
-					var filter_query=JSON.parse(batch_emails_row.filter_query);
+					var filter_query= batch_emails_row.filter_query != null ? JSON.parse(batch_emails_row.filter_query) : null;
 
 					if(filter_query && filter_query.company_status){
 						form.company_status=filter_query.company_status;
