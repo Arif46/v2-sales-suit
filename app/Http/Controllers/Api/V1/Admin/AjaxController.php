@@ -374,7 +374,7 @@ class AjaxController extends Controller{
     } 
     elseif($name=="drip_template_list"){
 
-      $query = model('DripEmailTemplate')::with('template_stage')->where('type', 'pre-defined');
+      $query = model('DripEmailTemplate')::with('template_stage')->whereNotNull('stage_id')->where('type', 'pre-defined');
 
       if(!empty($req->stage_id)) $query->where('stage_id', $req->stage_id);
       
