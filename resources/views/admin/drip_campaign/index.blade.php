@@ -59,7 +59,7 @@
 										<td class="text-center" v-html="key+1" ></td>
 										<td>
 											<span v-html="row.template_name"></span><br>
-											<span title="Stage" class="label_badge_radius" data-toggle="tooltip" v-html="row.template_stage.stage_name"></span>
+											<span v-if="row.template_stage != null" title="Stage" class="label_badge_radius" data-toggle="tooltip" v-html="row.template_stage.stage_name"></span>
 										</td>
 										<td class="text-capitalize text-center">
 											<span v-html="row.type" style="background: linear-gradient(to right, rgb(46 17 83 / 19%), rgb(245, 244, 253));padding: 1px 10px;border-radius: 20px;"></span>
