@@ -2411,7 +2411,7 @@ class AjaxController extends Controller{
                     }
 
                     \DB::commit();
-                    return res_msg('Bulk notification saved as draft email.');
+                    return res_msg('Template create successfully.');
                 } else {
                     
                     // \Log::info('test 3');
@@ -2435,7 +2435,7 @@ class AjaxController extends Controller{
                     }
 
                     \DB::commit();
-                    return res_msg('Bulk notification saved as draft email.');
+                    return res_msg('Template create successfully.');
                 }
 
             } catch (\Exception $e) {
