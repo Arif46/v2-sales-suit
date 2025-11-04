@@ -186,12 +186,12 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-md-6">
+					<div class="col-md-6 img-upload">
 						<div class="card mb-3 bordered_box" v-for="(row, key) in forms.simple_mail.sections" v-bind:key="key">
 							<div class="form_box">
 								<div class="form-row">
 									<div class="col-md-12 text-right">
-										<i v-if="forms.simple_mail.sections.length" class="fa fa-times-circle text-danger hand" aria-hidden="true" v-on:click="remove_body_sections()"></i>
+										<i v-if="forms.simple_mail.sections.length" class="fa fa-times-circle text-danger hand" aria-hidden="true" v-on:click="remove_body_sections(row, key)"></i>
 									</div>
 									<div class="col-md-12 form-group">
 										<input class="form-control form-control-sm" type="text" placeholder="Section title" v-model="row.title"/>
@@ -841,8 +841,11 @@ $(function(){
 				});
 
 			},
-			remove_body_sections:function(){
-				this.forms.simple_mail.sections.pop();
+			remove_body_sections:function(row, key){
+				var ref = this;
+				var index = ref.forms.simple_mail.sections.indexOf(row);
+				if(index != -1) ref.forms.simple_mail.sections.splice(index, 1)
+				// this.forms.simple_mail.sections.pop();
 			},
 			thumbnail_image:function(ev, row){
 
@@ -878,7 +881,7 @@ $(function(){
 			attach_image:function(ev, row){
 
 				var ref=this;
-
+				$('.img-upload').waitMe({effect : 'facebook', text : 'Please wait...'});
 				var file=ev.target.files[0];
 				var form_data=new FormData();
 				form_data.append('file', file);
@@ -892,12 +895,13 @@ $(function(){
 				  contentType: false,
 				  type: 'POST',
 				  success: function(res){
+					$('.img-upload').waitMe("hide");
 				    row.img_id=res.data.media_id;
 				    row.img_url=res.data.img_url;
 				    pop_up_msg(res.msg);
 				  }
 				}).fail(function(err){
-
+					$('.img-upload').waitMe("hide");
 					pop_up_msg(err_msg(err), 'error', function(){
 						ev.target.value=null;
 					});

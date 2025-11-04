@@ -2959,7 +2959,7 @@ class AjaxController extends Controller{
     }elseif($name=="upload_batch_email_img"){
 
       $validator=\Validator::make($req->all(), [
-          'file'=>'required|file|mimes:jpg,bmp,png,jpeg'
+          'file'=>'required|file|mimes:jpg,bmp,png,jpeg|max:2048'
       ]);
 
       if($validator->fails()){
