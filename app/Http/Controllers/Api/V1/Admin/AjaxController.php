@@ -2331,6 +2331,9 @@ class AjaxController extends Controller{
            
             $validator = \Validator::make($req->all(), [
                 'template_name' => 'required',
+                'stage_id' => 'required'
+            ],[
+              'stage_id.required'=>'Stage field is required!'
             ]);
 
             if ($validator->fails()) {
