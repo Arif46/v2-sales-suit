@@ -21,6 +21,7 @@ class AgentLeadStatisticsJob extends Command
 
         $companies = Company::with(['market_countries:id', 'offices:id,company_id'])
                     ->whereNotNull('country_id')
+                    ->where('deleted_at', NULL)
                     ->get();
 
         foreach ($companies as $company) {
@@ -32,6 +33,7 @@ class AgentLeadStatisticsJob extends Command
                     ->join('universities', 'agent_universities.university_id', '=', 'universities.id')
                     ->where('agent_universities.company_id', $company->id)
                     ->where('universities.country_id', $country->id)
+                    ->where('universities.deleted_at', NULL)
                     ->where('universities.uni_type', 'university')
                     ->count();
 
@@ -44,6 +46,8 @@ class AgentLeadStatisticsJob extends Command
                     ->whereIn('leads.office_id', $officeIds)
                     ->where('leads.company_id', $company->id)
                     ->where('enrollments.destination_id', $country->id)
+                    ->where('leads.deleted_at', NULL)
+                    ->where('enrollments.deleted_at', NULL)
                     ->distinct('leads.id')
                     ->count('leads.id');
 
