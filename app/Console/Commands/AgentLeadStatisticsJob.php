@@ -101,12 +101,12 @@ class AgentLeadStatisticsJob extends Command
 
             $company->update([
                 'total_leads' => $totalLeads,
-                'total_leads_updated_at' => now(),
+                'total_leads_updated_at' => now()
             ]);
         }
 
         
-        \DB::table('agent_lead_statistics')->truncate();
+        \DB::table('agent_lead_statistics')->delete();
         \DB::table('agent_lead_statistics')->insert($data);
 
         model('CronjobLog')::create([
