@@ -14,3 +14,6 @@ yarn-error.log
 .env
 composer.lock
 .vscode
+.DS_Store
+.nvmrc
+routes/.DS_Store
