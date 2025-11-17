@@ -2314,7 +2314,7 @@ function hash_ids ($value, $encode = TRUE) {
 }
 
 function company_logo (\App\Models\Company $c) {
-	if ($c->aws_logo_id) {
+	if (!empty($c->aws_logo_id) && !empty($c->aws_logo)) {
 		return tmp_aws_media($c->aws_logo);
 	}elseif($c->logo && is_media_exist($c->logo)){
 		return media_url($c->logo_media_id);
