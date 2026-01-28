@@ -4614,10 +4614,12 @@ class AjaxController extends Controller{
       }
 
       if($req->apply_preference_status == 2){
+        $expired_date = \Carbon\Carbon::yesterday()->format('Y-m-d');
         model('Company')::where('id', $req->company_id)->update([
           'apply_preference_status'=>$req->apply_preference_status,
           'has_sams_apply'=> 1,
-          'expired_date'=> date('d.m.Y',strtotime("-1 days"))
+          // 'expired_date'=> date('d.m.Y',strtotime("-1 days"))
+          'expired_date'=> $expired_date,
         ]);
       }elseif($req->apply_preference_status == 3){
         model('Company')::where('id', $req->company_id)->update([
