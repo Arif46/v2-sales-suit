@@ -156,6 +156,14 @@
             </a>
         </li>
     </ul>
+    <ul class="{{ active(url('admin/expand_all'), 'active_nav_bar') }}">
+        <li>
+            <a href="{{ url('admin/expand_all') }}">
+                <i class="fa fa-user mr-2"></i>
+                Trial Expanded History
+            </a>
+        </li>
+    </ul>
 </div>
 
 

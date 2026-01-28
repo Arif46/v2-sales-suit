@@ -670,7 +670,7 @@
 <script src="{{ asset('/assets/js/lib/bootstrap-sweetalert/sweetalert.min.js') }}"></script>
 
 {{-- <script src="{{ asset('/project-vue-libs/dist/wc.umd.min.js') }}"></script> --}}
-<script src="{{ asset('/vue-libs/member-profile/dist/wc.umd.min.js') }}"></script>
+<script src="{{ asset('/vue-libs/member-profile/dist/wc.umd.min.js') }}"></script> 
 
 
 

@@ -194,6 +194,7 @@ Route::get('/admins/manage-tickets/ticket-details-new/{id}','Admin\ManageTicketC
  Route::get('crm_incomplete', 'Admin\MemberController@crm_incomplete');
  Route::get('crm_expired', 'Admin\MemberController@crm_expired');
  Route::get('crm_all', 'Admin\MemberController@crm_all');
+ Route::get('expand_all', 'Admin\MemberController@trial_expand_history');
  Route::get('upcoming-renewals', 'Admin\MemberController@upcoming_renewals');
 
 Route::get('crm_apply_trail', 'Admin\MemberController@crm_apply_trial');

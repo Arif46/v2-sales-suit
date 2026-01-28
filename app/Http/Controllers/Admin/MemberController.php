@@ -221,7 +221,8 @@ class MemberController extends Controller{
             ->where(function($query) use ($excludes_com_ids){
                 $query->whereNotIn('id',$excludes_com_ids);
                 $query->whereNotIn('membership',[2,3,6]);
-            }); 
+            });
+               
 
         if($user_type==1 || $user_type==5 || $user_type==113 || $user_type==99){
     
@@ -352,6 +353,9 @@ class MemberController extends Controller{
         } 
 
         $list=$member_list->paginate(50);
+        // $data= model('Company')::whereNull('deleted_at');
+
+        // $list=$data->paginate(50);
         // dd($list);
         $tmp_data = [];
         $login_data = [];
@@ -728,6 +732,168 @@ class MemberController extends Controller{
 
         return view('admin.member.index', $data);
     } 
+
+    // public function expand_all(Request $req)
+    // {
+    //     $company_ids = model('CompanyExpiryExtensionRequest')::where('status', 'Approved')
+    //                     ->pluck('company_id')
+    //                     ->unique()
+    //                     ->toArray();
+
+    //     if (empty($company_ids)) {
+    //         return redirect()->back()->with('error', 'No extension request found');
+    //     }
+
+    //     $user_type = Auth::guard('admin')->user()->type;
+
+    //     if (in_array($user_type, [1, 5, 99, 113])) {
+
+    //         $member_list = model('Company')::whereIn('id', $company_ids)
+    //             ->where(function ($query) {
+    //                 $query->whereIn('apply_preference_status', [1, 3])
+    //                     ->orWhereNull('apply_preference_status');
+    //             })
+    //             ->whereNull('deleted_at')
+    //             ->where('company_type', 0)
+    //             ->orderBy('id', 'DESC');
+
+    //         $franchise = model('FranchiseCompany')::where('status', 1)
+    //                         ->orderBy('name')
+    //                         ->pluck('name', 'id');
+
+    //     } elseif ($user_type == 2) {
+
+    //         $member_list = model('Company')::whereIn('id', $company_ids)
+    //             ->where('country_id', Auth::guard('admin')->user()->assigned_country)
+    //             ->where(function ($query) {
+    //                 $query->whereIn('apply_preference_status', [1, 3])
+    //                     ->orWhereNull('apply_preference_status');
+    //             })
+    //             ->orderBy('id', 'DESC');
+
+    //         $franchise = model('FranchiseCompany')::where('status', 1)
+    //             ->where('country_id', Auth::guard('admin')->user()->assigned_country)
+    //             ->orderBy('name')
+    //             ->pluck('name', 'id');
+
+    //     } else {
+
+    //         $member_list = model('Company')::whereIn('id', $company_ids)
+    //             ->whereNull('deleted_at')
+    //             ->where('company_type', 0)
+    //             ->where('supervisor_id', Auth::guard('admin')->user()->id)
+    //             ->where(function ($query) {
+    //                 $query->whereIn('apply_preference_status', [1, 3])
+    //                     ->orWhereNull('apply_preference_status');
+    //             })
+    //             ->orderBy('id', 'DESC');
+
+    //         $franchise = model('FranchiseCompany')::where('status', 1)
+    //             ->orderBy('name')
+    //             ->pluck('name', 'id');
+    //     }
+
+    //     $list = $member_list->paginate(50);
+
+    //     return view('admin.member.index', [
+    //         'page_sl'      => new \App\Helpers\PageSL($list),
+    //         'members'      => $list,
+    //         'countries'    => model('Country')::orderBy('name')->pluck('name', 'id'),
+    //         'package'      => model('Package')::where('status', 1)->orderBy('name')->pluck('name', 'id'),
+    //         'franchise'    => $franchise,
+    //         'auth_admin'   => auth_user('admin'),
+    //         'lead_counter' => [],
+    //         'login_data'   => [],
+    //     ]);
+    // }
+
+    public function trial_expand_history(Request $req)
+    {
+        $user = Auth::guard('admin')->user();
+        $user_type = $user->type;
+
+        // 1️⃣ Base query from extension request table
+        $member_list = model('CompanyExpiryExtensionRequest')::query()
+            ->where('company_expiry_extension_requests.status', 'Approved')
+            ->join('companies', 'companies.id', '=', 'company_expiry_extension_requests.company_id')
+             ->select(
+                'companies.id as company_id', 
+                'companies.name as company_name', 
+                'companies.*', 
+                'company_expiry_extension_requests.requested_date',
+                'company_expiry_extension_requests.expired_date'
+            );
+
+        // 2️⃣ Role based restriction
+        if ($user_type == 2) {
+            $member_list->where('companies.country_id', $user->assigned_country);
+        } elseif (!in_array($user_type, [1, 5, 99, 113])) {
+            $member_list->where('companies.supervisor_id', $user->id);
+        }
+
+        $member_list->whereNull('companies.deleted_at')
+            ->where('companies.company_type', 0)
+            ->where(function ($q) {
+                $q->whereIn('companies.apply_preference_status', [1, 3])
+                ->orWhereNull('companies.apply_preference_status');
+            });
+
+        /* =======================
+        🔍 NEW FILTERS (Extension Table + Company)
+        ======================= */
+
+        // 🔹 Company name
+        if ($req->client_name) {
+            $member_list->where('companies.name', 'like', "%{$req->client_name}%");
+        }
+
+        // 🔹 Expired date (company table)
+        if ($req->expired_date && $req->expired_date) {
+            $member_list->whereDate(
+                'company_expiry_extension_requests.expired_date',
+                '>=',
+                Carbon::parse($req->expired_date)
+            )->whereDate(
+                'company_expiry_extension_requests.expired_date',
+                '<=',
+                Carbon::parse($req->expired_date)
+            );
+        }
+
+         // 🔹 Requested date (extension table)
+        if ($req->requested_date && $req->requested_date) {
+            $member_list->whereDate(
+                'company_expiry_extension_requests.requested_date',
+                '>=',
+                Carbon::parse($req->requested_date)
+            )->whereDate(
+                'company_expiry_extension_requests.requested_date',
+                '<=',
+                Carbon::parse($req->requested_date)
+            );
+        }
+
+        // 4️⃣ Franchise list (same as before)
+        $franchise = model('FranchiseCompany')::where('status', 1)
+            ->orderBy('name')
+            ->pluck('name', 'id');
+
+        // 5️⃣ Pagination
+        $list = $member_list->distinct()->paginate(50);
+        $req->flash();
+
+        // 6️⃣ View return
+        return view('admin.member.expand_date', [
+            'page_sl'      => new \App\Helpers\PageSL($list),
+            'members'      => $list,
+            'countries'    => model('Country')::orderBy('name')->pluck('name', 'id'),
+            'package'      => model('Package')::where('status', 1)->orderBy('name')->pluck('name', 'id'),
+            'franchise'    => $franchise,
+            'auth_admin'   => auth_user('admin'),
+            'lead_counter' => [],
+            'login_data'   => [],
+        ]);
+    }
 
     public function crm_exclusive(Request $req){
         $user_type = Auth::guard('admin')->user()->type;

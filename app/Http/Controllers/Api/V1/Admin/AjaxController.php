@@ -3903,8 +3903,6 @@ class AjaxController extends Controller{
       }
 
     }elseif($name=="requested_date_form_v2"){
-
-      //info($req->all());
               
       $validator=\Validator::make($req->all(), [
         'company_id'=>'required',
@@ -3924,7 +3922,7 @@ class AjaxController extends Controller{
 
       $company->requested_date = now()->parse($req->date);
       $company->requested_by   = $auth_admin->id;
-      $company->update();
+      $company->save();
 
       $operation=new \App\Models\AdminCrudOperation;
       $operation->module_type ='Members';
@@ -3940,6 +3938,64 @@ class AjaxController extends Controller{
           'requested_date'=>now()->parse($req->date)->toDateString()
         ]
       ];
+
+    }elseif($name =='requested_date_approve_successfully') {
+
+      //return 'yes';
+
+      $req->validate([
+        'company_id' => 'required|exists:companies,id'
+      ]);
+
+
+      $company = model('Company')::find($req->company_id);
+
+      $requested_date = $company->requested_date;
+      $expired_date = $company->expired_date;
+
+      $company->expired_date   = $requested_date;
+      $company->requested_date = null;
+      $company->requested_by   = null;
+      $company->save();
+
+      $latestPending = model('CompanyExpiryExtensionRequest')::where('company_id', $company->id)
+        ->where('status', 'Pending')
+        ->orderBy('id', 'desc')
+        ->first();
+
+      if ($latestPending) {
+         DB::table('company_expiry_extension_requests')
+          ->where('id', $latestPending->id)
+          ->update([
+            'expired_date'          => $expired_date,
+            'status'                => 'Approved',
+            'approved_by'           => $auth_admin->id,
+            'approved_at'           => now(),
+            'updated_at'            => now(),
+          ]);
+      } else {
+        // fallback: create approved row if pending row was missing
+        DB::table('company_expiry_extension_requests')->insert([
+          'company_id'             => $company->id,
+          'requested_date'         => $requested_date,
+          'expired_date'           => $expired_date,
+          'status'                 => 'Approved',
+          'approved_by'            => $auth_admin->id,
+          'approved_at'            => now(),
+          'created_at'             => now(),
+          'updated_at'             => now(),
+        ]);
+      }
+
+      $operation = new \App\Models\AdminCrudOperation;
+      $operation->module_type = 'Members';
+      $operation->summary     = 'approved requested date';
+      $operation->action_type = 'approved';
+      $operation->module_id   = $company->id;
+      $operation->user_id     = $auth_admin->id;
+      $operation->save();
+
+      return res_msg('Requested Date Approved Successfully!.');
 
     }elseif($name=='change_company_approval_status') {
 

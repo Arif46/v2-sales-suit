@@ -3,48 +3,39 @@
 		<div class="container-fluid">
 			<div class="row user_profile wait-me">
 				<div class="col-md-4">
-					<company-details v-if="company_details" 
-						:base_url="base_url" 
+					<company-details v-if="company_details"
+						:base_url="base_url"
 						:api_token="api_token"
 						:auth_admin="auth_admin"
-						:companyDetails="company_details" 
+						:companyDetails="company_details"
 						:logo_url="logo_url"
 						@initData="init_data"
 					/>
 				</div>
+
 				<div class="col-md-8">
-
-					<!-- <div class="alert alert-danger text-danger expiry_alert" role="alert" v-if="company_details && company_details.expired_date && company_current_pkg == 'Expired' && company_details.apply_preference_status !=2">
-					  	This account was expired on <strong>{{ dDate(company_details.expired_date ) }}</strong>
-						<input type="text" v-model="coupon" placeholder="Enter Coupon">
-						<button type="button" class="btn btn-success">Submit</button>
-					</div> -->
-
 					<div class="alert alert-danger text-danger expiry_alert d-flex" role="alert" v-if="company_current_pkg == 'Expired'">
-					  	<div class="text-left" style="width: 65%">
-							This account was expired on <strong>{{ dDate(company_details.expired_date ) }}
+						<div class="text-left" style="width: 65%">
+							This account was expired on <strong>{{ dDate(company_details.expired_date ) }} </strong>
 						</div>
 						<div class="pull-right d-flex">
 							<input type="text" v-model="coupon" class="form-control form-control-sm" placeholder="Enter Coupon">
-							<button type="button" @click="check_coupon" class="btn submit_button ml-2 mt-1" style="">Submit</button>
+							<button type="button" @click="check_coupon" class="btn submit_button ml-2 mt-1">Submit</button>
 						</div>
 					</div>
-
-					 <!-- v-if="company_current_pkg != 'Expired'" -->
 
 					<div class="card top_box_card" :class="company_current_pkg != 'Paid' ? 'paid_back' : ''">
 
 						<div class="row" v-if='last_invoice && last_invoice.payment_status == "Due"'>
 							<div class="col-md-12">
 								<div class="due_invoice">
-									<!-- <div class="left">
-										<div class="due_box" v-html="last_invoice.payment_status"></div>
-									</div> -->
-									<div class="right"> 
+									<div class="right">
 										<div class="due_details">
 											<div class="first">
 												<small class="text-muted">Payment Status</small>
-												<span class="label_badge_radius" style="background: rgb(239, 197, 201) !important; color: rgb(222, 21, 40); border: 1px solid #fff; font-weight: 600;" v-if="last_invoice && last_invoice.payment_status">{{last_invoice.payment_status}}</span>
+												<span class="label_badge_radius"
+													style="background: rgb(239, 197, 201) !important; color: rgb(222, 21, 40); border: 1px solid #fff; font-weight: 600;"
+													v-if="last_invoice && last_invoice.payment_status">{{last_invoice.payment_status}}</span>
 											</div>
 											<div class="first">
 												<small class="text-muted">Invoice No</small>
@@ -62,21 +53,27 @@
 												<small class="text-muted">Amount</small>
 												<strong>£{{last_invoice.grand_total}}</strong>
 											</div>
-											<!-- <div class="third">
-												<small class="text-muted">Due Date</small>
-												<strong>{{dDate(last_invoice.invoice_date)}}</strong>
-											</div> -->
 										</div>
 									</div>
 								</div>
 							</div>
 						</div>
 
-						<!-- {{ company_current_pkg }} -->
 						<span v-if="company_current_pkg != 'Trial'" class="premium_badge">Paid Account</span>
-						<div class="top_counter_box">
 
-							<div class="single_box d-block" :class="company_current_pkg == 'Enterprise' ? 'enterprize_pkg' : company_current_pkg == 'Pro' ? 'pro_pkg' : company_current_pkg == 'Micro' ? 'micro_pkg ' : company_current_pkg == 'Trial' ? 'trail_pkg' : company_current_pkg == 'Apply' ? 'apply_pkg' : company_current_pkg == 'Expired' ? 'expired_pkg' : ''">
+						<div class="top_counter_box">
+							<div
+								class="single_box d-block"
+								:class="
+									company_current_pkg == 'Enterprise' ? 'enterprize_pkg'
+									: company_current_pkg == 'Pro' ? 'pro_pkg'
+									: company_current_pkg == 'Micro' ? 'micro_pkg '
+									: company_current_pkg == 'Trial' ? 'trail_pkg'
+									: company_current_pkg == 'Apply' ? 'apply_pkg'
+									: company_current_pkg == 'Expired' ? 'expired_pkg'
+									: ''
+								"
+							>
 								<div class="package_box">
 									<span class="d-block" style="color: #868e96;">Package</span>
 									<span class="p_name d-block quicksand" v-html="company_current_pkg"></span>
@@ -87,12 +84,11 @@
 								<strong>Email Limit</strong>
 								<div class="counter_text">
 									<strong>{{total_sent_mail}}</strong>
-									<!-- <span v-if="company_details && company_details.package && company_current_pkg != 'Trial'">{{company_details.package.num_of_email}}</span> -->
 									<span v-if="company_details && company_details.package && company_current_pkg != 'Trial'">{{cn(user_limit,'num_of_email',0)}}</span>
 									<span v-else>6000</span>
 								</div>
 							</div>
-							
+
 							<div class="single_box">
 								<strong>Storage Limit</strong>
 								<div class="counter_text">
@@ -118,17 +114,34 @@
 									<span class="p_name d-block quicksand" style="font-weight: 600;">{{ dDate(company_details.expired_date ) }}</span>
 								</div>
 
-								<!-- <div class="dropdown action_dropdown vanish_btn tooltips" @click="open_expire_extension_model" style="position: absolute; top: 0px; right: 0px;" data-original-title="Edit Date">
+								<div class="dropdown action_dropdown vanish_btn tooltips"
+									@click="open_expire_extension_model"
+									style="position: absolute; top: 0px; right: 0px;"
+									data-original-title="Edit Date"
+								>
 									<i type="button" class="fa fa-pencil dropdown-toggle" style="padding: 4px 5px;"></i>
-								</div> -->
+								</div>
+							</div>
 
+							<div class="single_box d-block single-box-width" v-if="company_details && company_details.requested_date" style="position: relative;">
+								<div class="package_box" style="width: inherit;">
+									<span class="d-block" style="color: #868e96;">Requested Date</span>
+									<span class="p_name d-block quicksand" style="font-weight: 600;">{{ dDate(company_details.requested_date ) }}</span>
+								</div>
+
+								<div class="dropdown action_dropdown vanish_btn tooltips"
+									@click="approveRequestedDate(company_details.id)"
+									style="position: absolute; top: 0px; right: 0px;"
+									data-original-title="Approve Date"
+								>
+									<i type="button" class="fa fa-check dropdown-toggle" style="padding: 4px 5px;"></i>
+								</div>
 							</div>
 
 						</div>
 					</div>
 
 					<div class="card top_box_card">
-
 						<div v-if="company_details && company_details.company_leads_statistics && company_details.total_leads_updated_at">
 							<span style="color: #868e96; margin-bottom: 3px;">Leads added last 6 months</span>
 
@@ -137,7 +150,6 @@
 							</span>
 
 							<div class="month_counter_box" v-if="cn(company_details, 'company_leads_statistics.length', null)">
-								
 								<div class="month_counter" v-for="(row, index) in company_details.company_leads_statistics" :key="index">
 									<div class="left">{{ toMonthName(row.month) }}</div>
 									<div class="right">{{row.total_leads}}</div>
@@ -150,19 +162,12 @@
 
 					<div class="row">
 						<div class="col-md-12">
-							<remarks v-if="company_details" 
-								:base_url="base_url" 
+							<remarks v-if="company_details"
+								:base_url="base_url"
 								:api_token="api_token"
 								:company_id="company_details.id"
 							/>
 						</div>
-						<!-- <div class="col-md-6">
-							<comms v-if="company_details" 
-								:base_url="base_url" 
-								:api_token="api_token"
-								:company_id="company_details.id"
-							/>
-						</div> -->
 					</div>
 
 					<div class="row">
@@ -182,7 +187,7 @@
 											<i class="fa fa-flag d-block"></i>
 											<small>Destinations</small>
 										</a>
-									</li> 
+									</li>
 								</ul>
 								<ul class="tab_ul">
 									<li class="invoice_tab_li" :class="tab == 3 ? 'current_tab' : ''" @click="show_tab(3)">
@@ -233,10 +238,11 @@
 									</li>
 								</ul>
 							</div>
+
 							<div id="tab_data">
-								<users 
+								<users
 									v-if="company_details && tab == 1"
-									:base_url="base_url" 
+									:base_url="base_url"
 									:api_token="api_token"
 									:auth_admin="auth_admin"
 									:company_id="company_details.id"
@@ -244,57 +250,59 @@
 								/>
 								<destinations
 									v-if="tab == 2"
-									:base_url="base_url" 
+									:base_url="base_url"
 									:api_token="api_token"
 									:auth_admin="auth_admin"
 									:company_id="company_details.id"
 								/>
 								<offices
-									v-if="tab == 3 && company_details" 
-									:base_url="base_url" 
+									v-if="tab == 3 && company_details"
+									:base_url="base_url"
 									:api_token="api_token"
 									:auth_admin="auth_admin"
 									:company_id="company_details.id"
 								/>
 								<order-invoice
-									v-if="tab == 4 && company_details" 
-									:base_url="base_url" 
+									v-if="tab == 4 && company_details"
+									:base_url="base_url"
 									:api_token="api_token"
 									:auth_admin="auth_admin"
 									:company_id="company_details.id"
 								/>
 								<token
-									v-if="tab == 5 && company_details" 
-									:base_url="base_url" 
+									v-if="tab == 5 && company_details"
+									:base_url="base_url"
 									:api_token="api_token"
 									:auth_admin="auth_admin"
 									:company_id="company_details.id"
 								/>
 								<requested-institute
-									v-if="tab == 6 && institutes" 
+									v-if="tab == 6 && institutes"
 									:base_url="base_url"
-									:api_token="api_token" 
+									:api_token="api_token"
 									:auth_admin="auth_admin"
 									:company_id="company_details.id"
-								/>								
+								/>
 								<owner-and-setting
-									v-if="tab == 7" 
-									:base_url="base_url" 
+									v-if="tab == 7"
+									:base_url="base_url"
 									:api_token="api_token"
 									:auth_admin="auth_admin"
 									:company_id="company_details.id"
 								/>
 								<demo-trainings
-									v-if="tab == 8" 
-									:base_url="base_url" 
+									v-if="tab == 8"
+									:base_url="base_url"
 									:auth_admin="auth_admin"
 								/>
 							</div>
+
 						</div>
 					</div>
 
 				</div>
 			</div>
+
 			<div v-if="show_expire_extension_model" class="modal fade show" style="display: block; padding-right: 17px;">
 				<div class="modal-dialog">
 					<div class="modal-content">
@@ -304,13 +312,14 @@
 							</h6>
 							<i class="fa fa-times hand" title="Close" @click="close_expire_extension_model()"></i>
 						</div>
+
 						<div class="modal-body requested-date-form">
 							<div class="card card-height mb-3">
 								<div class="box-white">
 									<div class="row">
 										<div class="col-md-12 form-group">
 											<label class="form-label semibold" style="font-size: 12px; margin-bottom: 6px;">
-											Requested Date
+												Requested Date
 												<span class="color-red">*</span>
 											</label>
 
@@ -320,11 +329,12 @@
 												class="form-control"
 												placeholder="Select Request Date"
 											/>
-											
+
 										</div>
 									</div>
 								</div>
 							</div>
+
 							<div class="text-right">
 								<button @click="close_expire_extension_model()" type="button" class="btn btn-secondary btn-xs mr-2">
 									Close
@@ -332,9 +342,11 @@
 								<button type="button" @click="submit_requested_date()" class="btn btn-primary btn-xs">Submit</button>
 							</div>
 						</div>
+
 					</div>
 				</div>
 			</div>
+
 		</div>
 	</div>
 </template>
@@ -352,11 +364,12 @@ import RequestedInstitute from './ProfileComponents/RequestedInstitute.vue'
 import DemoTrainings from './ProfileComponents/DemoTrainings.vue'
 import OwnerAndSetting from './ProfileComponents/OwnerAndSetting.vue'
 import moment from 'moment'
+import Swal from 'sweetalert2'
 
 export default {
-   name: 'SamsAdminMemberProfile',
-   props:['base_url', 'api_token', 'profile_id'],
-   components:{
+	name: 'SamsAdminMemberProfile',
+	props: ['base_url', 'api_token', 'profile_id'],
+	components: {
 		CompanyDetails,
 		Remarks,
 		Comms,
@@ -369,20 +382,16 @@ export default {
 		DemoTrainings,
 		OwnerAndSetting
 	},
-   data(){
-		return{
+	data() {
+		return {
 			tab: 1,
 			auth_admin: null,
 			company_details: null,
-			// director_contacts: null,
-			// director: null,
 			mkc: null,
-			// result: null,
 			users: [],
 			last_invoice: null,
 			paid_invoices: [],
 			institutes: [],
-			// supervisors: [],
 			complete_token_count: null,
 			total_sent_mail: 0,
 			total_used: 0,
@@ -396,174 +405,231 @@ export default {
 			company_current_pkg: null,
 			show_expire_extension_model: false,
 			requested_date: null,
-			form:{
-                requested_date:{
-                    company_id: null,
-                    date: ''
-                }
-            },
+			form: {
+				requested_date: {
+					company_id: null,
+					date: ''
+				}
+			},
+			flatpickr: {
+				dateFormat: "Y-m-d",
+				minDate: "today", 
+				disableMobile: true,
+			},
 			coupon: null
 		}
-   },
-   	created(){
+	},
+	created() {
 		this.setup_urls()
 		this.ajax_headers_setup()
 	},
-	mounted(){
-	   this.init_data();
-   },
-   methods:{
-		show_tab(val){
+	mounted() {
+		this.init_data()
+	},
+	methods: {
+		show_tab(val) {
 			this.tab = val
 		},
-		init_data: function(){
-         var ref=this;
-		 ref.wait_me('.wait-me')
-         var jq=ref.jq();
 
-         var url=ref.apiUrl('api/v1/admin/ajax/profile_init_data');
-		 var qstr = {
-			id: ref.hash_id(ref.profile_id, false)[0],
-		 }
-		
-         jq.get(url, qstr, function(res){
-			ref.auth_admin = res.data.auth_admin
-            ref.company_details = res.data.company_details
-			if (ref.company_details) {
-				ref.requested_date=ref.cn(ref.company_details, 'requested_date', null);
+		init_data: function () {
+			var ref = this
+			ref.wait_me('.wait-me')
+			var jq = ref.jq()
+
+			var url = ref.apiUrl('api/v1/admin/ajax/profile_init_data')
+			var qstr = {
+				id: ref.hash_id(ref.profile_id, false)[0],
 			}
-            // ref.director_contacts = res.data.director_contacts
-            // ref.director = res.data.director
-            ref.last_invoice = res.data.last_invoice
-			// ref.supervisors = res.data.admin_list
-			ref.logo_url = res.data.logo_url
-			ref.user_limit = res.data.user_limit
-			ref.total_user = res.data.total_user
-			ref.inactive_user = res.data.inactive_user
-			ref.active_user = res.data.active_user
-			
-			ref.expired_package = res.data.expired_package
-			ref.total_sent_mail = res.data.total_sent_mail
-			ref.company_current_pkg = res.data.company_current_pkg
-			
-			ref.total_used = res.data.users_storage
-			
-         }).fail(function(err){
-            ref.alert(ref.err_msg(err), 'error');
-         }).always(function(){
-			ref.wait_me('.wait-me', 'hide')
-		 });
+
+			jq.get(url, qstr, function (res) {
+				ref.auth_admin = res.data.auth_admin
+				ref.company_details = res.data.company_details
+
+				if (ref.company_details) {
+					ref.requested_date = ref.cn(ref.company_details, 'requested_date', null)
+				}
+
+				ref.last_invoice = res.data.last_invoice
+				ref.logo_url = res.data.logo_url
+				ref.user_limit = res.data.user_limit
+				ref.total_user = res.data.total_user
+				ref.inactive_user = res.data.inactive_user
+				ref.active_user = res.data.active_user
+
+				ref.expired_package = res.data.expired_package
+				ref.total_sent_mail = res.data.total_sent_mail
+				ref.company_current_pkg = res.data.company_current_pkg
+
+				ref.total_used = res.data.users_storage
+
+			}).fail(function (err) {
+				ref.alert(ref.err_msg(err), 'error')
+			}).always(function () {
+				ref.wait_me('.wait-me', 'hide')
+			})
 		},
-		getDuration(start_date, end_date){
+
+		getDuration(start_date, end_date) {
 			var start = moment(start_date)
 			var end = moment(end_date)
 			let duration = 0
 			if (end.diff(start, 'seconds')) {
-				duration = end.diff(start, 'seconds')+' '+'seconds ago'
+				duration = end.diff(start, 'seconds') + ' ' + 'seconds ago'
 			}
-			if(end.diff(start, 'minutes')) {
-				duration = end.diff(start, 'minutes')+' '+'minutes ago'
+			if (end.diff(start, 'minutes')) {
+				duration = end.diff(start, 'minutes') + ' ' + 'minutes ago'
 			}
 			if (end.diff(start, 'hours')) {
-				duration = end.diff(start, 'hours')+' '+'hours ago'
+				duration = end.diff(start, 'hours') + ' ' + 'hours ago'
 			}
 			if (end.diff(start, 'days')) {
-				duration = end.diff(start, 'days')+' '+'days ago'
+				duration = end.diff(start, 'days') + ' ' + 'days ago'
 			}
 			if (end.diff(start, 'months')) {
-				duration = end.diff(start, 'months')+' '+'months ago'
+				duration = end.diff(start, 'months') + ' ' + 'months ago'
 			}
-			return  duration;
+			return duration
 		},
-		toMonthName: function(monthNumber){
 
-			const date = new Date();
-			date.setMonth(monthNumber - 1);
+		toMonthName: function (monthNumber) {
+			const date = new Date()
+			date.setMonth(monthNumber - 1)
 
 			return date.toLocaleString('en-US', {
 				month: 'short',
-			});
-
+			})
 		},
-		open_expire_extension_model: function(){
 
-			let ref=this;
+		open_expire_extension_model: function () {
+			let ref = this
 
-			ref.show_expire_extension_model=true;
-			ref.form.requested_date.company_id=ref.company_details.id;
+			ref.show_expire_extension_model = true
+			ref.form.requested_date.company_id = ref.company_details.id
 
-			if(ref.requested_date){
-				ref.form.requested_date.date=ref.requested_date;
-			}else{
-				ref.form.requested_date.date='';
-			}
-
-			//console.log(ref.form.requested_date.date);
-
+			// IMPORTANT: bind from company_details (this is what template shows)
+			ref.form.requested_date.date = (ref.company_details && ref.company_details.requested_date)
+				? ref.company_details.requested_date
+				: ''
 		},
-		close_expire_extension_model: function(){
 
-			let ref=this;
-			ref.show_expire_extension_model=false;
-			ref.form.requested_date.company_id=null;
-			ref.form.requested_date.date='';
-
+		close_expire_extension_model: function () {
+			let ref = this
+			ref.show_expire_extension_model = false
+			ref.form.requested_date.company_id = null
+			ref.form.requested_date.date = ''
 		},
-		submit_requested_date: function(){
 
-			let ref=this;
+		// ✅ FIXED: no reload needed, update company_details.requested_date reactively
+		submit_requested_date: function () {
+			let ref = this
+			var jq = ref.jq()
+			var url = ref.apiUrl('api/v1/admin/ajax/requested_date_form_v2')
 
-			var jq=ref.jq();
+			ref.wait_me('.requested-date-form')
 
-			var url=ref.apiUrl('api/v1/admin/ajax/requested_date_form_v2');
+			jq.post(url, ref.form.requested_date, function (res) {
+				ref.alert(res.msg)
 
-			ref.wait_me('.requested-date-form');
+				// UPDATE UI immediately (Vue 2 safe)
+				if (ref.company_details) {
+					ref.$set(ref.company_details, 'requested_date', res.data.requested_date)
+				}
 
-			jq.post(url, ref.form.requested_date, function(res){
-				ref.alert(res.msg);                
-				ref.requested_date=res.data.requested_date;
-				ref.close_expire_extension_model();
-			}).fail(function(err){
-				ref.alert(ref.err_msg(err), 'error');                
-			}).always(function(){
-				ref.wait_me('.requested-date-form', 'hide');
-			});
+				// keep local copy if you want
+				ref.requested_date = res.data.requested_date
 
+				ref.close_expire_extension_model()
+			}).fail(function (err) {
+				ref.alert(ref.err_msg(err), 'error')
+			}).always(function () {
+				ref.wait_me('.requested-date-form', 'hide')
+			})
 		},
-		check_coupon:function () {
-			let ref=this;
 
-			var jq=ref.jq();
-
-			var url=ref.apiUrl('api/v1/admin/ajax/check_coupon');
-
-			// ref.wait_me('.requested-date-form');
+		check_coupon: function () {
+			let ref = this
+			var jq = ref.jq()
+			var url = ref.apiUrl('api/v1/admin/ajax/check_coupon')
 
 			var qstr = {
-				'company_id':ref.company_details.id,
-				'coupon': ref.coupon
+				company_id: ref.company_details.id,
+				coupon: ref.coupon
 			}
 
-			jq.post(url, qstr, function(res){
-				ref.alert(res.msg);
-				ref.init_data();                
-				// ref.requested_date=res.data.requested_date;
-				// ref.close_expire_extension_model();
-			}).fail(function(err){
-				ref.alert(ref.err_msg(err), 'error');                
-			}).always(function(){
-				// ref.wait_me('.requested-date-form', 'hide');
-			});
+			jq.post(url, qstr, function (res) {
+				ref.alert(res.msg)
+				// this is NOT a page reload; it's just re-fetching data
+				ref.init_data()
+			}).fail(function (err) {
+				ref.alert(ref.err_msg(err), 'error')
+			})
+		},
+
+		// ✅ FIXED: no reload needed, clear requested_date instantly
+		approveRequestedDate(companyId) {
+			const swalWithBootstrapButtons = Swal.mixin({
+				customClass: {
+					confirmButton: 'btn btn-success',
+					cancelButton: 'btn btn-danger'
+				},
+				buttonsStyling: false
+			})
+
+			let ref = this
+
+			swalWithBootstrapButtons.fire({
+				title: 'Are you sure?',
+				text: 'Do you want to approve this requested date?',
+				icon: 'warning',
+				showCancelButton: true,
+				confirmButtonText: 'Yes, Approve',
+				cancelButtonText: 'No',
+				reverseButtons: true,
+				customClass: {
+					confirmButton: 'btn btn-success ml-3',
+					cancelButton: 'btn btn-danger'
+				},
+			}).then((result) => {
+				if (result.isConfirmed) {
+					var jq = ref.jq()
+					var url = ref.apiUrl('api/v1/admin/ajax/requested_date_approve_successfully')
+
+					ref.wait_me('.requested-date-form')
+
+					var qstr = { company_id: companyId }
+
+					jq.post(url, qstr, function (res) {
+						// UI update instantly (no page reload)
+						if (ref.company_details) {
+							ref.$set(ref.company_details, 'requested_date', null)
+						}
+						ref.requested_date = null
+
+						// // OPTIONAL: if backend returns updated expired_date, show it immediately
+						// if (res && res.data && res.data.expired_date && ref.company_details) {
+						// 	ref.$set(ref.company_details, 'expired_date', res.data.expired_date)
+						// }
+
+						//ref.alert(res.msg)
+
+						// OPTIONAL: If more fields need refreshing (package, limits, etc):
+						ref.init_data()
+
+					}).fail(function (err) {
+						ref.alert(ref.err_msg(err), 'error')
+					}).always(function () {
+						ref.wait_me('.requested-date-form', 'hide')
+					})
+				} else if (result.isDismissed) {
+					console.log('Approval cancelled')
+				}
+			})
 		}
-   }
+	}
 }
 </script>
 
 <style scoped>
-	/* .single-box-width{
-		width: 117px !important;
-	} */
-
 	.top_counter_box .enterprize_pkg{
 		background: #d1d1ff;
 		color: #0000b3;
@@ -589,15 +655,14 @@ export default {
     	color: maroon;
 	}
 	.top_counter_box .single_box:first-child{
-		/*line-height: 3.5;*/
 		position: relative;
 	}
 	.top_counter_box .single_box .package_box{
 		position: absolute;
-	  left: 50%;
-	  top: 50%;
-	  -webkit-transform: translate(-50%, -50%);
-	  transform: translate(-50%, -50%);
+		left: 50%;
+		top: 50%;
+		-webkit-transform: translate(-50%, -50%);
+		transform: translate(-50%, -50%);
 	}
 	.due_invoice{
 		background: #f3dadc;
@@ -689,19 +754,18 @@ export default {
 	    color: #cbc2c2!important;
 	}
 	.expiry_alert{
-		 margin-bottom: 30px;
-	    font-size: 13px;
-	    color: #dc3545;
-	    border-color: #fdd4d5;
+		margin-bottom: 30px;
+		font-size: 13px;
+		color: #dc3545;
+		border-color: #fdd4d5;
 	}
 	.expiry_alert strong{
-		 font-weight: 600;
+		font-weight: 600;
 	}
 	.paid_back{
 		background: #2e1153;
 	}
 	.quicksand{
-     font-family: 'Quicksand', sans-serif;
- 	}
-	
+		font-family: 'Quicksand', sans-serif;
+	}
 </style>
