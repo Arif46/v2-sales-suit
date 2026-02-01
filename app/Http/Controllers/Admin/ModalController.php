@@ -1170,14 +1170,31 @@ class ModalController extends Controller{
                     $add_user = $request->add_user - $package->num_of_user;
                     $net_total = ($package->per_user_price * $request->add_user) * $request->pricing_period + $additonal_amount;
                     $discount = 0;
-                    if ($request->pricing_period >=6 && $request->pricing_period<12) {
-                        $discount = ($net_total*$package->semi_annually_discount)/100; 
-                    }elseif ($request->pricing_period>=12) {
-                        $discount = ($net_total*$package->annually_discount)/100;
-                    }
+                    // if ($request->pricing_period >=6 && $request->pricing_period<12) {
+                    //     $discount = ($net_total*$package->semi_annually_discount)/100; 
+                    // }elseif ($request->pricing_period>=12) {
+                    //     $discount = ($net_total*$package->annually_discount)/100;
+                    // }
 
-                    if($request->spacal_discount){
-                        $discount = $discount + (float)$request->spacal_discount;
+                    // if($request->spacal_discount){
+                    //     $discount = $discount + (float)$request->spacal_discount;
+                    // }
+
+                    if($package->package_type == 'Spacial') {
+                        if ($request->pricing_period >=6 && $request->pricing_period < 12) {
+                            $discount = ($net_total * $package->semi_annually_discount)/100; 
+                        } elseif ($request->pricing_period >=12) {
+                            $discount = ($net_total * $package->annually_discount)/100;
+                        }
+
+                        if($request->spacal_discount){
+                            $discount += (float)$request->spacal_discount;
+                        }
+                    } else {
+                        $discount = $request->discount ?? 0;
+                        if($request->spacal_discount){
+                            $discount += (float)$request->spacal_discount;
+                        }
                     }
 
                     $previous_invoice = model("SamsInvoice")::where([
