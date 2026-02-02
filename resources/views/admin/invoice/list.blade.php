@@ -527,6 +527,10 @@
                                     <span class="label_badge_radius" style="background: #d1d1ff;color: #0000b3; margin-bottom: 1px;">
                                         Enterprise
                                     </span>
+                                    @elseif($row->package_id ==6)
+                                    <span class="label_badge_radius" style="background: #4343ab;color: #f6f8fa; margin-bottom: 1px;">
+                                        Micro
+                                    </span>
                                     @endif 
                                     <br>
                                     {{ $row->pricing_period}} @if($row->pricing_period == 1) {{'month'}} @else {{'months'}} @endif

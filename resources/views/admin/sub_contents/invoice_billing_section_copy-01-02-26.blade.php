@@ -142,28 +142,6 @@
 												</option>
 											@endforeach
 										</select>
-										{{-- PRICE + DISCOUNT PREVIEW (same as radio UI) --}}
-										@foreach($pricing_periods as $row)
-											<div class="pricing-preview pricing-preview-{{$row->value}} mt-2 text-right">
-												<span class="lastDiscountPrice-{{$row->value}}" style="font-size:18px;font-weight:700;">
-													@if($row->value == 6)
-														£{{($package_price - (($package_price*$package->semi_annually_discount)/100))}}
-													@elseif($row->value == 12)
-														£{{($package_price - (($package_price*$package->annually_discount)/100))}}
-													@else
-														£{{$package_price}}
-													@endif
-												</span>
-												<span style="font-weight:bold">/mo</span>
-
-												<div class="discountDiv-{{$row->value}}">
-													<span style="text-decoration:line-through;font-size:14px;">
-														<span class="basePrice-{{$row->value}}">£{{$package_price}}</span> /mo
-													</span><br>
-													<span>On Sale (Save <span class="on_sale_save-{{$row->value}}">50%</span>)</span>
-												</div>
-											</div>
-										@endforeach
 									</div>
 								</div>
 							</th>

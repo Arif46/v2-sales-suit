@@ -1170,6 +1170,7 @@ class ModalController extends Controller{
                     $add_user = $request->add_user - $package->num_of_user;
                     $net_total = ($package->per_user_price * $request->add_user) * $request->pricing_period + $additonal_amount;
                     $discount = 0;
+                    // old code start
                     // if ($request->pricing_period >=6 && $request->pricing_period<12) {
                     //     $discount = ($net_total*$package->semi_annually_discount)/100; 
                     // }elseif ($request->pricing_period>=12) {
@@ -1179,13 +1180,18 @@ class ModalController extends Controller{
                     // if($request->spacal_discount){
                     //     $discount = $discount + (float)$request->spacal_discount;
                     // }
+                    // old code End
+
+                    // news code start
 
                     if($package->package_type == 'Spacial') {
-                        if ($request->pricing_period >=6 && $request->pricing_period < 12) {
-                            $discount = ($net_total * $package->semi_annually_discount)/100; 
-                        } elseif ($request->pricing_period >=12) {
-                            $discount = ($net_total * $package->annually_discount)/100;
-                        }
+                        // if ($request->pricing_period >=6 && $request->pricing_period < 12) {
+                        //     $discount = ($net_total * $package->semi_annually_discount)/100; 
+                        // } elseif ($request->pricing_period >=12) {
+                        //     $discount = ($net_total * $package->annually_discount)/100;
+                        // }
+
+                        $discount = $request->discount ?? 0;
 
                         if($request->spacal_discount){
                             $discount += (float)$request->spacal_discount;
@@ -1196,6 +1202,8 @@ class ModalController extends Controller{
                             $discount += (float)$request->spacal_discount;
                         }
                     }
+
+                       // news code end
 
                     $previous_invoice = model("SamsInvoice")::where([
                         'company_id'=>$company->id,

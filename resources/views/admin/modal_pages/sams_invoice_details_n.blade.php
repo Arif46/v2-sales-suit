@@ -319,11 +319,11 @@
                                     </tr>
                                     <tr class="footer_row">
                                         <th colspan="4" class="text-right">Discount (-)</th>
-                                        <th class="text-right">£{{$invoice->discount}}</th>
+                                        <th class="text-right">£{{round($invoice->discount)}}</th>
                                     </tr>
                                     <tr>
                                         <th colspan="4" class="text-right text-bold total_text">TOTAL</th>
-                                        <th class="text-right text-bold total_text">£{{$invoice->net_total - $invoice->discount}}</th>
+                                        <th class="text-right text-bold total_text">£{{round($invoice->net_total - $invoice->discount)}}</th>
                                     </tr>
                                     <tr class="footer_row">
                                         <th colspan="4" class="text-right" >Vat @if($invoice->vat_amount>0) 20% (+) @endif</th>

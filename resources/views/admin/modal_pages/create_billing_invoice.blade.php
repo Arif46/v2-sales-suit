@@ -56,6 +56,20 @@
       	font-size: 13px;
       }
 
+	.select2-results__option{
+		font-size: 12px !important;
+	}  
+
+	.select2-selection__rendered{
+		padding : 2px 10px !important;
+		font-size: 12px !important;
+		min-height : 31px !important;
+		height : 31px !important;
+	}
+
+	.select2-selection__arrow{
+		height : 31px !important;
+	}
 </style>
 
 <form class="ajax-form" action="{{ url()->current() }}" method="POST">
@@ -138,6 +152,8 @@
 $(document).ready(function(){
 
 	$('.select2').select2();
+
+	$('#select2-company-container').css('font-size', '12px');
 
 	$('#subscrip_type').on('change', function(){
 		// alert($(this).val());
