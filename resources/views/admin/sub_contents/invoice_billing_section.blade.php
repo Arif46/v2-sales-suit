@@ -61,9 +61,9 @@
 							<small class="text-muted">Price</small>
 							<b style="font-size: 13px;">
 								@if($package->package_type=='Spacial')
-								N/A
+									N/A
 								@else
-								£{{$package->per_user_price}}
+									£{{$package->per_user_price}}
 								@endif
 							</b>
 						</th>
@@ -72,9 +72,9 @@
 							<small class="text-muted">Package Price (Monthly)</small>
 							<b style="font-size: 13px;">
 								@if($package->package_type=='Spacial')
-								N/A
+									N/A
 								@else
-								£{{$package_price}}
+									£{{$package_price}}
 								@endif
 							</b>
 						</th>
@@ -119,34 +119,6 @@
 											@endif 
 										</div>
 									</div>
-									<!-- Pricing Period Dropdown -->
-									{{-- <div style="flex: 1 1 auto; max-width: 220px;">
-										<select class="form-control" name="pricing_period" id="pricing_period_dropdown">
-											<option value="" disabled selected>Pricing Period</option>
-											@if($package->package_type == 'Spacial')
-												@foreach($pricing_periods as $row)
-													<option value="{{ $row->value }}"
-														@if(!$loop->last && $package->name == 'Micro') disabled @endif
-														@if($loop->last) selected @endif
-														data-name="{{ $row->name }}"
-													>
-														{{ $row->name }}
-													</option>
-												@endforeach
-											@else
-												@foreach($pricing_periods as $row)
-													<option
-														value="{{ $row->value }}"
-														@if($loop->last) selected @endif
-														data-name="{{ $row->name }}"
-													>
-														{{ $row->name }} 
-													</option>
-												@endforeach
-											@endif
-										</select>
-									</div> --}}
-
 									<div style="display: flex; align-items: center; gap: 15px;">
 									<div style="flex: 0 0 auto; font-size: 14px; font-weight: 800;">
 										Pricing Period (Month):
@@ -159,16 +131,6 @@
 											@endforeach
 										</select>
 									</div>
-
-									{{-- <div style="flex: 1 1 auto; max-width: 220px; display: flex; align-items: center; gap:38px;">
-										<select class="form-control" name="pricing_period" id="pricing_period_dropdown" style="flex:1;">
-											<option value="" disabled selected>Pricing Period</option>
-											@foreach($pricingPeriods as $period)
-												<option value="{{ $period }}">{{ $period }}</option>
-											@endforeach
-										</select>
-										<span>Month</span>
-									</div> --}}
 								</div>
 							</th>
 						{{-- @endif --}}
@@ -262,6 +224,17 @@ $(document).ready(function(){
 	
     // Global variable to store selected pricing period
     var pricingVal = null;
+
+	function setDefaultPricingPeriod() {
+        var packageId = parseInt("{{ $package->id }}");
+        if (packageId === 2 || packageId === 3) {
+            pricingVal = 1; 
+        } else if (packageId === 6) {
+            pricingVal = 3;
+        }
+        // Set the dropdown to the default value
+        $('#pricing_period_dropdown').val(pricingVal).trigger('change'); // Trigger change to recalculate
+    }
 
     // Dropdown change event
     $(document).on('change', '#pricing_period_dropdown', function () {
@@ -385,6 +358,7 @@ $(document).ready(function(){
         if(pricingVal) $('#selected_month').html(pricingVal + ' Month'); else $('#selected_month').html('');
     }
 
+	setDefaultPricingPeriod();
     calculations(); // Initial call
 
     $('#modal_page_footer').hide();
