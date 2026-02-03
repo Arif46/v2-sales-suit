@@ -327,11 +327,13 @@ $(document).ready(function(){
 		// Additional user cost
 		var additional_amount = adUser * 50;
 
+		//console.log('additional_amount', additional_amount)
+
 		if(packageId === 6) {
 			// Package 6 (Micro) pricing
-			if(pricingVal === 3) baseTotal = 75;
-			else if(pricingVal === 6) baseTotal = 150;
-			else if(pricingVal === 12) baseTotal = 299;
+			if(pricingVal === 3) baseTotal = 75 + additional_amount;
+			else if(pricingVal === 6) baseTotal = 150 + additional_amount;
+			else if(pricingVal === 12) baseTotal = 299 + additional_amount;
 			else baseTotal = 0;
 		} else {
 			// Packages 2 & 3: Total = (user count * per user price * months) + additional users
