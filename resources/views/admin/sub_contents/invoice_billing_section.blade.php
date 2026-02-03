@@ -254,6 +254,7 @@ $(document).ready(function(){
         e.preventDefault();
         return false;
     });
+	
 
     // Plus/Minus for additional users
     $('#user-plus').on('click', function(){
@@ -304,6 +305,8 @@ $(document).ready(function(){
         var per_user_email = parseFloat("{{ $package->num_of_email/$package->num_of_user }}");
         var semi_annually_discount = parseFloat("{{ $package->semi_annually_discount }}");
         var annually_discount = parseFloat("{{ $package->annually_discount }}");
+		//var amount = $('#additional_user').val() ? $('#additional_user').val() * 50 : 0;
+	  	//$('#total_amount').text(amount);
 
         // Ensure main user minimum
         if(user < minUser) user = minUser;
@@ -327,7 +330,7 @@ $(document).ready(function(){
 		if(packageId === 6) {
 			// Package 6 (Micro) pricing
 			if(pricingVal === 3) baseTotal = 75;
-			else if(pricingVal === 6) baseTotal = 149;
+			else if(pricingVal === 6) baseTotal = 150;
 			else if(pricingVal === 12) baseTotal = 299;
 			else baseTotal = 0;
 		} else {
