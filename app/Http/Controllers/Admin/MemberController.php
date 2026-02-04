@@ -816,10 +816,11 @@ class MemberController extends Controller{
         $member_list = model('CompanyExpiryExtensionRequest')::query()
             ->where('company_expiry_extension_requests.status', 'Approved')
             ->join('companies', 'companies.id', '=', 'company_expiry_extension_requests.company_id')
-            ->with('company.company_country')
+            ->leftJoin('countries', 'countries.id', '=', 'companies.country_id')
             ->select(
                 'companies.id as company_id', 
                 'companies.name as company_name', 
+                'countries.name as country_name',
                 'companies.*', 
                 'company_expiry_extension_requests.requested_date',
                 'company_expiry_extension_requests.expired_date'

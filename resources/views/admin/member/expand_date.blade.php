@@ -402,7 +402,7 @@
                                             @endif
 
                                             @if(@$row->company_country->name),
-                                            <span style="font-size: 12px; color: #868e96;">{{ optional($row->company->company_country)->name }}</span>
+                                            <span style="font-size: 12px; color: #868e96;">{{ @$row->country_name }}</span>
                                             @endif
                                         </td>
                                         <td class="text-center">{{ date('d M Y', strtotime($row->expired_date)) }}</td>
