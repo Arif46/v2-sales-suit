@@ -401,7 +401,7 @@
                                             <span style="font-size: 12px; color: #868e96;">{{$row->city}}</span>
                                             @endif
 
-                                            @if(@$row->company_country->name),
+                                            @if(@$row->country_name),
                                             <span style="font-size: 12px; color: #868e96;">{{ @$row->country_name }}</span>
                                             @endif
                                         </td>
