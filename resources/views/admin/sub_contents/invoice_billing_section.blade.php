@@ -108,8 +108,13 @@
 											@endif
 
 											<!-- Input Field -->
-											<input class="input-group-field" readonly type="number" name="add_user" value="{{ $package->num_of_user ?? 0 }}" min="0" id="add_user_input" 
-												style="width: 40px; text-align: center; font-size: 14px; margin: 0 5px; border-radius: 4px;"/>
+											@if($package->package_type != 'Spacial')
+												<input class="input-group-field" readonly type="number" name="add_user" value="{{ $package->num_of_user ?? 0 }}" min="0" id="add_user_input" 
+													style="width: 40px; text-align: center; font-size: 14px; margin: 0 5px; border-radius: 4px;"/>
+											@else
+												<input class="input-group-field" readonly type="number" name="add_user" value="{{ $package->num_of_user }}" 
+													style="width: 40px; text-align: center; font-size: 14px; margin: 0 5px; border-radius: 4px;"/>
+											@endif
 
 											<!-- Plus Button -->
 											@if($package->package_type != 'Spacial')
