@@ -224,33 +224,29 @@
 </div>
 
 <script>
- 
 $(document).ready(function(){
-	
+
     // Global variable to store selected pricing period
     var pricingVal = null;
 
-	function setDefaultPricingPeriod() {
+    function setDefaultPricingPeriod() {
         var packageId = parseInt("{{ $package->id }}");
         if (packageId === 2 || packageId === 3) {
             pricingVal = 1; 
         } else if (packageId === 6) {
             pricingVal = 3;
         }
-        // Set the dropdown to the default value
-        $('#pricing_period_dropdown').val(pricingVal).trigger('change'); // Trigger change to recalculate
+        $('#pricing_period_dropdown').val(pricingVal).trigger('change');
     }
 
     // Dropdown change event
     $(document).on('change', '#pricing_period_dropdown', function () {
         pricingVal = parseInt($(this).val()); 
-        // Sync with radio buttons if you have any
         $('.pricing_period').prop('checked', false);
         $('.pricing_period[value="' + pricingVal + '"]')
             .prop('checked', true)
             .trigger('change');
 
-        // Recalculate totals
         calculations();
     });
 
@@ -259,7 +255,6 @@ $(document).ready(function(){
         e.preventDefault();
         return false;
     });
-	
 
     // Plus/Minus for additional users
     $('#user-plus').on('click', function(){
@@ -288,107 +283,111 @@ $(document).ready(function(){
     $('#minusBtn').on('click', function(){
         var mainUser = parseFloat($('#add_user_input').val() || 0);
         mainUser -= 1;
-        if(mainUser < 1) mainUser = 1; // Minimum allowed users
+        if(mainUser < 1) mainUser = 1;
         $('#add_user_input').val(mainUser);
         calculations();
     });
 
     // Recalculate when inputs change
-    $('input[name="pricing_period"], #add_user_input, #additional_user, #spacal_discount, #discount').on('change keyup', function(){
-        calculations();
-    });
+    $('input[name="pricing_period"], #add_user_input, #additional_user, #spacal_discount, #discount')
+        .on('change keyup', function(){
+            calculations();
+        });
 
     function calculations(){
+
         var minUser = parseFloat("{{ $package->num_of_user }}");
         var user = parseFloat($('#add_user_input').val() || 0);
         var adUser = parseFloat($('#additional_user').val() || 0);
         var spacal_discount = parseFloat($('#spacal_discount').val() || 0);
         var discount_input = parseFloat($('#discount').val() || 0);
-		var price = "{{ $package_price }}";
-        var pricing = $('input[name = "pricing_period"]:checked').val();
+
         var user_price = parseFloat("{{ $package->per_user_price }}");
         var per_user_email = parseFloat("{{ $package->num_of_email/$package->num_of_user }}");
-        var semi_annually_discount = parseFloat("{{ $package->semi_annually_discount }}");
-        var annually_discount = parseFloat("{{ $package->annually_discount }}");
-		//var amount = $('#additional_user').val() ? $('#additional_user').val() * 50 : 0;
-	  	//$('#total_amount').text(amount);
 
         // Ensure main user minimum
         if(user < minUser) user = minUser;
         $('#add_user_input').val(user);
 
-        // Toggle minus buttons visibility
+        // Toggle minus buttons
         if(user <= minUser) $('#minusBtn').addClass('d-none'); else $('#minusBtn').removeClass('d-none');
         if(adUser <= 0) $('#user-minus').addClass('d-none'); else $('#user-minus').removeClass('d-none');
 
-        // Additional user cost 
-        // Base total
+        // ================= BASE TOTAL CALCULATION =================
         var baseTotal = 0;
+        var packageId = parseInt("{{ $package->id }}");
+        var additional_amount = adUser * 50;
 
-        
-		var packageId = parseInt("{{ $package->id }}"); // Package ID from Blade
- 
-
-		// Additional user cost
-		var additional_amount = adUser * 50;
-
-		//console.log('additional_amount', additional_amount)
-
-		if(packageId === 6) {
-			// Package 6 (Micro) pricing
-			if(pricingVal === 3) baseTotal = 75 + additional_amount;
-			else if(pricingVal === 6) baseTotal = 150 + additional_amount;
-			else if(pricingVal === 12) baseTotal = 299 + additional_amount;
-			else baseTotal = 0;
-		} else {
-			// Packages 2 & 3: Total = (user count * per user price * months) + additional users
-			var months = pricingVal || 1; // fallback to 1 month
-			baseTotal = (user * user_price * months) + additional_amount;
-		}
-
-
-        // Discount logic
-        var discount = 0;
-        if("{{ $package->package_type }}" === 'Spacial'){
-            discount = discount_input; // Use input value
+        if(packageId === 6) {
+            if(pricingVal === 3) baseTotal = 75 + additional_amount;
+            else if(pricingVal === 6) baseTotal = 150 + additional_amount;
+            else if(pricingVal === 12) baseTotal = 299 + additional_amount;
+            else baseTotal = 0;
         } else {
-            discount = discount_input;
+            var months = pricingVal || 1;
+            baseTotal = (user * user_price * months) + additional_amount;
         }
 
-        // Update UI
-        $('#total_users').html(user + adUser);
-        $('#total_email').html((per_user_email*user).toFixed(0));
-        $('#total_amount').text(additional_amount);
-        $('#net_total').html('£'+baseTotal.toFixed(2));
-        $('#net_total_amount').val(baseTotal.toFixed(2));
-        $('#grand_total').html('£'+(baseTotal - discount - spacal_discount).toFixed(2));
-        $('#grand_total_amount').val((baseTotal - discount - spacal_discount).toFixed(2));
+        // ================= DISCOUNT CONDITION (ONLY ADDITION) =================
 
-        // Update selected month display
-        if(pricingVal) $('#selected_month').html(pricingVal + ' Month'); else $('#selected_month').html('');
+        // discount > baseTotal not allowed
+        if (discount_input > baseTotal) {
+            discount_input = baseTotal;
+            $('#discount').val(baseTotal);
+        }
+
+        // special discount > baseTotal not allowed
+        if (spacal_discount > baseTotal) {
+            spacal_discount = baseTotal;
+            $('#spacal_discount').val(baseTotal);
+        }
+
+        // discount + special discount > baseTotal not allowed
+        if ((discount_input + spacal_discount) > baseTotal) {
+            var allowed = baseTotal - spacal_discount;
+            if (allowed < 0) allowed = 0;
+            discount_input = allowed;
+            $('#discount').val(allowed);
+        }
+
+        // ================= UI UPDATE =================
+        $('#total_users').html(user + adUser);
+        $('#total_email').html((per_user_email * user).toFixed(0));
+        $('#total_amount').text(additional_amount);
+
+        $('#net_total').html('£' + baseTotal.toFixed(2));
+        $('#net_total_amount').val(baseTotal.toFixed(2));
+
+        var payable = baseTotal - discount_input - spacal_discount;
+        if (payable < 0) payable = 0;
+
+        $('#grand_total').html('£' + payable.toFixed(2));
+        $('#grand_total_amount').val(payable.toFixed(2));
+
+        if(pricingVal){
+            $('#selected_month').html(pricingVal + ' Month');
+        } else {
+            $('#selected_month').html('');
+        }
+
+        // UX improvement
+        $('#discount').attr('max', baseTotal);
+        $('#spacal_discount').attr('max', baseTotal);
     }
 
-	setDefaultPricingPeriod();
-    calculations(); // Initial call
+    setDefaultPricingPeriod();
+    calculations();
 
     $('#modal_page_footer').hide();
 
     $('.upgrade_plan_submit').on('submit', function(event){
         event.preventDefault();
         ajax_form(this,function(){
-            window.location.href = '{{url('billing/invoices')}}';
+            window.location.href = '{{ url('billing/invoices') }}';
         });
     });
 
 });
- 
-
 </script>
-
-
-
-
-
-
 
 @endsection
