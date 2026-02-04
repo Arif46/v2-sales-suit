@@ -313,10 +313,10 @@
                         <div class="form-row">
                             <div class="col-md-3 form-group">
                                 <label class="form-label">
-                                    Expire Date
+                                    Previous Expire Date
                                 </label>
                                 <div class="input-group dateNicon">
-                                    <input type="text" class="form-control datepicker" name="expired_date" id="expire_date" placeholder="From" autocomplete="off" value="{{ old('expired_date') }}">
+                                    <input type="text" class="form-control datepicker" name="expired_date" id="expire_date" placeholder="Expire Date" autocomplete="off" value="{{ old('expired_date') }}">
                                     <span class="input-group-addon">
                                         <span class="glyphicon glyphicon-calendar" aria-hidden="true"></span>
                                     </span>
@@ -324,10 +324,10 @@
                             </div>
                             <div class="col-md-3 form-group">
                                 <label class="form-label">
-                                    Requested Approved Date
+                                    Approved Expire Date
                                 </label>
                                 <div class="input-group dateNicon">
-                                    <input type="text" class="form-control datepicker requested_date" name="requested_date" id="requested_date" placeholder="To" autocomplete="off" value="">
+                                    <input type="text" class="form-control datepicker requested_date" name="requested_date" id="requested_date" placeholder="Approved Date" autocomplete="off" value="">
                                     <span class="input-group-addon">
                                         <span class="glyphicon glyphicon-calendar" aria-hidden="true"></span>
                                     </span>
@@ -337,7 +337,7 @@
                                 <label class="form-label">
                                     Client Name
                                 </label>
-                                <input type="text" class="form-control form-control-sm" name="client_name" placeholder="Client name" value="{{ old('client_name') }}" />
+                                <input type="text" class="form-control form-control-sm" style="height: 34px;" name="client_name" placeholder="Client name" value="{{ old('client_name') }}" />
                             </div>
                             <div class="col-md-3 form-group text-center">
                                 <label class="form-label">
@@ -409,8 +409,8 @@
                             <tr style="width: 100%;">
                                 <th class="text-center">SN</th>
                                 <th>Client Information</th>
-                                <th class="text-center">Expire Date</th>
-                                <th class="text-center">Requested Approved Date</th>
+                                <th class="text-center">Previous Expire Date</th>
+                                <th class="text-center">Approved Expire Date</th>
                             </tr>
                         </thead>
 
@@ -435,111 +435,20 @@
                                                 {{$row->created_at->format('d M Y')}}
                                             </span>
                                             &bull;
-                                            @php
-
-                                                $date1 = date_create(date('Y-m-d'));
-                                                $date2 = date_create($row->created_at);
-                                                //date_diff($date1, $date2)->format('%y years, %m months and %d days');
-                                                $dateDifference = date_diff($date1, $date2)->format('%y Years');
-                                                $monthDifference = date_diff($date1, $date2)->format('%m Months');
-                                                $dayDifference = date_diff($date1, $date2)->format('%d Days');
-
-                                            @endphp
-                                            
-                                            <span class="package_badge" style="background-image: linear-gradient(to right, rgb(126 162 166 / 13%), rgb(245, 244, 253)); color: #03A9F4; padding: 1px 7px;">
-
-                                                @if($dateDifference != '0 Years')
-                                                    {{ $dateDifference }}
-                                                @elseif($monthDifference != '0 Months')
-                                                    {{ $monthDifference }}
-                                                @elseif($dayDifference != '0 Days')
-                                                    {{ $dayDifference }}
-                                                @endif
-
-                                            </span>
 
                                             @if(cn($row, 'setup_status.overall_setup_status', NULL)==NULL)
                                             <span>•</span>
                                             <i class="fa fa-warning text-danger tooltips" title="Setup not Finished" style="margin-left: 3px;"></i>
                                             @endif
-
-                                            @if($row->primary_user)
-                                                @if($row->primary_user->verified==0)
-                                                    <span>•</span>
-                                                    <i class="fa fa-envelope text-danger tooltips" title="Not Verified" style="color: #2e1153; margin-left: 3px;"></i>
-                                                @endif
-                                            @endif
-
-                                            @if($row->has_training)
-                                            <span>•</span>
-                                            <i class="fa fa-check-circle tooltips" title="Training Conducted" style="color: #2e1153; margin-left: 3px;"></i>
-                                            @endif
-
-                                            @if($row->has_white_labelling == 1)
-                                                <span>•</span>
-                                                <span class="tooltips" title="Whitelevel" style="padding: 4px 3px;
-                                                    background: #c8e6f3;
-                                                    border-radius: 20px;
-                                                    font-size: 10px;">
-                                                    <span>
-                                                        WL
-                                                    </span>
-                                                </span>
-                                            @endif
-                                            
-                                            @php
-                                            $exist = \DB::table("fb_leadgen_settings")->where([
-                                            'company_id'=>$row->id,
-                                            ['long_lived_user_token','!=',NULL]
-                                            ])->exists();
-                                            @endphp
-
-                                            @if($exist == true)
-                                                <span>•</span>
-                                                <span title="Facebook Integrated" class="tooltips">
-                                                    <i class="fa fa-facebook-official"  aria-hidden="true"></i>
-                                                </span>
-                                            @endif
-
-                                            <span>
-
-                                                @php
-                                                $apply_pref_status=cn($row, 'setup_status.apply_preference_setup_status', NULL);
-                                                @endphp
-
-                                                @if($apply_pref_status==3)
-
-                                                @if($row->apply_agreement)
-                                                @php
-                                                    $toDate = \Carbon\Carbon::parse($row->apply_agreement->end_date);
-                                                    $fromDate = \Carbon\Carbon::today();
-                                        
-                                                    $days = $toDate->diffInDays($fromDate);
-                                                    $string = $days > 1 ? $days." Days" : $days." Day";
-                                                    $end_date = now()->parse($row->apply_agreement->end_date);
-                                                @endphp
-                                                @if($end_date >= now()->format('Y-m-d'))
-                                                <span>•</span>
-                                                <span class="tooltips" title="Expired Date: {{ date('d M Y', strtotime($end_date)) }} - {{$string}}" style="font-size: 11px;background: darkolivegreen;width: 17px;height: 17px;color: #fff;text-align: center;border-radius: 50%; line-height: 17px; padding: 1px 4px;">
-                                                    <span>A</span>
-                                                </span>
-                                                @endif
-                                                @endif
-                                                @endif
-                                            </span>
                                             <br>
+
                                             @if(@$row->city)
                                             <span style="font-size: 12px; color: #868e96;">{{$row->city}}</span>
                                             @endif
-                                            @if(@$row->city && @$row->company_country->name),
-                                            
+
+                                            @if(@$row->company_country->name),
                                             <span style="font-size: 12px; color: #868e96;">{{@$row->company_country->name}}</span>
                                             @endif
-                                            
-                                            {{-- @if($row->company_paid_invoice_last->payment_status)
-                                            &bull;
-                                            <span class="label_badge_radius" style="@if($row->company_paid_invoice_last->payment_status == "Paid") background: #e7f3ea !important; color: #0ba52e; @elseif($row->company_paid_invoice_last->payment_status == "Due") background: #f3dadc !important; color: #de1528; @endif">{{ cn($row,'company_paid_invoice_last.payment_status', '')}}</span>
-                                                @endif --}}
                                         </td>
                                         <td class="text-center">{{ date('d M Y', strtotime($row->expired_date)) }}</td>
                                         <td class="text-center"> {{ date('d M Y', strtotime($row->requested_date)) }}</td>
