@@ -160,7 +160,7 @@
         <li>
             <a href="{{ url('admin/expand_all') }}">
                 <i class="fa fa-user mr-2"></i>
-                Trial Expanded History
+                Trial Extended History
             </a>
         </li>
     </ul>
