@@ -434,8 +434,6 @@
                                                 <i class="fa fa-calendar-plus-o" style="color: #908f8f;"></i>
                                                 {{$row->created_at->format('d M Y')}}
                                             </span>
-                                            &bull;
-
                                             @if(cn($row, 'setup_status.overall_setup_status', NULL)==NULL)
                                             <span>•</span>
                                             <i class="fa fa-warning text-danger tooltips" title="Setup not Finished" style="margin-left: 3px;"></i>
