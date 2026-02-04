@@ -816,7 +816,8 @@ class MemberController extends Controller{
         $member_list = model('CompanyExpiryExtensionRequest')::query()
             ->where('company_expiry_extension_requests.status', 'Approved')
             ->join('companies', 'companies.id', '=', 'company_expiry_extension_requests.company_id')
-             ->select(
+            ->with('company.company_country')
+            ->select(
                 'companies.id as company_id', 
                 'companies.name as company_name', 
                 'companies.*', 
@@ -848,27 +849,19 @@ class MemberController extends Controller{
         }
 
         // 🔹 Expired date (company table)
-        if ($req->expired_date && $req->expired_date) {
+        if ($req->expired_date) {
             $member_list->whereDate(
                 'company_expiry_extension_requests.expired_date',
-                '>=',
-                Carbon::parse($req->expired_date)
-            )->whereDate(
-                'company_expiry_extension_requests.expired_date',
-                '<=',
+                '=',
                 Carbon::parse($req->expired_date)
             );
         }
 
          // 🔹 Requested date (extension table)
-        if ($req->requested_date && $req->requested_date) {
+        if ($req->requested_date) {
             $member_list->whereDate(
                 'company_expiry_extension_requests.requested_date',
-                '>=',
-                Carbon::parse($req->requested_date)
-            )->whereDate(
-                'company_expiry_extension_requests.requested_date',
-                '<=',
+                '=',
                 Carbon::parse($req->requested_date)
             );
         }

@@ -316,7 +316,7 @@
                                     Previous Expire Date
                                 </label>
                                 <div class="input-group dateNicon">
-                                    <input type="text" class="form-control datepicker" name="expired_date" id="expire_date" placeholder="Expire Date" autocomplete="off" value="{{ old('expired_date') }}">
+                                    <input type="text" class="form-control datepicker" name="expired_date" id="expire_date" placeholder="Previous Expire Date" autocomplete="off" value="{{ old('expired_date') }}">
                                     <span class="input-group-addon">
                                         <span class="glyphicon glyphicon-calendar" aria-hidden="true"></span>
                                     </span>
@@ -327,7 +327,7 @@
                                     Approved Expire Date
                                 </label>
                                 <div class="input-group dateNicon">
-                                    <input type="text" class="form-control datepicker requested_date" name="requested_date" id="requested_date" placeholder="Approved Date" autocomplete="off" value="">
+                                    <input type="text" class="form-control datepicker requested_date" name="requested_date" id="requested_date" placeholder="Approved Expire Date" autocomplete="off" value="{{ old('requested_date') }}">
                                     <span class="input-group-addon">
                                         <span class="glyphicon glyphicon-calendar" aria-hidden="true"></span>
                                     </span>
@@ -358,49 +358,6 @@
         </div>
         
         <div class="row">
-            {{-- <div class="col-md-8">
-                @if(Request::url() === url('admin/crm_incomplete'))
-                    <span class="text-white mb-2 mt-2 bg-danger p-1" style="border-radius: 5px;position: absolute;">Company information setup not completed</span>
-                @endif
-            </div> --}}
-            <div class="col-md-4 text-right my-1">
-
-                {{-- @php
-                    $currentURL = \Request::fullUrl();
-                    $parameters = [];
-                    $parameters = (explode("?",$currentURL));
-                    
-                    if(parse_url($currentURL)['path'] == '/admin/crm_paid'){
-                        $param = 'paid';
-                    }elseif(parse_url($currentURL)['path'] == '/admin/crm_trial'){
-                        $param = 'trial';
-                    }elseif(parse_url($currentURL)['path'] == '/admin/crm_incomplete'){
-                        $param = 'incomplete';
-                    }elseif(parse_url($currentURL)['path'] == '/admin/crm_expired'){
-                        $param = 'expired';
-                    }elseif(parse_url($currentURL)['path'] == '/admin/crm_all'){
-                        $param = 'all';
-                    }else{
-                        $param = '';
-                    }
-                @endphp --}}
-                
-                {{-- <a class="p-2 badge badge-primary font-weight-bold text-uppercase" href="{{ route('admin.members.excel-download', [
-                    'qstr'=>$param,
-                    'expired_date'=>request()->expired_date,
-                    'expired_date_to'=>request()->expired_date_to,
-                    'preference'=>request()->preference,
-                    'package'=>request()->package,
-                    'email_verified'=>request()->email_verified,
-                    'franchise'=>request()->franchise,
-                    'country'=>request()->country,
-                    'invoice'=>request()->invoice,
-                    'client_name'=>request()->client_name,
-                    'email'=>request()->email,
-                    'expired_date_status'=>request()->expired_date_status
-                ]) }}" style="background: none;"> <span class="btn btn-sm btn_excel"><i class="fa fa-cloud-download excel_icon" aria-hidden="true"></i><span style="text-transform: capitalize !important;"> Export</span></span></a> --}}
-                
-            </div>
             
             <div class="col-md-12">
                 <div class="list_tbl_back">
@@ -445,7 +402,7 @@
                                             @endif
 
                                             @if(@$row->company_country->name),
-                                            <span style="font-size: 12px; color: #868e96;">{{@$row->company_country->name}}</span>
+                                            <span style="font-size: 12px; color: #868e96;">{{ optional($row->company->company_country)->name }}</span>
                                             @endif
                                         </td>
                                         <td class="text-center">{{ date('d M Y', strtotime($row->expired_date)) }}</td>
