@@ -1143,6 +1143,11 @@ class AjaxController extends Controller{
         'role'=>$role,
         'assigned_permission'=>$assigned_permission
       ]);
+    }elseif($name == "get_all_admin_user") {
+      $datas = model('Admin')::get();
+       return res_msg('All Admin Data', 200, [
+        'data' => $datas
+      ]);
     }
 
 		return response(['msg'=>'Name argument not specified.'], 403);
@@ -3906,9 +3911,11 @@ class AjaxController extends Controller{
               
       $validator=\Validator::make($req->all(), [
         'company_id'=>'required',
-        'date'=>'required' 
+        'date'=>'required',
+        'requested_reason'  => 'required', 
       ], [
-        'date.required'=>'Please insert requested date value.'
+        'date.required'=>'Please insert requested date value.',
+        'requested_reason.required' => 'Please insert requested reason.'
       ]);
 
       if($validator->fails()){
@@ -3921,7 +3928,9 @@ class AjaxController extends Controller{
       $company=model('Company')::find($req->company_id); 
 
       $company->requested_date = now()->parse($req->date);
+      $company->requested_reason = $req->requested_reason;
       $company->requested_by   = $auth_admin->id;
+      $company->creator_requested_id  = $auth_admin->id;
       $company->save();
 
       $operation=new \App\Models\AdminCrudOperation;
@@ -3935,7 +3944,9 @@ class AjaxController extends Controller{
       return [
         'msg'=>'Requested Date successfully saved!.',
         'data'=>[
-          'requested_date'=>now()->parse($req->date)->toDateString()
+          'requested_date'=>now()->parse($req->date)->toDateString(),
+          'requested_reason' => $req->requested_reason,
+          'requested_by'     => $auth_admin->name ?? null,
         ]
       ];
 

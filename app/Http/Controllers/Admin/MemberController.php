@@ -352,10 +352,10 @@ class MemberController extends Controller{
             
         } 
 
-        $list=$member_list->paginate(50);
-        // $data= model('Company')::whereNull('deleted_at');
+        // $list=$member_list->paginate(50);
+        $data= model('Company')::whereNull('deleted_at');
 
-        // $list=$data->paginate(50);
+        $list=$data->paginate(50);
         // dd($list);
         $tmp_data = [];
         $login_data = [];
@@ -888,6 +888,7 @@ class MemberController extends Controller{
             'members'      => $list,
             'countries'    => model('Country')::orderBy('name')->pluck('name', 'id'),
             'package'      => model('Package')::where('status', 1)->orderBy('name')->pluck('name', 'id'),
+            'all_admin_user' => model('Admin')::pluck('name', 'id'),
             'franchise'    => $franchise,
             'auth_admin'   => auth_user('admin'),
             'lead_counter' => [],

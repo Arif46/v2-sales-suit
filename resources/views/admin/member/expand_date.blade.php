@@ -411,6 +411,8 @@
                                 <th>Client Information</th>
                                 <th class="text-center">Expire Date</th>
                                 <th class="text-center">Requested Approved Date</th>
+                                <th class="text-center">Requested By</th>
+                                <th class="text-center">Requested Reason</th>
                             </tr>
                         </thead>
 
@@ -542,8 +544,9 @@
                                                 @endif --}}
                                         </td>
                                         <td class="text-center">{{ date('d M Y', strtotime($row->expired_date)) }}</td>
-                                        <td class="text-center"> {{ date('d M Y', strtotime($row->requested_date)) }}</td>
-                                        
+                                        <td class="text-center"> {{ date('d M Y', strtotime($row->requested_date)) }}</td>  
+                                        <td class="text-center"> {{ $all_admin_user[$row->creator_requested_id] ?? 'N/A' }} </td>  
+                                        <td class="text-center"> {{ $row->requested_reason }}</td>  
                                     </tr>
                                 @endforeach
                             @else

@@ -136,6 +136,13 @@
 								>
 									<i type="button" class="fa fa-check dropdown-toggle" style="padding: 4px 5px;"></i>
 								</div>
+								<div class="dropdown action_dropdown vanish_btn tooltips"
+									@click="open_requested_reason_info_modal(company_details)"
+									style="position: absolute; bottom: 0px; right: 0px;"
+									data-original-title="Approve Date"
+								>
+									<i type="button" class="fa fa-info dropdown-toggle" style="padding: 4px 7px;"></i>
+								</div>
 							</div>
 
 						</div>
@@ -331,6 +338,18 @@
 											/>
 
 										</div>
+										<div class="col-md-12 form-group mt-2">
+											<label class="form-label semibold" style="font-size: 12px; margin-bottom: 6px;">
+												Requested Reason
+												<span class="color-red">*</span>
+											</label>
+											<textarea
+												v-model="form.requested_reason"
+												class="form-control"
+												rows="3"
+												placeholder="Enter requested reason"
+											></textarea>
+										</div>
 									</div>
 								</div>
 							</div>
@@ -340,6 +359,78 @@
 									Close
 								</button>
 								<button type="button" @click="submit_requested_date()" class="btn btn-primary btn-xs">Submit</button>
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+			<div v-if="view_requested_extension_model" class="modal fade show" style="display: block; padding-right: 17px;">
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h6 class="modal-title" id="modalCenterTitle1">
+								Requested Information Summary
+							</h6>
+							<i class="fa fa-times hand" title="Close" @click="close_requested_reason_info_model()"></i>
+						</div>
+
+						<div class="modal-body requested-date-form">
+							<div class="card border-0 shadow-sm">
+							<div class="card-body pt-3">
+								<div class="row g-3">
+
+								<!-- Requested Date -->
+								<div class="col-md-12">
+									<div class="p-3 rounded-3 bg-light border">
+									<div class="d-flex align-items-center justify-content-between">
+										<small class="text-muted fw-semibold">Requested Date</small>
+										<small class="text-muted"><i class="fa fa-calendar"></i></small>
+									</div>
+									<div class="mt-1 fw-bold text-dark">
+										{{ viewCompanyDetails.requested_date ? dDate(viewCompanyDetails.requested_date) : '—' }}
+									</div>
+									</div>
+								</div>
+
+								<!-- Requested Reason -->
+								<div class="col-md-12">
+									<div class="p-3 rounded-3 bg-light border">
+									<div class="d-flex align-items-center justify-content-between">
+										<small class="text-muted fw-semibold">Requested Reason</small>
+										<small class="text-muted"><i class="fa fa-info-circle"></i></small>
+									</div>
+									<div class="mt-1 text-dark" style="line-height: 1.6;">
+										{{ viewCompanyDetails.requested_reason ? viewCompanyDetails.requested_reason : '—' }}
+									</div>
+									</div>
+								</div>
+
+								<!-- Requested By -->
+								<div class="col-md-12">
+									<div class="p-3 rounded-3 bg-light border">
+									<div class="d-flex align-items-center justify-content-between">
+										<small class="text-muted fw-semibold">Requested By</small>
+										<small class="text-muted"><i class="fa fa-user"></i></small>
+									</div>
+
+									<div class="mt-2">
+										<span class="badge bg-white border text-dark px-3 py-2">
+										{{ viewCompanyDetails.creator_requested_id ? getCreatorRequestedName(viewCompanyDetails.creator_requested_id) : '—' }}
+										</span>
+									</div>
+									</div>
+								</div>
+
+								</div>
+							</div>
+							</div>
+
+							<div class="text-right">
+								<button @click="close_requested_reason_info_model()" type="button" class="btn btn-secondary btn-xs mr-2">
+									Close
+								</button>
 							</div>
 						</div>
 
@@ -404,19 +495,23 @@ export default {
 			expired_package: false,
 			company_current_pkg: null,
 			show_expire_extension_model: false,
+			view_requested_extension_model: false,
 			requested_date: null,
 			form: {
 				requested_date: {
 					company_id: null,
 					date: ''
-				}
+				},
+				requested_reason: ''
 			},
 			flatpickr: {
 				dateFormat: "Y-m-d",
 				minDate: "today", 
 				disableMobile: true,
 			},
-			coupon: null
+			coupon: null,
+			viewCompanyDetails: '',
+			all_admin_users: []
 		}
 	},
 	created() {
@@ -424,7 +519,8 @@ export default {
 		this.ajax_headers_setup()
 	},
 	mounted() {
-		this.init_data()
+		this.init_data();
+		this.getAllAdminUser()
 	},
 	methods: {
 		show_tab(val) {
@@ -490,6 +586,22 @@ export default {
 			}
 			return duration
 		},
+		getAllAdminUser() {
+			let ref = this
+			var jq = ref.jq()
+			var url = ref.apiUrl('api/v1/admin/ajax/get_all_admin_user')
+			jq.get(url, {}, function (res) {
+				ref.all_admin_users = res.data.data;
+			}).fail(function (err) {
+				ref.alert(ref.err_msg(err), 'error')
+			})
+		},
+
+		getCreatorRequestedName(creatorId) {
+			const id = Number(creatorId);
+			const admin = this.all_admin_users.find(a => Number(a.id) === id);
+			return admin ? admin.name : 'N/A';
+		},
 
 		toMonthName: function (monthNumber) {
 			const date = new Date()
@@ -519,6 +631,15 @@ export default {
 			ref.form.requested_date.date = ''
 		},
 
+		open_requested_reason_info_modal: function (item) {
+			let ref = this
+			ref.view_requested_extension_model = true
+			ref.viewCompanyDetails = item
+		},
+		close_requested_reason_info_model: function () {
+			let ref = this
+			ref.view_requested_extension_model = false
+		},
 		// ✅ FIXED: no reload needed, update company_details.requested_date reactively
 		submit_requested_date: function () {
 			let ref = this
@@ -526,18 +647,16 @@ export default {
 			var url = ref.apiUrl('api/v1/admin/ajax/requested_date_form_v2')
 
 			ref.wait_me('.requested-date-form')
-
-			jq.post(url, ref.form.requested_date, function (res) {
+			let payload = {
+				...ref.form.requested_date,
+				requested_reason: ref.form.requested_reason
+			}
+			jq.post(url, payload, function (res) {
 				ref.alert(res.msg)
-
-				// UPDATE UI immediately (Vue 2 safe)
 				if (ref.company_details) {
 					ref.$set(ref.company_details, 'requested_date', res.data.requested_date)
 				}
-
-				// keep local copy if you want
 				ref.requested_date = res.data.requested_date
-
 				ref.close_expire_extension_model()
 			}).fail(function (err) {
 				ref.alert(ref.err_msg(err), 'error')
@@ -545,7 +664,6 @@ export default {
 				ref.wait_me('.requested-date-form', 'hide')
 			})
 		},
-
 		check_coupon: function () {
 			let ref = this
 			var jq = ref.jq()
@@ -768,4 +886,11 @@ export default {
 	.quicksand{
 		font-family: 'Quicksand', sans-serif;
 	}
+
+	.bg-label-primary{
+		background: rgba(105, 108, 255, .12) !important;
+		color: #696cff !important;
+		border: 1px solid rgba(105, 108, 255, .25);
+	}
+	.card { border-radius: 14px; }
 </style>
