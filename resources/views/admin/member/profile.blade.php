@@ -650,8 +650,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="{{ asset('/assets/css/lib/bootstrap-sweetalert/sweetalert.css') }}">
-<link rel="stylesheet" href="{{ asset('/project-vue-libs/dist/wc.css') }}">
-{{-- <link rel="stylesheet" href="{{ asset('/vue-libs/member-profile/dist/wc.css') }}"> --}}
+{{-- <link rel="stylesheet" href="{{ asset('/project-vue-libs/dist/wc.css') }}"> --}}
+<link rel="stylesheet" href="{{ asset('/vue-libs/member-profile/dist/wc.css') }}">
 @endpush
 
 @push('title')
@@ -669,8 +669,8 @@
 <script src="{{ asset('/assets/custom/js/notify.js') }}"></script>
 <script src="{{ asset('/assets/js/lib/bootstrap-sweetalert/sweetalert.min.js') }}"></script>
 
-<script src="{{ asset('/project-vue-libs/dist/wc.umd.min.js') }}"></script>
-{{-- <script src="{{ asset('/vue-libs/member-profile/dist/wc.umd.min.js') }}"></script>  --}}
+{{-- <script src="{{ asset('/project-vue-libs/dist/wc.umd.min.js') }}"></script> --}}
+<script src="{{ asset('/vue-libs/member-profile/dist/wc.umd.min.js') }}"></script> 
 
 
 
