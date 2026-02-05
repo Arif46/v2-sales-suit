@@ -352,10 +352,10 @@ class MemberController extends Controller{
             
         } 
 
-        // $list=$member_list->paginate(50);
-        $data= model('Company')::whereNull('deleted_at');
+        $list=$member_list->paginate(50);
+        // $data= model('Company')::whereNull('deleted_at');
 
-        $list=$data->paginate(50);
+        // $list=$data->paginate(50);
         // dd($list);
         $tmp_data = [];
         $login_data = [];
