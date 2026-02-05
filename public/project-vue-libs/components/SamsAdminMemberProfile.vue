@@ -132,14 +132,14 @@
 								<div class="dropdown action_dropdown vanish_btn tooltips"
 									@click="approveRequestedDate(company_details.id)"
 									style="position: absolute; top: 0px; right: 0px;"
-									data-original-title="Approve Date"
+									data-original-title="Approve Request"
 								>
 									<i type="button" class="fa fa-check dropdown-toggle" style="padding: 4px 5px;"></i>
 								</div>
 								<div class="dropdown action_dropdown vanish_btn tooltips"
 									@click="open_requested_reason_info_modal(company_details)"
 									style="position: absolute; bottom: 0px; right: 0px;"
-									data-original-title="Approve Date"
+									data-original-title="View Summary"
 								>
 									<i type="button" class="fa fa-info dropdown-toggle" style="padding: 4px 7px;"></i>
 								</div>

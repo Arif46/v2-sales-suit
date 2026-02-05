@@ -415,7 +415,7 @@
                                 @endforeach
                             @else
                             <tr>
-                                <td class="text-center" colspan="4">
+                                <td class="text-center" colspan="6">
                                     <span class="text-danger">No Subscriber available.</span>
                                 </td>
                             </tr>
