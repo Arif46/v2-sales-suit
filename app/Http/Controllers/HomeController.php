@@ -1433,13 +1433,15 @@ class HomeController extends Controller
 
     public function update_comapny_login_records(){
 
-        $startDate = \Carbon\Carbon::create(2026, 3, 2); // গত ২ মার্চ
+        $originalStartDate = \Carbon\Carbon::create(2026, 3, 2); // গত ২ মার্চ
         $yesterday = \Carbon\Carbon::yesterday(); // গতকাল
 
-        $ids = model("Company")::whereNull('deleted_at')
+        $ids = model("Company")::where('id','!=',1)->whereNull('deleted_at')
             ->where('company_type',0)->pluck('id');
 
             foreach ($ids as $key => $id) {
+                $startDate = $originalStartDate->copy(); 
+
                 while ($startDate <= $yesterday) {
                     $currentDate = $startDate->toDateString(); // YYYY-MM-DD ফরম্যাট
 
