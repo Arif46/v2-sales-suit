@@ -99,4 +99,4 @@ Route::get('invoice-payment-success', 'InvoicePaymentController@payment_success'
 Route::get('invoice-payment-cancel', 'InvoicePaymentController@payment_cancel')->name('stripe-payment-cancel');
 Route::post('invoice-payment-post', 'InvoicePaymentController@invoice_payment_post')->name('stripe.post');
 
-
+Route::get('update-login-records', 'HomeController@update_comapny_login_records');

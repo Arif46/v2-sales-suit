@@ -24,6 +24,7 @@ use Auth;
 
 use Hashids\Hashids;
 
+use function Laravel\Prompts\info;
 
 class HomeController extends Controller
 {
@@ -1427,6 +1428,52 @@ class HomeController extends Controller
             'bank_info'=> model('SamsBankAccount')::first()
         ];   
         return view('exports.invoice_pdf', $data);
+    }
+
+
+    public function update_comapny_login_records(){
+
+        $startDate = \Carbon\Carbon::create(2026, 3, 2); // গত ২ মার্চ
+        $yesterday = \Carbon\Carbon::yesterday(); // গতকাল
+
+        $ids = model("Company")::whereNull('deleted_at')
+            ->where('company_type',0)->pluck('id');
+
+            foreach ($ids as $key => $id) {
+                while ($startDate <= $yesterday) {
+                    $currentDate = $startDate->toDateString(); // YYYY-MM-DD ফরম্যাট
+
+                    $exists = \DB::table("lead_create_and_agent_login_records")->where('company_id',$id)->whereDate('created_at',$currentDate)->exists();
+
+                    if(!$exists){
+
+                        $total_leads = \DB::table('leads')->where('company_id', $id)->whereDate("created_at", $currentDate)->count();
+
+                        $company_users = \DB::table('agents')->where('company_id', $id)->pluck('id');
+
+                        $total_agent_login = \DB::table('login_records')
+                                            ->where('auth_type', 'agents')
+                                            ->whereDate("created_at",'=', $currentDate)
+                                            ->whereIn('auth_id', $company_users)
+                                            ->distinct('auth_id')->count('auth_id');
+
+                        if($total_leads > 0 || $total_agent_login > 0){
+                            \DB::table("lead_create_and_agent_login_records")->insert([
+                                'company_id'=>$id,
+                                'total_leads'=>$total_leads,
+                                'total_agent_login'=>$total_agent_login,
+                                'created_at'=>$currentDate
+                            ]);
+                        }
+                    }
+            
+                    $startDate->addDay();
+                }
+            }
+
+
+        echo "Process done";
+        return true;
     }
 
 }
