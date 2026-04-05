@@ -79,5 +79,6 @@ class Kernel extends HttpKernel
         'check.cron-job-token'=>\App\Http\Middleware\CheckCronJobToken::class,
         'check.pm-wh-token'=>\App\Http\Middleware\CheckPostmarkWebhookToken::class,
 		'check.admin-status'=>\App\Http\Middleware\CheckAdminStatus::class,
+        'check.api.key' => \App\Http\Middleware\CheckApiKey::class,
     ];
 }

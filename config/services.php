@@ -36,4 +36,8 @@ return [
         'secret' => env('STRIPE_SECRET'),
     ],
 
+    'sale_suite' => [
+        'token' => env('SALE_SUITE_API_KEY'),
+    ],
+
 ];

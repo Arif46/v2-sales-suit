@@ -260,7 +260,13 @@ Route::prefix(
 	 
 	Route::get('child-problem-areas', 'AdminController@child_problem_areas')->name('v1.admin.child-problem-areas');
 
+});
 
+
+
+Route::middleware('check.api.key')->group(function () {
+	Route::get('paid-invoices', 'Connect\Api\SamsConnectController@paidInvoices');
+	Route::get('crm-paid-clients', 'Connect\Api\SamsConnectController@crmPaidClients');
 });
 
 
