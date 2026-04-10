@@ -12,7 +12,7 @@ class VerifyCsrfToken extends Middleware
      * @var array
      */
     protected $except = [
-        'api/let-me-in',
+        'api/*',
         '/check-agent-login-confirmation'
     ];
 }
