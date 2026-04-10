@@ -4798,9 +4798,9 @@ class AjaxController extends Controller{
         $company_remarks->editable = 0;
         $company_remarks->save();
 
-        $agent->email =  $agent->email . '--deleted-' . uniqid(); 
+        // $agent->email =  $agent->email . '--deleted-' . uniqid(); 
         $agent->update(); 
-        $agent->delete();
+        // $agent->delete();
 
         $operation=new \App\Models\AdminCrudOperation;
         $operation->module_type ='Remarks';

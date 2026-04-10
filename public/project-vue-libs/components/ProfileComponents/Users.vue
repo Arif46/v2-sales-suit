@@ -126,9 +126,9 @@
                                                     <div class="dropdown action_dropdown vanish_btn tooltips" @click="visibleEditModal(row)">
                                                         <i class="fa fa-pencil dropdown-toggle" style="padding: 7px 8px !important;"></i>
                                                     </div>
-                                                    <div class="dropdown action_dropdown vanish_btn tooltips ml-1" @click="deleteConfirmation(row)">
+                                                    <!-- <div class="dropdown action_dropdown vanish_btn tooltips ml-1" @click="deleteConfirmation(row)">
                                                         <i class="fa fa-trash dropdown-toggle" style="padding: 7px 8px !important;"></i>
-                                                    </div>
+                                                    </div> -->
                                                 </td>
                                             </tr>
                                         </tbody>
