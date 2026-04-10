@@ -1436,42 +1436,42 @@ class HomeController extends Controller
         $originalStartDate = \Carbon\Carbon::create(2026, 3, 2); // গত ২ মার্চ
         $yesterday = \Carbon\Carbon::yesterday(); // গতকাল
 
-        $ids = model("Company")::where('id','!=',1)->whereNull('deleted_at')
+        $ids = model("Company")::whereNotIn('id',[1,1513])->whereNull('deleted_at')
             ->where('company_type',0)->pluck('id');
 
-            foreach ($ids as $key => $id) {
-                $startDate = $originalStartDate->copy(); 
+        foreach ($ids as $key => $id) {
+            $startDate = $originalStartDate->copy(); 
 
-                while ($startDate <= $yesterday) {
-                    $currentDate = $startDate->toDateString(); // YYYY-MM-DD ফরম্যাট
+            while ($startDate <= $yesterday) {
+                $currentDate = $startDate->toDateString(); // YYYY-MM-DD ফরম্যাট
 
-                    $exists = \DB::table("lead_create_and_agent_login_records")->where('company_id',$id)->whereDate('created_at',$currentDate)->exists();
+                $exists = \DB::table("lead_create_and_agent_login_records")->where('company_id',$id)->whereDate('created_at',$currentDate)->exists();
 
-                    if(!$exists){
+                if(!$exists){
 
-                        $total_leads = \DB::table('leads')->where('company_id', $id)->whereDate("created_at", $currentDate)->count();
+                    $total_leads = \DB::table('leads')->where('company_id', $id)->whereDate("created_at", $currentDate)->count();
 
-                        $company_users = \DB::table('agents')->where('company_id', $id)->pluck('id');
+                    $company_users = \DB::table('agents')->where('company_id', $id)->pluck('id');
 
-                        $total_agent_login = \DB::table('login_records')
-                                            ->where('auth_type', 'agents')
-                                            ->whereDate("created_at",'=', $currentDate)
-                                            ->whereIn('auth_id', $company_users)
-                                            ->distinct('auth_id')->count('auth_id');
+                    $total_agent_login = \DB::table('login_records')
+                                        ->where('auth_type', 'agents')
+                                        ->whereDate("created_at",'=', $currentDate)
+                                        ->whereIn('auth_id', $company_users)
+                                        ->distinct('auth_id')->count('auth_id');
 
-                        if($total_leads > 0 || $total_agent_login > 0){
-                            \DB::table("lead_create_and_agent_login_records")->insert([
-                                'company_id'=>$id,
-                                'total_leads'=>$total_leads,
-                                'total_agent_login'=>$total_agent_login,
-                                'created_at'=>$currentDate
-                            ]);
-                        }
+                    if($total_leads > 0 || $total_agent_login > 0){
+                        \DB::table("lead_create_and_agent_login_records")->insert([
+                            'company_id'=>$id,
+                            'total_leads'=>$total_leads,
+                            'total_agent_login'=>$total_agent_login,
+                            'created_at'=>$currentDate
+                        ]);
                     }
-            
-                    $startDate->addDay();
                 }
+        
+                $startDate->addDay();
             }
+        }
 
 
         echo "Process done";
