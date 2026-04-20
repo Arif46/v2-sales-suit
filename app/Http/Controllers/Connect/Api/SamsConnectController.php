@@ -255,8 +255,7 @@ class SamsConnectController extends Controller
             'status' => true,
             'message' => 'Paid clients list',
             'data' => [
-                'members' => $list,
-                'franchise' => $franchise
+                'members' => $list
             ]
         ]);
     }
