@@ -482,6 +482,7 @@ class UniversityController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, University $university){
+        
 
         $admin = Auth::guard('admin')->user();
 
@@ -506,66 +507,6 @@ class UniversityController extends Controller
         //$university->twitter = $request->twitter;
         $university->updated_by_type = 'App\Models\Admin';
         $university->updated_by_id = $admin->id;
-        
-
-        /*
-        if($request->entry_requirement == 'on'){
-            AccademicRequirement::where('module','universities')->where('module_id',$id)->delete();
-            LanguageRequirement::where('module','universities')->where('module_id',$id)->delete();
-            ExperienceRequirement::where('module','universities')->where('module_id',$id)->delete();
-            $university->entry_requirement = 1;
-            if($request->levels != null){
-                foreach($request->levels as $row){
-                    $level = Level::find($row);
-                    $lavel_name = \Illuminate\Support\Str::replace(' ','_',strtolower($level->name));
-                    $lavel_unit = \Illuminate\Support\Str::replace(' ','_',strtolower($level->name)).'_unit';
-                    $academic_req = new AccademicRequirement;
-                    $academic_req->module = 'universities';
-                    $academic_req->module_id = $university->id;
-                    $academic_req->level_id = $row;
-                    $academic_req->value = $request->$lavel_name;
-                    $academic_req->unit = $request->$lavel_unit;
-                    $academic_req->save();
-                }
-            }
-
-            if($request->language_tests != null){
-                foreach($request->language_tests as $key => $row){
-                    $language_test = LanguageTest::find($row);
-                    $language_req = new LanguageRequirement;
-                    $language_req->module = 'universities';
-                    $language_req->module_id = $university->id;
-                    $language_req->level_id = $row;
-                    $language_req->overall = $request->overall[$key];
-                    $individual = array();
-                    $sections = LanguageTest::where('parent',$row)->get();
-                    foreach($sections as $sec){
-                        $section_name = \Illuminate\Support\Str::replace(' ','_',strtolower($sec->name));
-                        $array = array(
-                            'name' => $section_name,
-                            'value' => $request->$section_name[$key]
-                        );
-                        array_push($individual,$array);
-                    }
-                    $language_req->individual = json_encode($individual,true);
-                    $language_req->save();
-                }
-            }
-
-            if($request->work_experience == 'on'){
-                $experience_req = new ExperienceRequirement;
-                $experience_req->module = 'universities';
-                $experience_req->module_id = $university->id;
-                $experience_req->month = ($request->year * 12) + $request->month;
-                $experience_req->save();
-            }
-        }else{
-            $university->entry_requirement = 0;
-            AccademicRequirement::where('module','universities')->where('module_id',$id)->delete();
-            LanguageRequirement::where('module','universities')->where('module_id',$id)->delete();
-            ExperienceRequirement::where('module','universities')->where('module_id',$id)->delete();
-        }
-        */
         // social contacts
          if ($request->facebook != null || $request->twitter != null || $request->instagram != null || $request->youtube != null) {
             $social_contacts = array(
@@ -578,21 +519,6 @@ class UniversityController extends Controller
 
         else $social_contacts = array();
          $university->contact_details = json_encode($social_contacts, true);
-
-        // if($request->logo !=''){
-        //     $destinationPath =   public_path('/uploads/universities_image/logo');
-        //     if(file_exists($destinationPath.'/'.$university->logo)){
-        //         @unlink($destinationPath.'/'.$university->logo);
-        //     }
-        //     $file = $request->logo;
-        //     $ext = $request->logo->getClientOriginalExtension();
-        //     $fileName = $university->id.'.'.$ext;
-        //     if(file_exists($destinationPath.'/'.$fileName)){
-        //          @unlink($destinationPath.'/'.$fileName);
-        //     }
-        //     $file->move($destinationPath, $fileName);
-        //     $university->logo = $fileName;
-        // }
 
         if($request->logo){  
             if($university->logo_id){
