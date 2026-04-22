@@ -14,7 +14,7 @@ class SamsConnectController extends Controller
     {
         $carbon = new \Carbon\Carbon;
 
-        $invoices = model('SamsInvoice')::with(['company', 'package'])->orderBy('created_at', 'DESC');
+        $invoices = model('SamsInvoice')::with(['company', 'package', 'company.franchise', 'invoice_details', 'sams_bank_account', 'invoice_details_user', 'coupon', 'pricing_period_data', 'invoice_for'])->orderBy('created_at', 'DESC');
 
         /*
         |--------------------------------------------------------------------------
