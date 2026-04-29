@@ -289,6 +289,12 @@ class Company extends Model{
         
     }
 
+	public function company_leads(){
+
+        return $this->hasMany('App\Models\AgentLeadStatistics', 'company_id');
+        
+    }
+
 	public function aws_logo(){
     	return $this->belongsTo('App\Models\AwsMedia','aws_logo_id');
     }
