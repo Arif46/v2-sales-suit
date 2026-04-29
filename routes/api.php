@@ -267,6 +267,10 @@ Route::prefix(
 Route::middleware('check.api.key')->group(function () {
 	Route::get('paid-invoices', 'Connect\Api\SamsConnectController@paidInvoices');
 	Route::get('crm-paid-clients', 'Connect\Api\SamsConnectController@crmPaidClients');
+	Route::get('trial-list', 'Connect\Api\SamsConnectController@getTrailList');
+	Route::get('country-list', 'Connect\Api\SamsConnectController@getCountryList');
+	Route::get('franchise-list', 'Connect\Api\SamsConnectController@getFrachiseList');
+	Route::get('package-list', 'Connect\Api\SamsConnectController@getPackageList');
 });
 
 

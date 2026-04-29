@@ -14,7 +14,8 @@ class SamsConnectController extends Controller
     {
         $carbon = new \Carbon\Carbon;
 
-        $invoices = model('SamsInvoice')::with(['company', 'package', 'company.franchise', 'invoice_details', 'sams_bank_account', 'invoice_details_user', 'coupon', 'pricing_period_data', 'invoice_for'])->orderBy('created_at', 'DESC');
+        $invoices = model('SamsInvoice')::with(['company', 'package', 'company.franchise', 'invoice_details', 'sams_bank_account', 'invoice_details_user', 'coupon', 'pricing_period_data', 'invoice_for'])
+                ->orderBy('created_at', 'DESC');
 
         /*
         |--------------------------------------------------------------------------
@@ -129,7 +130,7 @@ class SamsConnectController extends Controller
         | ONLY PAID INVOICES 🔥
         |--------------------------------------------------------------------------
         */
-        $invoices->where('payment_status', 'Paid');
+        // $invoices->where('payment_status', 'Paid');
 
         /*
         |--------------------------------------------------------------------------
@@ -152,8 +153,8 @@ class SamsConnectController extends Controller
         $user_type = $auth_user->type;
 
         // Base Query
-        // if(in_array($user_type, [1,5,113,99])){
-            $member_list = model('Company')::with(['company_paid_invoices.invoice_details_user','package', 'franchise', 'company_country', 'company_calling_code','offices','active_user'])
+        $member_list = model('Company')::with(['company_paid_invoices.invoice_details_user','package','franchise', 'company_country', 'company_calling_code','offices','active_user', 'market_countries'])
+                ->withCount('market_countries') 
                 ->whereNull('deleted_at')
                 ->where('company_type', 0)
                 ->whereIn('membership',[2,3,6])
@@ -161,38 +162,7 @@ class SamsConnectController extends Controller
                 ->where('is_exclusive',0)
                 ->whereIn('package_id', [3,6])
                 ->whereDate('expired_date','>=', $carbon)
-                ->orderBy('id','DESC');
-
-        //     $franchise = model('FranchiseCompany')::where('status',1)->orderBy('name')->pluck('name','id');
-
-        // } elseif($user_type==2){
-        //     $assigned_country = $auth_user->assigned_country;
-        //     $member_list = model('Company')::with('company_paid_invoices.invoice_details_user','company_package','company_paid_invoice_last','active_user')
-        //         ->whereNull('deleted_at')
-        //         ->where('country_id', $assigned_country)
-        //         ->whereIn('membership',[2,3,6])
-        //         ->where('is_trial', 0)
-        //         ->where('is_exclusive',0)
-        //         ->whereDate('expired_date','>=', $carbon)
-        //         ->orderBy('created_at','DESC');
-
-        //     $franchise = model('FranchiseCompany')::where('status',1)
-        //         ->where('country_id', $assigned_country)
-        //         ->orderBy('name')
-        //         ->pluck('name','id');
-
-        // } else {
-        //     // Supervisor type
-        //     $member_list = model('Company')::with('company_paid_invoices.invoice_details_user','company_package','company_paid_invoice_last','active_user')
-        //         ->whereNull('deleted_at')
-        //         ->where('company_type',0)
-        //         ->where('supervisor_id', $auth_user->id)
-        //         ->orderBy('created_at','DESC');
-
-        //     $franchise = model('FranchiseCompany')::where('status',1)->orderBy('name')->pluck('name','id');
-        // }
-
-        // Filters
+                ->orderBy('expired_date', 'DESC');
 
         if($req->client_name){
             $member_list->where('name','like', "%{$req->client_name}%");
@@ -258,5 +228,143 @@ class SamsConnectController extends Controller
                 'members' => $list
             ]
         ]);
+    }
+
+
+    //**All Trail List  */
+    public function getTrailList(Request $req)
+    {
+
+        $carbon = \Carbon\Carbon::now();
+        $auth_user = auth_user('admin');
+        $user_type = $auth_user->type;
+        $incomplete_values = model('InitialSetupStatus')::whereNull('overall_setup_status')->pluck('company_id')->toArray();
+        $unverified_agents = model('Agent')::where('primary',1)->where('verified',0)->pluck('company_id')->toArray();
+        $added_in_initial_config= model('InitialSetupStatus')::pluck('company_id')->toArray();
+        $missing_ids = model('Company')::whereNotIn('id',$added_in_initial_config)->pluck('id')->toArray();
+        $excludes_com_ids = array_merge($incomplete_values,$unverified_agents,$missing_ids); 
+
+        // Base Query
+        $member_list =model('Company')::whereNull('deleted_at')
+            ->whereDate('expired_date', '>=', now())
+            ->orderBy('id','DESC')
+            ->where('is_trial', 1);
+
+        if($req->client_name){
+            $member_list->where('name','like', "%{$req->client_name}%");
+        }
+
+        if($req->country){
+            $member_list->where('country_id', $req->country);
+        }
+
+        if($req->preference){
+            $member_list->where('has_sams_apply', $req->preference == 2 ? 0 : 1);
+        }
+
+        if($req->package){
+            $member_list->where('package_id', $req->package);
+        }
+
+        if($req->franchise){
+            $member_list->where('franchise_id', $req->franchise);
+        }
+
+        if($req->expired_date){
+            $member_list->whereDate('expired_date', '>=', Carbon::parse($req->expired_date));
+        }
+
+        if($req->expired_date_to){
+            $member_list->whereDate('expired_date', '<=', Carbon::parse($req->expired_date_to));
+        }
+
+        if($req->expired_date_status=='Yes'){
+            $member_list->whereDate('expired_date','<',Carbon::today());
+        }
+
+        if($req->expired_date_status=='No'){
+            $member_list->whereDate('expired_date','>',Carbon::today());
+        }
+
+        if($req->email){
+            $agent = model('Agent')::where('email', $req->email)->where('primary',1)->first();
+            if($agent){
+                $member_list->where('id',$agent->company_id);
+            }
+        }
+
+        if($req->email_verified){
+            $verified = $req->email_verified == "verified" ? 1 : 0;
+            $agent_company_ids = model('Agent')::where('primary',1)->where('status',1)->where('verified',$verified)->pluck('company_id');
+            $member_list->whereIn('id',$agent_company_ids);
+        }
+
+        // Paid invoice filter
+        // $member_list->whereHas('company_paid_invoices', function($q){
+        //     $q->where('payment_status','Paid');
+        // });
+
+        // Pagination
+        $list = $member_list->paginate(50);
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Trail list',
+            'data' => [
+                'members' => $list
+            ]
+        ]);
+
+    }
+
+
+
+    public function getCountryList(Request $req)
+    {
+
+        $country = model('Country')::orderBy('name')->select('name', 'id')->get();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Country list',
+            'data' => [
+                'countries' => $country
+            ]
+        ]);
+
+    }
+
+    public function getPackageList(Request $req)
+    {
+
+        $package = model('Package')::where('status', 1)->orderBy('name')->get();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Package list',
+            'data' => [
+                'packages' => $package
+            ]
+        ]);
+
+    }
+
+    public function getFrachiseList(Request $req)
+    {
+
+        $Franchise = model('FranchiseCompany')::where(
+                'status',1
+            )->orderBy(
+                'name'
+            )->get();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Franchise list',
+            'data' => [
+                'franchise' => $Franchise
+            ]
+        ]);
+
     }
 }
