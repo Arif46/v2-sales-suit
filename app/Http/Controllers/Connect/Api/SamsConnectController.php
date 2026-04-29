@@ -130,7 +130,7 @@ class SamsConnectController extends Controller
         | ONLY PAID INVOICES 🔥
         |--------------------------------------------------------------------------
         */
-        // $invoices->where('payment_status', 'Paid');
+        $invoices->whereIn('payment_status', ['Paid', 'Due']);
 
         /*
         |--------------------------------------------------------------------------
