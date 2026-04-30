@@ -254,7 +254,8 @@ class SamsConnectController extends Controller
             ->whereNull('deleted_at')
             ->whereDate('expired_date', '>=', now())
             ->orderBy('id','DESC')
-            ->where('is_trial', 1);
+            ->where('is_trial', 1)
+            ->whereNotIn('membership',[2,3,6]);
 
         if($req->client_name){
             $member_list->where('name','like', "%{$req->client_name}%");
