@@ -247,7 +247,11 @@ class SamsConnectController extends Controller
         $excludes_com_ids = array_merge($incomplete_values,$unverified_agents,$missing_ids); 
 
         // Base Query
-        $member_list =model('Company')::whereNull('deleted_at')
+        $member_list =model('Company')::with(['company_paid_invoices.invoice_details_user', 'company_paid_invoice_last','package','franchise', 'company_country', 'offices','active_user', 'market_countries', 'company_leads_statistics', 'company_leads'])
+            ->withCount('market_countries') 
+            ->withCount('company_leads_statistics') 
+            ->withCount('company_leads')     
+            ->whereNull('deleted_at')
             ->whereDate('expired_date', '>=', now())
             ->orderBy('id','DESC')
             ->where('is_trial', 1);
