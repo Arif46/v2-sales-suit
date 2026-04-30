@@ -164,7 +164,7 @@ class SamsConnectController extends Controller
                 ->where('is_exclusive',0)
                 ->whereIn('package_id', [3,6])
                 ->whereDate('expired_date','>=', $carbon)
-                ->orderBy('expired_date', 'DESC');
+                ->orderBy('expired_date', 'ASC');
 
         if($req->client_name){
             $member_list->where('name','like', "%{$req->client_name}%");
