@@ -153,18 +153,46 @@ class SamsConnectController extends Controller
         $user_type = $auth_user->type;
 
         // Base Query
-        $member_list = model('Company')::with(['company_paid_invoices.invoice_details_user', 'company_paid_invoice_last','package','franchise', 'company_country', 'company_calling_code','offices','active_user', 'market_countries', 'company_leads_statistics', 'company_leads'])
-                ->withCount('market_countries') 
-                // ->withCount('company_leads_statistics') 
-                ->withCount('company_leads') 
-                ->whereNull('deleted_at')
-                ->where('company_type', 0)
-                ->whereIn('membership',[2,3,6])
-                ->where('is_trial', 0)
-                ->where('is_exclusive',0)
-                ->whereIn('package_id', [3,6])
-                ->whereDate('expired_date','>=', $carbon)
-                ->orderBy('expired_date', 'ASC');
+        // $member_list = model('Company')::with(['company_paid_invoices.invoice_details_user', 'company_paid_invoice_last','package','franchise', 'company_country', 'company_calling_code','offices','active_user', 'market_countries', 'company_leads_statistics', 'company_leads'])
+        //         ->withCount('market_countries') 
+        //         ->withCount('company_leads_statistics') 
+        //         ->withCount('company_leads') 
+        //         ->whereNull('deleted_at')
+        //         ->where('company_type', 0)
+        //         ->whereIn('membership',[2,3,6])
+        //         ->where('is_trial', 0)
+        //         ->where('is_exclusive',0)
+        //         ->whereIn('package_id', [3,6])
+        //         ->whereDate('expired_date','>=', $carbon)
+        //         ->orderBy('expired_date', 'ASC');
+
+        // Base Query
+        $member_list = model('Company')::with([
+                'company_paid_invoices.invoice_details_user', 
+                'company_paid_invoice_last',
+                'package', 
+                'franchise', 
+                'company_country', 
+                'company_calling_code',
+                'offices',
+                'active_user', 
+                'market_countries', 
+                'company_leads_statistics', 
+                'company_leads'
+            ])
+            ->withCount([
+                'market_countries',
+                'company_leads_statistics',
+                'leads'  // Changed from 'company_leads' to 'leads' for consistency
+            ])
+            ->whereNull('deleted_at')
+            ->where('company_type', 0)
+            ->whereIn('membership', [2,3,6])
+            ->where('is_trial', 0)
+            ->where('is_exclusive', 0)
+            ->whereIn('package_id', [3,6])
+            ->whereDate('expired_date', '>=', $carbon)
+            ->orderBy('expired_date', 'ASC');
 
         if($req->client_name){
             $member_list->where('name','like', "%{$req->client_name}%");
