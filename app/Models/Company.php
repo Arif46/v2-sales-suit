@@ -352,7 +352,7 @@ class Company extends Model{
 
 
 	public function leads(){
-		return $this->hasMany('App\Models\Lead', 'company_id');
+		return $this->hasMany('App\Models\Lead', 'company_id')->whereNull('deleted_at');
 	}
 
 	public function leadsCount(){
