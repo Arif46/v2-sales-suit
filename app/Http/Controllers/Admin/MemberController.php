@@ -2611,7 +2611,7 @@ class MemberController extends Controller{
 			'profile_id'=> $id,
             'company_details' => $company_details
 		];
-        return $data;
+        // return $data;
         return view('admin.member.profile', $data);
     }
 
