@@ -351,12 +351,12 @@ class Company extends Model{
 	}
 
 
-	// public function leads(){
-	// 	return $this->hasMany('App\Models\Lead', 'company_id')->whereNull('deleted_at');
-	// }
+	public function leads(){
+		return $this->hasMany('App\Models\Lead', 'company_id')->whereNull('deleted_at');
+	}
 
-	// public function leadsCount(){
-	// 	return $this->leads()->count();
-	// }
+	public function leadsCount(){
+		return $this->leads()->count();
+	}
 
 }
