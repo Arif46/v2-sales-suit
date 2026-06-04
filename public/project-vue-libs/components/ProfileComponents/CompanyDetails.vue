@@ -111,7 +111,7 @@
             </div>
 
             <div class="account_manager_part">
-                <span v-if="auth_admin.type == 1" class="title">Account Manager sdf</span>
+                <span v-if="auth_admin.type == 1" class="title">Account Manager</span>
                 <div class="d-flex" style="justify-content: center;">
                     <div class="account_manager mr-2">
                         <div class="img_text_div" v-if="companyDetails && companyDetails.supervisor" :title="companyDetails.supervisor.admin_data.name" >
