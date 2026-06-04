@@ -350,4 +350,13 @@ class Company extends Model{
 		return $this->hasMany('App\Models\Agent', 'company_id')->whereNUll('deleted_at')->where('type', 1);
 	}
 
+
+	public function leads(){
+		return $this->hasMany('App\Models\Lead', 'company_id')->whereNull('deleted_at');
+	}
+
+	public function leadsCount(){
+		return $this->leads()->count();
+	}
+
 }
